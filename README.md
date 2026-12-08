@@ -17,7 +17,17 @@ assets/<slug>/
 ├── README.md              asset index, linked back to the post
 ├── abstract.png           title and abstract
 └── fig_NN.png             figures in thread order
+build.py                   posts → HTML pages and the /exp index
+test_build.py              its tests
 ```
+
+## Publishing
+
+`python3 build.py` writes `_site/exp/`: one page per post, plus the index. It is
+deterministic and standard library only, and it rejects a malformed post rather than
+guessing. The pages are committed to arc's GitLab repo, on `www` (`site/exp/`, live on
+push) and `master` (`static/exp/`, kept by quill's rebuilds). Images are linked from this
+repo by raw URL. The full procedure is in [AGENTS.md](AGENTS.md).
 
 ## Conventions
 

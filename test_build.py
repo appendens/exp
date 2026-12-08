@@ -1,0 +1,120 @@
+"""Tests for build.py: python3 test_build.py"""
+
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import build
+
+POST = """---
+title: "A Paper"
+authors:
+  - Ada Lovelace
+  - Alan Turing
+year: 2026
+url: https://arxiv.org/abs/0000.00000
+tw: https://x.com/appendens/status/1
+bsky:
+---
+
+![Abstract alt.](../../assets/a-paper/abstract.png)
+*Abstract alt.*
+
+📄 Lovelace & Turing (2026) A Paper https://arxiv.org/abs/0000.00000
+
+Some *emphasis*, **strength**, `code` and a [link](https://example.org).
+"""
+
+
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.root = self.tmp / "repo"
+        (self.root / "2026" / "12").mkdir(parents=True)
+        (self.root / "assets" / "a-paper").mkdir(parents=True)
+        (self.root / "assets" / "a-paper" / "README.md").write_text("# A Paper\n")
+        (self.root / "assets" / "a-paper" / "abstract.png").write_bytes(b"\x89PNG")
+        self.write(POST)
+        self.saved_root, build.ROOT = build.ROOT, self.root
+
+    def tearDown(self):
+        build.ROOT = self.saved_root
+        shutil.rmtree(self.tmp)
+
+    def write(self, text, name="a-paper"):
+        (self.root / "2026" / "12" / f"{name}.md").write_text(text)
+
+    def page(self):
+        build.build(self.tmp / "out")
+        return (self.tmp / "out/exp/2026/12/a-paper/index.html").read_text()
+
+    def assertFails(self, text, message):
+        self.write(text)
+        with self.assertRaisesRegex(build.BuildError, message):
+            build.build(self.tmp / "out")
+
+    def test_renders_post(self):
+        page = self.page()
+        self.assertIn("<h1 id=\"article-title\">A Paper</h1>", page)
+        self.assertIn("Ada Lovelace &amp; Alan Turing (2026)", page)
+        self.assertIn(build.RAW + "assets/a-paper/abstract.png", page)
+        self.assertIn("<figcaption>Abstract alt.</figcaption>", page)
+        self.assertIn('<a href="https://arxiv.org/abs/0000.00000">https://arxiv.org/abs/0000.00000</a>', page)
+        self.assertIn("<em>emphasis</em>", page)
+        self.assertIn("<strong>strength</strong>", page)
+        self.assertIn("<code>code</code>", page)
+        self.assertIn('<a href="https://example.org">link</a>', page)
+        self.assertIn(">tw</a>", page)
+        self.assertNotIn(">bsky</a>", page)  # blank in front matter: no link
+
+    def test_index_lists_posts_newest_first(self):
+        (self.root / "2027" / "01").mkdir(parents=True)
+        (self.root / "assets" / "b-paper").mkdir()
+        (self.root / "assets" / "b-paper" / "README.md").write_text("# B\n")
+        (self.root / "2027" / "01" / "b-paper.md").write_text(
+            POST.replace("A Paper", "B Paper").replace("![Abstract alt.](../../assets/a-paper/abstract.png)\n*Abstract alt.*\n", "")
+        )
+        build.build(self.tmp / "out")
+        index = (self.tmp / "out/exp/index.html").read_text()
+        self.assertLess(index.index("B Paper"), index.index("A Paper"))
+
+    def test_deterministic(self):
+        self.assertEqual(self.page(), self.page())
+
+    def test_escapes_html(self):
+        self.write(POST.replace("Some *emphasis*", "x < y & <script>"))
+        page = self.page()
+        self.assertIn("x &lt; y &amp; &lt;script&gt;", page)
+        self.assertNotIn("<script>", page.split("</article>")[0])
+
+    def test_missing_image(self):
+        self.assertFails(POST.replace("abstract.png", "nope.png"), "does not exist")
+
+    def test_missing_asset_readme(self):
+        (self.root / "assets" / "a-paper" / "README.md").unlink()
+        with self.assertRaisesRegex(build.BuildError, "README.md is missing"):
+            build.build(self.tmp / "out")
+
+    def test_missing_front_matter_key(self):
+        self.assertFails(POST.replace("year: 2026\n", ""), "missing 'year'")
+
+    def test_unknown_front_matter_key(self):
+        self.assertFails(POST.replace("bsky:\n", "bsky:\nx:\n"), "unknown front matter")
+
+    def test_unsupported_syntax(self):
+        self.assertFails(POST + "\n> quoted\n", "block quotes")
+        self.assertFails(POST + "\n| a | b |\n", "tables")
+        self.assertFails(POST + "\n1. one\n", "numbered lists")
+
+    def test_image_must_be_own_block(self):
+        self.assertFails(POST + "\ntext\n![a](../../assets/a-paper/abstract.png)\n", "own block")
+
+    def test_bad_post_path(self):
+        self.write(POST, name="Bad_Name")
+        with self.assertRaisesRegex(build.BuildError, "post paths"):
+            build.build(self.tmp / "out")
+
+
+if __name__ == "__main__":
+    unittest.main()

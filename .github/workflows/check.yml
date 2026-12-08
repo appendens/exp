@@ -1,0 +1,23 @@
+# Builds the pages on every push and PR so a malformed post (bad front matter, a missing
+# image, unsupported markdown) fails here, before anyone publishes it to arc. This only
+# checks: the site is published to arc.spin.systems from GitLab, never from here.
+name: check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python3 test_build.py
+      - run: python3 build.py --out "$RUNNER_TEMP/site"

@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Generate the arc.spin.systems/exp pages from the post sources in this repo.
+
+    python3 build.py [--out DIR]
+
+Reads every post at YYYY/MM/<slug>.md and writes, under DIR (default _site):
+
+    exp/index.html                      the post index
+    exp/YYYY/MM/<slug>/index.html       one page per post
+
+Publishing copies DIR/exp/ to site/exp/ on arc's www branch (live on push) and to
+static/exp/ on its master branch (kept by quill's rebuilds). See AGENTS.md.
+
+The output is a pure function of the sources: no timestamps, no environment, sorted
+traversal, standard library only. Building twice gives identical bytes.
+
+The markdown accepted is the subset the posts use, and anything outside it is an error
+rather than a guess: front matter, paragraphs, figures (an image line with an optional
+italic caption line beneath), ## headings and - lists, with *em*, **strong**, `code`,
+[links](url) and bare URLs inline. Every image a post references must exist in this repo.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import posixpath
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://arc.spin.systems"
+BASE = "/exp/"
+RAW = "https://raw.githubusercontent.com/appendens/exp/master/"
+MONTHS = (
+    "January February March April May June July "
+    "August September October November December"
+).split()
+POST_PATH = re.compile(r"^(\d{4})/(0[1-9]|1[0-2])/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
+REQUIRED = ("title", "authors", "year", "url")
+OPTIONAL = ("tw", "bsky")
+
+
+class BuildError(Exception):
+    pass
+
+
+@dataclass
+class Post:
+    year: str
+    month: str
+    slug: str
+    meta: dict
+    body_html: str
+
+    @property
+    def href(self) -> str:
+        return f"{BASE}{self.year}/{self.month}/{self.slug}/"
+
+    @property
+    def date(self) -> str:
+        return f"{MONTHS[int(self.month) - 1]} {self.year}"
+
+    @property
+    def byline(self) -> str:
+        return f"{' & '.join(self.meta['authors'])} ({self.meta['year']})"
+
+
+# ---------------------------------------------------------------- front matter
+
+
+def parse_front_matter(text: str, where: str) -> tuple[dict, str]:
+    lines = text.split("\n")
+    if lines[0] != "---":
+        raise BuildError(f"{where}: must open with a --- front matter block")
+    try:
+        end = lines.index("---", 1)
+    except ValueError:
+        raise BuildError(f"{where}: front matter is not closed with ---") from None
+    meta: dict = {}
+    key = None
+    for n, line in enumerate(lines[1:end], start=2):
+        if not line.strip():
+            continue
+        if line.startswith("  - ") and key is not None and isinstance(meta[key], list):
+            meta[key].append(unquote(line[4:].strip()))
+            continue
+        m = re.match(r"^([a-z]+):(?: (.*))?$", line)
+        if not m:
+            raise BuildError(f"{where}:{n}: unreadable front matter line: {line!r}")
+        key, value = m.group(1), (m.group(2) or "").strip()
+        if key in meta:
+            raise BuildError(f"{where}:{n}: duplicate key {key!r}")
+        meta[key] = unquote(value) if value else []
+    for k in REQUIRED:
+        if not meta.get(k):
+            raise BuildError(f"{where}: front matter is missing {k!r}")
+    unknown = set(meta) - set(REQUIRED) - set(OPTIONAL)
+    if unknown:
+        raise BuildError(f"{where}: unknown front matter keys {sorted(unknown)}")
+    if not isinstance(meta["authors"], list):
+        meta["authors"] = [meta["authors"]]
+    for k in ("title", "year", "url", *OPTIONAL):
+        if isinstance(meta.get(k), list):
+            if meta[k] and k not in OPTIONAL:
+                raise BuildError(f"{where}: {k!r} must be a single value")
+            meta[k] = "" if not meta[k] else meta[k]
+    return meta, "\n".join(lines[end + 1 :])
+
+
+def unquote(value: str) -> str:
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
+
+
+# ---------------------------------------------------------------- markdown subset
+
+IMAGE_LINE = re.compile(r"^!\[(.*)\]\(([^)\s]+)\)$")
+CAPTION_LINE = re.compile(r"^\*([^*].*[^*]|[^*])\*$")
+HEADING = re.compile(r"^(#{2,4}) (.+)$")
+UNSUPPORTED = (
+    (re.compile(r"^```"), "code fences"),
+    (re.compile(r"^>"), "block quotes"),
+    (re.compile(r"^\|"), "tables"),
+    (re.compile(r"^\d+\. "), "numbered lists"),
+    (re.compile(r"^# "), "a level-1 heading (the title comes from front matter)"),
+    (re.compile(r"^<"), "raw HTML"),
+)
+INLINE = re.compile(
+    r"(?P<code>`[^`]+`)"
+    r"|(?P<link>\[[^\]]+\]\([^)\s]+\))"
+    r"|(?P<url>https?://[^\s<>()]+[^\s<>().,;:!?'\"])"
+    r"|(?P<strong>\*\*[^*]+\*\*)"
+    r"|(?P<em>\*[^*\s][^*]*\*)"
+)
+
+
+def inline(text: str) -> str:
+    out, pos = [], 0
+    for m in INLINE.finditer(text):
+        out.append(html.escape(text[pos : m.start()], quote=False))
+        tok = m.group(0)
+        if m.lastgroup == "code":
+            out.append(f"<code>{html.escape(tok[1:-1], quote=False)}</code>")
+        elif m.lastgroup == "link":
+            label, url = re.match(r"^\[(.+)\]\((.+)\)$", tok).groups()
+            out.append(f'<a href="{html.escape(url)}">{inline(label)}</a>')
+        elif m.lastgroup == "url":
+            out.append(f'<a href="{html.escape(tok)}">{html.escape(tok, quote=False)}</a>')
+        elif m.lastgroup == "strong":
+            out.append(f"<strong>{inline(tok[2:-2])}</strong>")
+        else:
+            out.append(f"<em>{inline(tok[1:-1])}</em>")
+        pos = m.end()
+    out.append(html.escape(text[pos:], quote=False))
+    return "".join(out)
+
+
+def image_src(path: str, post_dir: str, where: str) -> str:
+    if re.match(r"^https?://", path):
+        return path
+    resolved = posixpath.normpath(posixpath.join(post_dir, path))
+    if resolved.startswith("../") or not (ROOT / resolved).is_file():
+        raise BuildError(f"{where}: image {path!r} does not exist in the repo ({resolved})")
+    return RAW + resolved
+
+
+def render_body(text: str, post_dir: str, where: str) -> str:
+    blocks = [b for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
+    out = []
+    for block in blocks:
+        lines = [line.rstrip() for line in block.split("\n")]
+        for pattern, name in UNSUPPORTED:
+            if pattern.match(lines[0]):
+                raise BuildError(f"{where}: {name} are not supported: {lines[0][:60]!r}")
+        image = IMAGE_LINE.match(lines[0])
+        if image:
+            alt, path = image.groups()
+            if len(lines) > 2 or (len(lines) == 2 and not CAPTION_LINE.match(lines[1])):
+                raise BuildError(
+                    f"{where}: an image may only be followed by one *caption* line: {lines[0][:60]!r}"
+                )
+            src = image_src(path, post_dir, where)
+            parts = [
+                "<figure>",
+                f'  <img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy">',
+            ]
+            if len(lines) == 2:
+                parts.append(f"  <figcaption>{inline(lines[1][1:-1])}</figcaption>")
+            parts.append("</figure>")
+            out.append("\n".join(parts))
+            continue
+        heading = HEADING.match(lines[0])
+        if heading and len(lines) == 1:
+            level = len(heading.group(1)) + 1
+            out.append(f"<h{level}>{inline(heading.group(2))}</h{level}>")
+            continue
+        if lines[0].startswith("- "):
+            if not all(line.startswith("- ") for line in lines):
+                raise BuildError(f"{where}: every line of a list must start with '- '")
+            items = "\n".join(f"  <li>{inline(line[2:])}</li>" for line in lines)
+            out.append(f"<ul>\n{items}\n</ul>")
+            continue
+        if any(IMAGE_LINE.match(line) for line in lines):
+            raise BuildError(f"{where}: an image must start its own block: {block[:60]!r}")
+        out.append(f"<p>{inline(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- pages
+
+HEAD = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content="{desc}">
+    <meta name="author" content="Louis Maddox">
+    <link rel="canonical" href="{canonical}">
+    <link rel="stylesheet" href="/main.css" type="text/css">
+    <link rel="stylesheet" href="https://spin.systems/stylesheets/sakura-earthly.css" type="text/css">
+    <style>
+      figure {{ margin: 2em 0; }}
+      figure img {{ display: block; max-width: 100%; height: auto; }}
+      figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
+      #article-threads {{ margin-left: 3em; font-variant: all-small-caps; }}
+    </style>
+  </head>
+  <body>
+    <a href="/"><img id="site-logo" src="https://spin.systems/images/idents/v3/svg/arc.svg" alt="arc"></a>
+"""
+
+FOOT = """    <footer>
+      <a href="https://spin.systems/" id="lodestar"><img class="spinner" src="https://spin.systems/images/idents/v3/svg/star.svg" alt="spin.systems"></a>
+      <p class="udflip"><small>Louis Maddox | <a href="https://twitter.com/permutans">@</a> | 2016&ndash;</small></p>
+    </footer>
+    <script src="https://spin.systems/javascripts/scale.fix.js"></script>
+  </body>
+</html>
+"""
+
+
+def esc(value: str) -> str:
+    return html.escape(value)
+
+
+def post_page(post: Post) -> str:
+    m = post.meta
+    links = [f'<a href="{esc(m["url"])}">paper</a>']
+    links += [f'<a href="{esc(m[k])}">{k}</a>' for k in OPTIONAL if m.get(k)]
+    return (
+        HEAD.format(
+            title=esc(m["title"]), desc=esc(post.byline), canonical=esc(SITE + post.href)
+        )
+        + f"""    <main>
+    <article>
+      <section id="article-preamble">
+        <aside id="article-date" class="article-meta">{post.date}</aside>
+        <aside id="article-link" class="article-meta"><a href="{esc(m["url"])}" title="{esc(m["url"])}"><img class="globe icon spinner" src="https://spin.systems/images/icons/globe-icon.svg" alt="paper"></a></aside>
+        <h1 id="article-title">{esc(m["title"])}</h1>
+        <h2 id="article-subtitle">{esc(post.byline)}</h2>
+        <p id="article-threads">{" ⠶ ".join(links)}</p>
+      </section>
+      <section id="article-content">
+{indent(post.body_html, 8)}
+      </section>
+    </article>
+    </main>
+"""
+        + FOOT
+    )
+
+
+def index_page(posts: list[Post]) -> str:
+    entries = "\n".join(
+        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a></dt>
+          <dd>{esc(p.byline)} &middot; {p.date}</dd>"""
+        for p in posts
+    )
+    return (
+        HEAD.format(title="∫⠶arc⠶exp", desc="Expositions of papers", canonical=SITE + BASE)
+        + f"""    <main>
+      <section id="article-preamble">
+        <h1 id="article-title">∫⠶arc⠶exp</h1>
+        <h2 id="article-subtitle">Expositions of papers, from threads on Twitter and Bluesky</h2>
+      </section>
+      <section id="article-content">
+        <dl class="feed">
+{entries}
+        </dl>
+      </section>
+    </main>
+"""
+        + FOOT
+    )
+
+
+def indent(text: str, n: int) -> str:
+    pad = " " * n
+    return "\n".join(pad + line if line else line for line in text.split("\n"))
+
+
+# ---------------------------------------------------------------- build
+
+
+def load_posts() -> list[Post]:
+    posts = []
+    for path in sorted(ROOT.glob("[0-9][0-9][0-9][0-9]/*/*.md")):
+        rel = path.relative_to(ROOT).as_posix()
+        m = POST_PATH.match(rel)
+        if not m:
+            raise BuildError(f"{rel}: post paths must be YYYY/MM/<slug>.md (lowercase, hyphens)")
+        year, month, slug = m.groups()
+        meta, body = parse_front_matter(path.read_text(encoding="utf-8"), rel)
+        if not (ROOT / "assets" / slug / "README.md").is_file():
+            raise BuildError(f"{rel}: assets/{slug}/README.md is missing")
+        posts.append(Post(year, month, slug, meta, render_body(body, posixpath.dirname(rel), rel)))
+    slugs = [p.slug for p in posts]
+    dupes = sorted({s for s in slugs if slugs.count(s) > 1})
+    if dupes:
+        raise BuildError(f"slugs must be unique across dates (they name assets/<slug>/): {dupes}")
+    # newest first; ties broken by slug so the order never depends on the filesystem
+    return sorted(posts, key=lambda p: (p.year, p.month, p.slug), reverse=True)
+
+
+def build(out: Path) -> list[Path]:
+    posts = load_posts()
+    pages = {Path("exp/index.html"): index_page(posts)}
+    for p in posts:
+        pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/index.html")] = post_page(p)
+    written = []
+    for rel, content in sorted(pages.items()):
+        target = out / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8", newline="\n")
+        written.append(rel)
+    return written
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--out", type=Path, default=ROOT / "_site", help="output directory")
+    args = parser.parse_args()
+    try:
+        written = build(args.out)
+    except BuildError as e:
+        print(f"build.py: {e}", file=sys.stderr)
+        return 1
+    for rel in written:
+        print(rel.as_posix())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
