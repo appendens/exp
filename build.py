@@ -228,6 +228,8 @@ HEAD = """<!doctype html>
       figure img {{ display: block; max-width: 100%; height: auto; }}
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
       #article-threads {{ margin-left: 3em; font-variant: all-small-caps; }}
+      /* the floated icon squeezes long titles on phones; the paper link is in #article-threads too */
+      @media (max-width: 760px) {{ #article-link {{ display: none; }} }}
     </style>
   </head>
   <body>
