@@ -243,8 +243,9 @@ HEAD = """<!doctype html>
       #article-threads img.thread-icon {{ display: inline; width: 1.25em; height: 1.25em; margin: 0; vertical-align: -0.2em; }}
       button.announce {{ display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; margin: -0.6em 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
       button.announce[hidden] {{ display: none; }}
-      button.announce:hover, button.announce:focus-visible {{ opacity: 1; background: rgba(0, 0, 0, 0.06); }}
+      button.announce:hover, button.announce:focus-visible {{ opacity: 1; color: inherit; background: rgba(0, 0, 0, 0.06); border-color: transparent; }}
       button.announce svg {{ width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }}
+      button.announce .announce-icon {{ display: block; }} /* sakura hides every [aria-hidden="true"] */
       button.announce .announce-icon path:first-child {{ fill: currentColor; fill-opacity: 0.12; }}
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
