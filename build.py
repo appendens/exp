@@ -72,10 +72,14 @@ LOUDHAILER = LOUDHAILER.format(done=DONE)
 # the Markdown button (announce.js) copies the post's text as Markdown: the KaTeX twin while the
 # maths is typeset, the Unicode post while it is not; its icon is icons/markdown.svg, inlined
 MARKDOWN = {"katex": "markdown-katex", "unicode": "markdown-unicode"}
-# the KaTeX toggle (katex.js) swaps each block that differs between the two texts; on by default
+# the KaTeX toggle (katex.js): the browser's own checkbox, drawn as a switch where the browser
+# has one, labelled by a radical sign; ticked by default; it swaps each block that differs
+# between the two texts
 TOGGLE = (
-    '<button type="button" class="maths-toggle" aria-pressed="true" aria-label="KaTeX maths"'
-    ' title="Typeset maths with KaTeX" hidden><span class="math">\\(\\KaTeX\\)</span></button>'
+    '<label class="maths-toggle" title="Typeset maths with KaTeX" hidden>'
+    '<input type="checkbox" switch checked autocomplete="off" aria-label="Typeset maths with KaTeX">'
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M3 13.5l2.6-1.3 3.9 7.3L14 4.5h7"/></svg></label>'
 )
 
 
@@ -326,10 +330,11 @@ HEAD = """<!doctype html>
       button.announce .announce-icon {{ display: block; }} /* sakura hides every [aria-hidden="true"] */
       button.announce .loudhailer path:first-child {{ fill: currentColor; fill-opacity: 0.12; }}
       button.announce svg.markdown-icon {{ fill: currentColor; stroke: none; }}
-      button.maths-toggle {{ display: inline-block; margin: -0.6em 0; padding: 0.15em 0.35em; border: 0; border-radius: 0.3em; background: transparent; color: inherit; font-size: 0.85em; line-height: 1; opacity: 0.8; cursor: pointer; vertical-align: middle; }}
-      button.maths-toggle[hidden] {{ display: none; }}
-      button.maths-toggle[aria-pressed="false"] {{ opacity: 0.35; }}
-      button.maths-toggle:hover, button.maths-toggle:focus-visible {{ opacity: 1; color: inherit; background: rgba(0, 0, 0, 0.06); border-color: transparent; }}
+      label.maths-toggle {{ display: inline-flex; align-items: center; gap: 0.15em; margin: -0.6em 0.3em; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
+      label.maths-toggle[hidden] {{ display: none; }}
+      label.maths-toggle:hover, label.maths-toggle:focus-within {{ opacity: 1; }}
+      label.maths-toggle input {{ margin: 0; cursor: pointer; }}
+      label.maths-toggle svg {{ display: block; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }} /* sakura hides every [aria-hidden="true"] */
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
       button.announce[data-state="copied"] .announce-icon {{ display: none; }}
