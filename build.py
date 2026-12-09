@@ -222,7 +222,35 @@ def image_src(path: str, post_dir: str, where: str) -> str:
 
 
 def render_body(text: str, post_dir: str, where: str) -> str:
-    return "\n".join(render_blocks(text, post_dir, where))
+    return arrange(render_blocks(text, post_dir, where))
+
+
+def arrange(blocks: list[str]) -> str:
+    """Lay a post's blocks out in the shape every post is written in: the lead (the abstract
+    figure, then the 📄 line, set as its citation), then the thread, one unit per post (its
+    paragraph and the figures after it), numbered as on Twitter and Bluesky, n/total."""
+    first = next((i for i, b in enumerate(blocks) if b.startswith("<p")), len(blocks))
+    lead, rest = blocks[: first + 1], blocks[first + 1 :]
+    posts: list[list[str]] = []
+    for block in rest:
+        if block.startswith("<p") or not posts:
+            posts.append([])
+        posts[-1].append(block)
+    if lead and lead[-1].startswith("<p"):
+        lead[-1] = re.sub(
+            r'^<p(?: class="([^"]*)")?',
+            lambda m: f'<p class="citation{" " + m.group(1) if m.group(1) else ""}"',
+            lead[-1],
+            flags=re.M,
+        )
+    total = len(posts) + 1
+    out = ['<div class="lead">', indent("\n".join(lead), 2), "</div>"]
+    for n, post in enumerate(posts, start=2):
+        out.append(f'<div class="post" id="post-{n}">')
+        out.append(f'  <a class="post-n" href="#post-{n}">{n}/{total}</a>')
+        out.append(indent("\n".join(post), 2))
+        out.append("</div>")
+    return "\n".join(out)
 
 
 def render_blocks(text: str, post_dir: str, where: str) -> list[str]:
@@ -290,9 +318,12 @@ def render_twins(post: Post) -> str:
                 )
             )
         else:
-            out.append(re.sub(r"^<(\w+)", r'<\1 class="maths-katex"', k))
-            out.append(re.sub(r"^<(\w+)", r'<\1 class="maths-unicode" hidden', u))
-    return "\n".join(out)
+            out.append(
+                re.sub(r"^<(\w+)", r'<\1 class="maths-katex"', k)
+                + "\n"
+                + re.sub(r"^<(\w+)", r'<\1 class="maths-unicode" hidden', u)
+            )
+    return arrange(out)
 
 
 def markdown(text: str, post_dir: str, where: str) -> str:
@@ -320,9 +351,17 @@ HEAD = """<!doctype html>
     <link rel="stylesheet" href="/main.css" type="text/css">
     <link rel="stylesheet" href="https://spin.systems/stylesheets/sakura-earthly.css" type="text/css">
 {katex}    <style>
-      figure {{ margin: 2em 0; }}
-      figure img {{ display: block; max-width: 100%; height: auto; }}
-      figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
+      .lead {{ margin: 0 0 2.5em; }}
+      .lead figure {{ margin: 0; }}
+      .lead .citation {{ margin: 1.2em 0 0; font-size: 0.9em; line-height: 1.6; text-align: center; opacity: 0.85; }}
+      .post {{ padding: 1.6em 0 2em; border-top: 1px solid rgba(0, 0, 0, 0.08); }}
+      .post-n {{ display: inline-block; margin-bottom: 0.7em; font-size: 0.75em; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: inherit; text-decoration: none; opacity: 0.45; }}
+      .post-n:hover, .post-n:focus-visible {{ opacity: 1; }}
+      .post > p {{ margin: 0; line-height: 1.7; }}
+      figure {{ margin: 1.6em 0 0; }}
+      figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; box-sizing: border-box; padding: 0.8em; background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }}
+      figcaption {{ font-size: 0.85em; line-height: 1.6; margin-top: 0.9em; padding-left: 0.9em; border-left: 2px solid rgba(0, 0, 0, 0.12); opacity: 0.8; }}
+      @media (max-width: 760px) {{ figure img {{ padding: 0.4em; }} figcaption {{ padding-left: 0.7em; }} }}
       #article-threads {{ margin-left: 3em; }}
       #article-threads img.thread-icon {{ display: inline; width: 1.25em; height: 1.25em; margin: 0; vertical-align: -0.2em; }}
       button.announce {{ display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; margin: -0.6em 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
@@ -367,6 +406,7 @@ FOOT = """    <footer>
 KATEX_HEAD = (
     f'    <link rel="stylesheet" href="{KATEX_CSS}" type="text/css">\n'
     '    <style>.katex .katex-html {{ display: inline; }} /* sakura hides every [aria-hidden="true"] */</style>\n'
+    '    <style>#article-content .katex {{ font-size: 1.06em; }}</style>\n'
     f'    <script src="{KATEX_JS}" defer></script>\n'
     '    <script src="{katex_js}" defer></script>\n'
 )

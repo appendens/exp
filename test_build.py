@@ -239,9 +239,29 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(content.count("<img "), 1)
         self.assertIn(
             '<figcaption class="maths-katex">Abstract <span class="math">\\(x\\)</span>.</figcaption>\n'
-            '          <figcaption class="maths-unicode" hidden>Abstract alt.</figcaption>',
+            '            <figcaption class="maths-unicode" hidden>Abstract alt.</figcaption>',
             content,
         )
+
+    def test_layout(self):
+        """The lead (abstract figure, 📄 line as its citation), then one numbered unit per post."""
+        self.write(POST + "\nA second post.\n\n![Fig.](../../assets/a-paper/abstract.png)\n*Fig.*\n")
+        content = self.page().split('<section id="article-content">')[1].split("</section>")[0]
+        lead, *posts = content.split('<div class="post"')
+        self.assertIn("<figure>", lead)
+        self.assertIn('<p class="citation">📄 Lovelace', lead)
+        self.assertEqual(len(posts), 2)
+        self.assertIn(' id="post-2">\n          <a class="post-n" href="#post-2">2/3</a>', '<div class="post"' + posts[0])
+        self.assertIn("<p>Some <em>emphasis</em>", posts[0])
+        self.assertIn("<p>A second post.</p>", posts[1])
+        self.assertIn("<figure>", posts[1])  # a figure belongs to the post before it
+        self.assertIn('href="#post-3">3/3</a>', posts[1])
+
+    def test_layout_twin_citation(self):
+        self.twin(self.TWIN_BODY.replace("📄 Lovelace", r"📄 \(x\) Lovelace"))
+        lead = self.page().split('<div class="lead">')[1].split("</div>")[0]
+        self.assertIn('<p class="citation maths-katex">📄 <span class="math">', lead)
+        self.assertIn('<p class="citation maths-unicode" hidden>📄 Lovelace', lead)
 
     def test_maths_is_escaped(self):
         self.twin(self.TWIN_BODY.replace(r"\(O(r \log^4 n)\)", r"\(a < b\)"))
