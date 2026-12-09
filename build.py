@@ -76,9 +76,11 @@ MARKDOWN = {"katex": "markdown-katex", "unicode": "markdown-unicode"}
 # the KaTeX toggle (katex.js): the browser's own checkbox, labelled by the text it shows (KaTeX,
 # or Unicode once unticked); ticked by default; it swaps each block that differs between the two texts. (Not a switch: Safari draws
 # those far larger than the icons beside it.)
+# its tooltip says what is shown and what a click does; katex.js keeps it in step
+TIP_KATEX = "Maths typeset with KaTeX; untick for Unicode"
 TOGGLE = (
-    '<label class="maths-toggle" title="Typeset maths with KaTeX" hidden>'
-    '<input type="checkbox" checked autocomplete="off" title="Typeset maths with KaTeX" aria-label="Typeset maths with KaTeX">'
+    f'<label class="maths-toggle" title="{TIP_KATEX}" hidden>'
+    f'<input type="checkbox" checked autocomplete="off" title="{TIP_KATEX}" aria-label="Typeset maths with KaTeX">'
     '<span class="maths-mode">KaTeX</span></label>'
 )
 

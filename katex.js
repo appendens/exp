@@ -28,8 +28,15 @@
     document.querySelectorAll(".maths-unicode").forEach((el) => { el.hidden = typeset; });
     const markdown = document.getElementById("copy-markdown");
     if (markdown) markdown.dataset.announceSource = typeset ? "markdown-katex" : "markdown-unicode";
-    const mode = document.querySelector("label.maths-toggle .maths-mode");
-    if (mode) mode.textContent = typeset ? "KaTeX" : "Unicode";
+    const toggle = document.querySelector("label.maths-toggle");
+    if (toggle) {
+      toggle.querySelector(".maths-mode").textContent = typeset ? "KaTeX" : "Unicode";
+      const tip = typeset
+        ? "Maths typeset with KaTeX; untick for Unicode"
+        : "Maths as Unicode text; tick for KaTeX";
+      toggle.title = tip;
+      toggle.querySelector("input").title = tip;
+    }
   };
   const start = () => {
     if (!window.katex) return show(false);
