@@ -33,7 +33,6 @@ bsky:
 Some *emphasis*, **strength**, `code` and a [link](https://example.org).
 """
 
-
 class BuildTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -226,11 +225,22 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<p class="maths-unicode" hidden>Some <em>emphasis</em>', content)
         self.assertEqual(content.count("📄"), 1)
         self.assertEqual(content.count("<figure>"), 1)
+
         katex = page.split('<textarea id="markdown-katex" hidden readonly>\n')[1].split("</textarea>")[0]
         unicode = page.split('<textarea id="markdown-unicode" hidden readonly>\n')[1].split("</textarea>")[0]
         self.assertIn(r"Some \(O(r \log^4 n)\)", katex)
         self.assertIn("Some *emphasis*", unicode)
         self.assertIn(build.RAW + "assets/a-paper/abstract.png", katex)
+
+    def test_twin_figure_swaps_caption_only(self):
+        self.twin(self.TWIN_BODY.replace("*Abstract alt.*", r"*Abstract \(x\).*"))
+        content = self.page().split('<section id="article-content">')[1].split("</section>")[0]
+        self.assertEqual(content.count("<img "), 1)
+        self.assertIn(
+            '<figcaption class="maths-katex">Abstract <span class="math">\\(x\\)</span>.</figcaption>\n'
+            '          <figcaption class="maths-unicode" hidden>Abstract alt.</figcaption>',
+            content,
+        )
 
     def test_maths_is_escaped(self):
         self.twin(self.TWIN_BODY.replace(r"\(O(r \log^4 n)\)", r"\(a < b\)"))
@@ -261,7 +271,6 @@ class BuildTest(unittest.TestCase):
         self.write(POST, name="Bad_Name")
         with self.assertRaisesRegex(build.BuildError, "post paths"):
             build.build(self.tmp / "out")
-
 
 if __name__ == "__main__":
     unittest.main()

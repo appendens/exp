@@ -271,6 +271,18 @@ def render_twins(post: Post) -> str:
     ):
         if k == u:
             out.append(k)
+        elif k.startswith("<figure>"):
+            # the image lines are identical (check_twin), so only the captions differ: one
+            # figure, with the KaTeX caption and the hidden Unicode one beneath it
+            kcap = re.search(r"\n  <figcaption>.*</figcaption>", k).group(0)
+            ucap = re.search(r"\n  <figcaption>.*</figcaption>", u).group(0)
+            out.append(
+                k.replace(
+                    kcap,
+                    kcap.replace("<figcaption>", '<figcaption class="maths-katex">')
+                    + ucap.replace("<figcaption>", '<figcaption class="maths-unicode" hidden>'),
+                )
+            )
         else:
             out.append(re.sub(r"^<(\w+)", r'<\1 class="maths-katex"', k))
             out.append(re.sub(r"^<(\w+)", r'<\1 class="maths-unicode" hidden', u))
