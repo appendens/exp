@@ -229,10 +229,10 @@ HEAD = """<!doctype html>
       figure {{ margin: 2em 0; }}
       figure img {{ display: block; max-width: 100%; height: auto; }}
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
-      #article-threads {{ margin-left: 3em; font-variant: all-small-caps; }}
-      #article-threads img.thread-icon {{ display: inline; width: 1em; height: 1em; margin: 0; vertical-align: -0.125em; }}
-      /* the floated icon squeezes long titles on phones; the paper link is in #article-threads too */
-      @media (max-width: 760px) {{ #article-link {{ display: none; }} }}
+      #article-threads {{ margin-left: 3em; }}
+      #article-threads img.thread-icon {{ display: inline; width: 1.25em; height: 1.25em; margin: 0; vertical-align: -0.2em; }}
+      /* main.css sizes the paper globe for wide screens; smaller on phones so it doesn't squeeze the title */
+      @media (max-width: 760px) {{ aside.article-meta img.icon {{ width: 28px; margin-right: 0; }} }}
     </style>
   </head>
   <body>
@@ -255,13 +255,14 @@ def esc(value: str) -> str:
 
 def post_page(post: Post) -> str:
     m = post.meta
-    links = [f'<a href="{esc(m["url"])}">paper</a>']
-    links += [
+    links = [
         f'<a href="{esc(m[k])}" title="{THREAD_ICONS[k]}">'
         f'<img class="thread-icon" src="{BASE}icons/{k}.svg" alt="{THREAD_ICONS[k]}"></a>'
         for k in OPTIONAL
         if m.get(k)
     ]
+    # the paper is linked by the globe; the threads by the bird and the butterfly
+    threads = f'        <p id="article-threads">{" ⠶ ".join(links)}</p>\n' if links else ""
     return (
         HEAD.format(
             title=esc(m["title"]), desc=esc(post.byline), canonical=esc(SITE + post.href)
@@ -273,8 +274,7 @@ def post_page(post: Post) -> str:
         <aside id="article-link" class="article-meta"><a href="{esc(m["url"])}" title="{esc(m["url"])}"><img class="globe icon spinner" src="https://spin.systems/images/icons/globe-icon.svg" alt="paper"></a></aside>
         <h1 id="article-title">{esc(m["title"])}</h1>
         <h2 id="article-subtitle">{esc(post.byline)}</h2>
-        <p id="article-threads">{" ⠶ ".join(links)}</p>
-      </section>
+{threads}      </section>
       <section id="article-content">
 {indent(post.body_html, 8)}
       </section>
@@ -292,11 +292,11 @@ def index_page(posts: list[Post]) -> str:
         for p in posts
     )
     return (
-        HEAD.format(title="∫⠶arc⠶exp", desc="Expositions of papers", canonical=SITE + BASE)
+        HEAD.format(title="∫⠶arc⠶exp", desc="Research expositions", canonical=SITE + BASE)
         + f"""    <main>
       <section id="article-preamble">
         <h1 id="article-title">∫⠶arc⠶exp</h1>
-        <h2 id="article-subtitle">Expositions of papers, from threads on Twitter and Bluesky</h2>
+        <h2 id="article-subtitle">Research expositions</h2>
       </section>
       <section id="article-content">
         <dl class="feed">

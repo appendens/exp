@@ -70,6 +70,12 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<a href="https://example.org">link</a>', page)
         self.assertIn('src="/exp/icons/tw.svg" alt="Twitter thread"', page)
         self.assertNotIn("bsky.svg", page)  # blank in front matter: no link
+        self.assertNotIn(">paper</a>", page)  # the globe links the paper
+        self.assertIn('id="article-link"', page)
+
+    def test_no_thread_links(self):
+        self.write(POST.replace("tw: https://x.com/appendens/status/1\n", "tw:\n"))
+        self.assertNotIn('id="article-threads"', self.page())
 
     def test_index_lists_posts_newest_first(self):
         (self.root / "2027" / "01").mkdir(parents=True)
