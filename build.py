@@ -78,7 +78,7 @@ MARKDOWN = {"katex": "markdown-katex", "unicode": "markdown-unicode"}
 # those far larger than the icons beside it.)
 TOGGLE = (
     '<label class="maths-toggle" title="Typeset maths with KaTeX" hidden>'
-    '<input type="checkbox" checked autocomplete="off" aria-label="Typeset maths with KaTeX">'
+    '<input type="checkbox" checked autocomplete="off" title="Typeset maths with KaTeX" aria-label="Typeset maths with KaTeX">'
     '<span class="maths-mode">KaTeX</span></label>'
 )
 
