@@ -73,12 +73,12 @@ LOUDHAILER = LOUDHAILER.format(done=DONE)
 # the Markdown button (announce.js) copies the post's text as Markdown: the KaTeX twin while the
 # maths is typeset, the Unicode post while it is not; its icon is icons/markdown.svg, inlined
 MARKDOWN = {"katex": "markdown-katex", "unicode": "markdown-unicode"}
-# the KaTeX toggle (katex.js): the browser's own checkbox, drawn as a switch where the browser
-# has one, labelled by a radical sign; ticked by default; it swaps each block that differs
-# between the two texts
+# the KaTeX toggle (katex.js): the browser's own checkbox, labelled by a radical sign; ticked by
+# default; it swaps each block that differs between the two texts. (Not a switch: Safari draws
+# those far larger than the icons beside it.)
 TOGGLE = (
     '<label class="maths-toggle" title="Typeset maths with KaTeX" hidden>'
-    '<input type="checkbox" switch checked autocomplete="off" aria-label="Typeset maths with KaTeX">'
+    '<input type="checkbox" checked autocomplete="off" aria-label="Typeset maths with KaTeX">'
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
     '<path d="M3 13.5l2.6-1.3 3.9 7.3L14 4.5h7"/></svg></label>'
 )
