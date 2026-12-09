@@ -292,11 +292,11 @@ def index_page(posts: list[Post]) -> str:
         for p in posts
     )
     return (
-        HEAD.format(title="∫⠶arc⠶exp", desc="Research expositions", canonical=SITE + BASE)
+        HEAD.format(title="∫⠶arc⠶exp", desc="Mathematical research expositions", canonical=SITE + BASE)
         + f"""    <main>
       <section id="article-preamble">
         <h1 id="article-title">∫⠶arc⠶exp</h1>
-        <h2 id="article-subtitle">Research expositions</h2>
+        <h2 id="article-subtitle">Mathematical research expositions</h2>
       </section>
       <section id="article-content">
         <dl class="feed">
