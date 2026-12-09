@@ -324,7 +324,6 @@ HEAD = """<!doctype html>
       figure img {{ display: block; max-width: 100%; height: auto; }}
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
       #article-threads {{ margin-left: 3em; }}
-      #article-tools {{ margin: 0; text-align: right; }}
       #article-threads img.thread-icon {{ display: inline; width: 1.25em; height: 1.25em; margin: 0; vertical-align: -0.2em; }}
       button.announce {{ display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; margin: -0.6em 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
       button.announce[hidden] {{ display: none; }}
@@ -426,19 +425,20 @@ def post_page(post: Post) -> str:
         if m.get(k)
     ]
     # the paper is linked by the globe; the threads by the bird and the butterfly
-    # then the loudhailer after a space, so if its script never runs (and the button stays
-    # hidden) no separator is left dangling
+    # then the buttons, each after a space, so if the scripts never run (and the buttons stay
+    # hidden) no separator is left dangling: the KaTeX toggle (pages with maths), the Markdown
+    # button, the loudhailer
     post_dir = f"{post.year}/{post.month}"
     texts = markdown_text(MARKDOWN["unicode"], markdown(post.plain, post_dir, post.rel))
     if post.math:
         texts = markdown_text(MARKDOWN["katex"], markdown(post.body, post_dir, post.source)) + texts
-    threads = " ".join(filter(None, [" ⠶ ".join(links), announce_button(SITE + post.href)]))
+    buttons = [
+        TOGGLE if post.math else "",
+        markdown_button(MARKDOWN["katex" if post.math else "unicode"]),
+        announce_button(SITE + post.href),
+    ]
+    threads = " ".join(filter(None, [" ⠶ ".join(links), *buttons]))
     threads = f'        <p id="article-threads">{threads}</p>\n'
-    # the page's own controls, on a line of their own above the text, apart from the links
-    tools = " ".join(
-        filter(None, [TOGGLE if post.math else "", markdown_button(MARKDOWN["katex" if post.math else "unicode"])])
-    )
-    tools = f'      <p id="article-tools">{tools}</p>\n'
     return (
         HEAD.format(
             title=esc(m["title"]),
@@ -454,7 +454,7 @@ def post_page(post: Post) -> str:
         <h1 id="article-title">{esc(m["title"])}</h1>
         <h2 id="article-subtitle">{esc(post.byline)}</h2>
 {threads}      </section>
-{tools}      <section id="article-content">
+      <section id="article-content">
 {indent(post.body_html, 8)}
       </section>
 {texts}    </article>
