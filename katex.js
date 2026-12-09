@@ -28,6 +28,8 @@
     document.querySelectorAll(".maths-unicode").forEach((el) => { el.hidden = typeset; });
     const markdown = document.getElementById("copy-markdown");
     if (markdown) markdown.dataset.announceSource = typeset ? "markdown-katex" : "markdown-unicode";
+    const mode = document.querySelector("label.maths-toggle .maths-mode");
+    if (mode) mode.textContent = typeset ? "KaTeX" : "Unicode";
   };
   const start = () => {
     if (!window.katex) return show(false);

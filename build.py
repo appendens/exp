@@ -73,14 +73,13 @@ LOUDHAILER = LOUDHAILER.format(done=DONE)
 # the Markdown button (announce.js) copies the post's text as Markdown: the KaTeX twin while the
 # maths is typeset, the Unicode post while it is not; its icon is icons/markdown.svg, inlined
 MARKDOWN = {"katex": "markdown-katex", "unicode": "markdown-unicode"}
-# the KaTeX toggle (katex.js): the browser's own checkbox, labelled by a radical sign; ticked by
-# default; it swaps each block that differs between the two texts. (Not a switch: Safari draws
+# the KaTeX toggle (katex.js): the browser's own checkbox, labelled by the text it shows (KaTeX,
+# or Unicode once unticked); ticked by default; it swaps each block that differs between the two texts. (Not a switch: Safari draws
 # those far larger than the icons beside it.)
 TOGGLE = (
     '<label class="maths-toggle" title="Typeset maths with KaTeX" hidden>'
     '<input type="checkbox" checked autocomplete="off" aria-label="Typeset maths with KaTeX">'
-    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-    '<path d="M3 13.5l2.6-1.3 3.9 7.3L14 4.5h7"/></svg></label>'
+    '<span class="maths-mode">KaTeX</span></label>'
 )
 
 
@@ -335,7 +334,7 @@ HEAD = """<!doctype html>
       label.maths-toggle[hidden] {{ display: none; }}
       label.maths-toggle:hover, label.maths-toggle:focus-within {{ opacity: 1; }}
       label.maths-toggle input {{ margin: 0; cursor: pointer; }}
-      label.maths-toggle svg {{ display: block; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }} /* sakura hides every [aria-hidden="true"] */
+      label.maths-toggle .maths-mode {{ display: inline-block; min-width: 3.6em; font-size: 0.8em; }}
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
       button.announce[data-state="copied"] .announce-icon {{ display: none; }}
