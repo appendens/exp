@@ -287,8 +287,7 @@ def post_page(post: Post) -> str:
 
 def index_page(posts: list[Post]) -> str:
     entries = "\n".join(
-        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a></dt>
-          <dd>{esc(p.byline)}</dd>"""
+        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a></dt>"""
         for p in posts
     )
     return (
