@@ -244,11 +244,12 @@ def arrange(blocks: list[str]) -> str:
             flags=re.M,
         )
     total = len(posts) + 1
-    out = ['<div class="lead">', indent("\n".join(lead), 2), "</div>"]
+    # the wrappers sit at the level of the blocks they hold, so adding them shifts no line
+    out = ['<div class="lead">', *lead, "</div>"]
     for n, post in enumerate(posts, start=2):
         out.append(f'<div class="post" id="post-{n}">')
-        out.append(f'  <a class="post-n" href="#post-{n}">{n}/{total}</a>')
-        out.append(indent("\n".join(post), 2))
+        out.append(f'<a class="post-n" href="#post-{n}">{n}/{total}</a>')
+        out.extend(post)
         out.append("</div>")
     return "\n".join(out)
 

@@ -239,7 +239,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(content.count("<img "), 1)
         self.assertIn(
             '<figcaption class="maths-katex">Abstract <span class="math">\\(x\\)</span>.</figcaption>\n'
-            '            <figcaption class="maths-unicode" hidden>Abstract alt.</figcaption>',
+            '          <figcaption class="maths-unicode" hidden>Abstract alt.</figcaption>',
             content,
         )
 
@@ -251,7 +251,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<figure>", lead)
         self.assertIn('<p class="citation">📄 Lovelace', lead)
         self.assertEqual(len(posts), 2)
-        self.assertIn(' id="post-2">\n          <a class="post-n" href="#post-2">2/3</a>', '<div class="post"' + posts[0])
+        self.assertIn(' id="post-2">\n        <a class="post-n" href="#post-2">2/3</a>', '<div class="post"' + posts[0])
         self.assertIn("<p>Some <em>emphasis</em>", posts[0])
         self.assertIn("<p>A second post.</p>", posts[1])
         self.assertIn("<figure>", posts[1])  # a figure belongs to the post before it
