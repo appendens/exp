@@ -231,8 +231,8 @@ HEAD = """<!doctype html>
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
       #article-threads {{ margin-left: 3em; }}
       #article-threads img.thread-icon {{ display: inline; width: 1.25em; height: 1.25em; margin: 0; vertical-align: -0.2em; }}
-      /* main.css sizes the paper globe for wide screens; smaller on phones so it doesn't squeeze the title */
-      @media (max-width: 760px) {{ aside.article-meta img.icon {{ width: 28px; margin-right: 0; }} }}
+      /* on phones the globe and date take the first line and the title starts below them */
+      @media (max-width: 760px) {{ aside.article-meta img.icon {{ width: 28px; margin-right: 0; }} #article-title {{ clear: both; }} }}
     </style>
   </head>
   <body>
