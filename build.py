@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate the arc.spin.systems/exp pages from the post sources in this repo.
+r"""Generate the arc.spin.systems/exp pages from the post sources in this repo.
 
     python3 build.py [--out DIR]
 
-Reads every post at YYYY/MM/<slug>.md and writes, under DIR (default _site):
+Reads every post at YYYY/MM/<slug>.md (and, when there is one, its KaTeX twin
+YYYY/MM/<slug>.katex.md, which the page is then built from) and writes, under DIR
+(default _site):
 
     exp/index.html                      the post index
     exp/YYYY/MM/<slug>/index.html       one page per post
@@ -17,17 +19,16 @@ traversal, standard library only. Building twice gives identical bytes.
 The markdown accepted is the subset the posts use, and anything outside it is an error
 rather than a guess: front matter, paragraphs, figures (an image line with an optional
 italic caption line beneath), ## headings and - lists, with *em*, **strong**, `code`,
-[links](url) and bare URLs inline. Every image a post references must exist in this repo.
+[links](url), bare URLs and maths (\(..\), \[..\]) inline. Every image a post references must
+exist in this repo.
 """
 
 from __future__ import annotations
 
 import argparse
 import html
-import json
 import posixpath
 import re
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -43,10 +44,12 @@ MONTHS = (
 POST_PATH = re.compile(r"^(\d{4})/(0[1-9]|1[0-2])/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
 REQUIRED = ("title", "authors", "year", "url")
 # the site's text of a post: YYYY/MM/<slug>.katex.md beside the Unicode one, maths in \(..\) and
-# \[..\], rendered here with this KaTeX (katex_render.js) against its own stylesheet
+# \[..\], typeset in the browser by this KaTeX (katex.js), as on knuth-fascicles; the check
+# workflow parses every formula with the same version first (katex_render.js)
 TWIN = ".katex.md"
 KATEX_VERSION = "0.16.47"
 KATEX_CSS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.css"
+KATEX_JS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.js"
 MATH = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]")
 OPTIONAL = ("tw", "bsky")
 # thread links are shown as the bird and the butterfly (icons/, from Simple Icons, CC0)
@@ -165,17 +168,13 @@ INLINE = re.compile(
 )
 
 
-# (tex, display) -> KaTeX HTML, filled by render_math before any body is rendered
-MATH_HTML: dict[tuple[str, bool], str] = {}
-
-
 def inline(text: str) -> str:
     out, pos = [], 0
     for m in INLINE.finditer(text):
         out.append(html.escape(text[pos : m.start()], quote=False))
         tok = m.group(0)
         if m.lastgroup == "math":
-            out.append(MATH_HTML[(tok[2:-2], tok[1] == "[")])
+            out.append(f'<span class="math">{html.escape(tok, quote=False)}</span>')
         elif m.lastgroup == "code":
             out.append(f"<code>{html.escape(tok[1:-1], quote=False)}</code>")
         elif m.lastgroup == "link":
@@ -298,6 +297,8 @@ FOOT = """    <footer>
 KATEX_HEAD = (
     f'    <link rel="stylesheet" href="{KATEX_CSS}" type="text/css">\n'
     '    <style>.katex .katex-html { display: inline; } /* sakura hides every [aria-hidden="true"] */</style>\n'
+    f'    <script src="{KATEX_JS}" defer></script>\n'
+    f'    <script src="{BASE}katex.js" defer></script>\n'
 )
 
 
@@ -401,28 +402,6 @@ def check_twin(body: str, twin: str, rel: str, source: str) -> None:
             raise BuildError(f"{source}: block {n} must repeat {rel}'s image line exactly: {xi[:60]!r}")
 
 
-def render_math(items: list[tuple[str, bool]]) -> None:
-    MATH_HTML.clear()
-    if not items:
-        return
-    try:
-        proc = subprocess.run(
-            ["node", str(ROOT / "katex_render.js")],
-            input=json.dumps(items),
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
-    except FileNotFoundError:
-        raise BuildError("the posts have maths, which needs node (and katex) to render") from None
-    if proc.returncode != 0:
-        raise BuildError(proc.stderr.strip())
-    result = json.loads(proc.stdout)
-    if result["version"] != KATEX_VERSION:
-        raise BuildError(f"katex {result['version']} found; the pages are pinned to {KATEX_VERSION}")
-    MATH_HTML.update(zip(items, result["html"]))
-
-
 def load_posts() -> list[Post]:
     posts = []
     for path in sorted(ROOT.glob("[0-9][0-9][0-9][0-9]/*/*.md")):
@@ -458,7 +437,6 @@ def load_posts() -> list[Post]:
 
 def build(out: Path) -> list[Path]:
     posts = load_posts()
-    render_math(sorted({item for p in posts for item in p.math}))
     for p in posts:
         p.body_html = render_body(p.body, f"{p.year}/{p.month}", p.source)
     pages = {Path("exp/index.html"): index_page(posts)}
@@ -469,7 +447,8 @@ def build(out: Path) -> list[Path]:
         if not icon.is_file():
             raise BuildError(f"icons/{k}.svg is missing")
         pages[Path(f"exp/icons/{k}.svg")] = icon.read_text(encoding="utf-8")
-    pages[Path("exp/announce.js")] = (ROOT / "announce.js").read_text(encoding="utf-8")
+    for js in ("announce.js", "katex.js"):
+        pages[Path(f"exp/{js}")] = (ROOT / js).read_text(encoding="utf-8")
     written = []
     for rel, content in sorted(pages.items()):
         target = out / rel

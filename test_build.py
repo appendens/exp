@@ -1,5 +1,6 @@
 """Tests for build.py: python3 test_build.py"""
 
+import json
 import shutil
 import subprocess
 import tempfile
@@ -42,7 +43,7 @@ class BuildTest(unittest.TestCase):
         (self.root / "assets" / "a-paper" / "README.md").write_text("# A Paper\n")
         (self.root / "assets" / "a-paper" / "abstract.png").write_bytes(b"\x89PNG")
         (self.root / "announce.js").write_text("// announce\n")
-        shutil.copy(Path(build.__file__).parent / "katex_render.js", self.root / "katex_render.js")
+        (self.root / "katex.js").write_text("// katex\n")
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
@@ -179,23 +180,43 @@ class BuildTest(unittest.TestCase):
         page = self.page()
         self.assertNotIn("katex", page)
 
-    @unittest.skipUnless(KATEX, "node and katex are needed to render maths")
-    def test_twin_renders_maths(self):
+    def test_twin_marks_maths(self):
         self.twin(self.TWIN_BODY)
         page = self.page()
         self.assertIn(build.KATEX_CSS, page)
-        self.assertIn('<span class="katex">', page)  # inline
-        self.assertIn('<span class="katex-display">', page)  # displayed
-        self.assertIn("mississippi$", page)  # a dollar outside \( \) stays text
-        self.assertNotIn(r"\(", page.split("<article>")[1])
+        self.assertIn(f'<script src="{build.KATEX_JS}" defer></script>', page)
+        self.assertIn('<script src="/exp/katex.js" defer></script>', page)
+        self.assertIn(r'<span class="math">\(O(r \log^4 n)\)</span>', page)
+        self.assertIn(r'<span class="math">\[\Phi^{-1}\]</span>', page)
+        self.assertIn("in mississippi$ <em>", page)  # a dollar outside \( \) stays text
         self.assertIn('alt="Abstract alt."', page)  # alt text stays plain
-        self.assertEqual(page, self.page())  # deterministic
+        self.assertNotIn("katex", (self.tmp / "out/exp/index.html").read_text().split("</head>")[0])
+        self.assertTrue((self.tmp / "out/exp/katex.js").is_file())
 
-    @unittest.skipUnless(KATEX, "node and katex are needed to render maths")
-    def test_bad_tex_fails(self):
-        self.twin(self.TWIN_BODY.replace(r"\log^4 n", r"\frac{"))
-        with self.assertRaisesRegex(build.BuildError, "katex_render.js"):
-            build.build(self.tmp / "out")
+    def test_maths_is_escaped(self):
+        self.twin(self.TWIN_BODY.replace(r"\(O(r \log^4 n)\)", r"\(a < b\)"))
+        self.assertIn(r'<span class="math">\(a &lt; b\)</span>', self.page())
+
+    @unittest.skipUnless(KATEX, "node and katex are needed to parse maths")
+    def test_repo_maths_parses(self):
+        """Every formula in this repo's posts parses with the pinned KaTeX."""
+        build.ROOT = self.saved_root
+        items = sorted({item for p in build.load_posts() for item in p.math})
+        proc = subprocess.run(
+            ["node", str(self.saved_root / "katex_render.js")],
+            input=json.dumps(items), capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout)["version"], build.KATEX_VERSION)
+
+    @unittest.skipUnless(KATEX, "node and katex are needed to parse maths")
+    def test_bad_tex_is_caught(self):
+        proc = subprocess.run(
+            ["node", str(self.saved_root / "katex_render.js")],
+            input=json.dumps([[r"\frac{", False]]), capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("katex_render.js", proc.stderr)
 
     def test_bad_post_path(self):
         self.write(POST, name="Bad_Name")

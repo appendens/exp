@@ -1,10 +1,11 @@
-// Renders the maths in the posts for build.py, at build time, so the pages need no script
-// for it. Reads [[tex, display], ...] as JSON on stdin and writes
-// {"version": "...", "html": ["...", ...]} to stdout, in the same order. TeX that KaTeX
-// cannot parse is fatal: the formula and KaTeX's message go to stderr and the exit code is 1.
+// Parses the posts' maths with the pinned KaTeX, so the check workflow catches bad TeX before
+// a page is published (the pages themselves typeset it in the browser, katex.js). Reads
+// [[tex, display], ...] as JSON on stdin and writes {"version": "...", "html": [...]} to
+// stdout. TeX that KaTeX cannot parse is fatal: the formula and KaTeX's message go to stderr
+// and the exit code is 1.
 //
-// Needs the katex package (version pinned in build.py) resolvable by require(), for example
-// with NODE_PATH pointing at a node_modules that has it.
+// Needs the katex package resolvable by require(), for example with NODE_PATH pointing at a
+// node_modules that has it.
 "use strict";
 
 let katex;

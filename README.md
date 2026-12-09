@@ -21,7 +21,8 @@ assets/<slug>/
 icons/                     the bird and butterfly for thread links (CC0)
 announce.js                the loudhailer: copies "∫⠶arc⠶exp ⇴ <link>"
 build.py                   posts → HTML pages and the /exp index
-katex_render.js            renders the maths at build time (KaTeX, pinned in build.py)
+katex.js                   typesets the maths in the browser (KaTeX, pinned in build.py)
+katex_render.js            parses every formula with that KaTeX, for the check workflow
 test_build.py              its tests
 ```
 
