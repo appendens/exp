@@ -33,6 +33,7 @@ bsky:
 Some *emphasis*, **strength**, `code` and a [link](https://example.org).
 """
 
+
 class BuildTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -225,7 +226,6 @@ class BuildTest(unittest.TestCase):
         self.assertIn('<p class="maths-unicode" hidden>Some <em>emphasis</em>', content)
         self.assertEqual(content.count("📄"), 1)
         self.assertEqual(content.count("<figure>"), 1)
-
         katex = page.split('<textarea id="markdown-katex" hidden readonly>\n')[1].split("</textarea>")[0]
         unicode = page.split('<textarea id="markdown-unicode" hidden readonly>\n')[1].split("</textarea>")[0]
         self.assertIn(r"Some \(O(r \log^4 n)\)", katex)
@@ -271,6 +271,7 @@ class BuildTest(unittest.TestCase):
         self.write(POST, name="Bad_Name")
         with self.assertRaisesRegex(build.BuildError, "post paths"):
             build.build(self.tmp / "out")
+
 
 if __name__ == "__main__":
     unittest.main()
