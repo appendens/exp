@@ -19,5 +19,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      # KaTeX renders the maths at build time; pinned to build.py's KATEX_VERSION
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          v=$(python3 -c "import build; print(build.KATEX_VERSION)")
+          npm install --prefix "$RUNNER_TEMP/katex" --no-save "katex@$v"
+          echo "NODE_PATH=$RUNNER_TEMP/katex/node_modules" >> "$GITHUB_ENV"
       - run: python3 test_build.py
       - run: python3 build.py --out "$RUNNER_TEMP/site"

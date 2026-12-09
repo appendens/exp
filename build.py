@@ -24,8 +24,10 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import posixpath
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -40,6 +42,12 @@ MONTHS = (
 ).split()
 POST_PATH = re.compile(r"^(\d{4})/(0[1-9]|1[0-2])/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
 REQUIRED = ("title", "authors", "year", "url")
+# the site's text of a post: YYYY/MM/<slug>.katex.md beside the Unicode one, maths in \(..\) and
+# \[..\], rendered here with this KaTeX (katex_render.js) against its own stylesheet
+TWIN = ".katex.md"
+KATEX_VERSION = "0.16.47"
+KATEX_CSS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.css"
+MATH = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]")
 OPTIONAL = ("tw", "bsky")
 # thread links are shown as the bird and the butterfly (icons/, from Simple Icons, CC0)
 THREAD_ICONS = {"tw": "Twitter thread", "bsky": "Bluesky thread"}
@@ -65,7 +73,13 @@ class Post:
     month: str
     slug: str
     meta: dict
-    body_html: str
+    body: str  # the text the page is built from: the KaTeX twin if there is one
+    source: str  # the file that text came from, for error messages
+    body_html: str = ""
+
+    @property
+    def math(self) -> list[tuple[str, bool]]:
+        return [(m.group(1) or m.group(2), m.group(2) is not None) for m in MATH.finditer(self.body)]
 
     @property
     def href(self) -> str:
@@ -142,7 +156,8 @@ UNSUPPORTED = (
     (re.compile(r"^<"), "raw HTML"),
 )
 INLINE = re.compile(
-    r"(?P<code>`[^`]+`)"
+    r"(?P<math>\\\(.+?\\\)|\\\[.+?\\\])"
+    r"|(?P<code>`[^`]+`)"
     r"|(?P<link>\[[^\]]+\]\([^)\s]+\))"
     r"|(?P<url>https?://[^\s<>()]+[^\s<>().,;:!?'\"])"
     r"|(?P<strong>\*\*[^*]+\*\*)"
@@ -150,12 +165,18 @@ INLINE = re.compile(
 )
 
 
+# (tex, display) -> KaTeX HTML, filled by render_math before any body is rendered
+MATH_HTML: dict[tuple[str, bool], str] = {}
+
+
 def inline(text: str) -> str:
     out, pos = [], 0
     for m in INLINE.finditer(text):
         out.append(html.escape(text[pos : m.start()], quote=False))
         tok = m.group(0)
-        if m.lastgroup == "code":
+        if m.lastgroup == "math":
+            out.append(MATH_HTML[(tok[2:-2], tok[1] == "[")])
+        elif m.lastgroup == "code":
             out.append(f"<code>{html.escape(tok[1:-1], quote=False)}</code>")
         elif m.lastgroup == "link":
             label, url = re.match(r"^\[(.+)\]\((.+)\)$", tok).groups()
@@ -235,7 +256,7 @@ HEAD = """<!doctype html>
     <link rel="canonical" href="{canonical}">
     <link rel="stylesheet" href="/main.css" type="text/css">
     <link rel="stylesheet" href="https://spin.systems/stylesheets/sakura-earthly.css" type="text/css">
-    <style>
+{katex}    <style>
       figure {{ margin: 2em 0; }}
       figure img {{ display: block; max-width: 100%; height: auto; }}
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
@@ -274,6 +295,12 @@ FOOT = """    <footer>
 """
 
 
+KATEX_HEAD = (
+    f'    <link rel="stylesheet" href="{KATEX_CSS}" type="text/css">\n'
+    '    <style>.katex .katex-html { display: inline; } /* sakura hides every [aria-hidden="true"] */</style>\n'
+)
+
+
 def esc(value: str) -> str:
     return html.escape(value)
 
@@ -300,7 +327,10 @@ def post_page(post: Post) -> str:
     threads = f'        <p id="article-threads">{threads}</p>\n'
     return (
         HEAD.format(
-            title=esc(m["title"]), desc=esc(post.byline), canonical=esc(SITE + post.href)
+            title=esc(m["title"]),
+            desc=esc(post.byline),
+            canonical=esc(SITE + post.href),
+            katex=KATEX_HEAD if post.math else "",
         )
         + f"""    <main>
     <article>
@@ -326,7 +356,9 @@ def index_page(posts: list[Post]) -> str:
         for p in posts
     )
     return (
-        HEAD.format(title="∫⠶arc⠶exp", desc="Mathematical research expositions", canonical=SITE + BASE)
+        HEAD.format(
+            title="∫⠶arc⠶exp", desc="Mathematical research expositions", canonical=SITE + BASE, katex=""
+        )
         + f"""    <main>
       <section id="article-preamble">
         <h1 id="article-title">∫⠶arc⠶exp</h1>
@@ -351,9 +383,53 @@ def indent(text: str, n: int) -> str:
 # ---------------------------------------------------------------- build
 
 
+def blocks_of(text: str) -> list[str]:
+    return [b.strip() for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
+
+
+def check_twin(body: str, twin: str, rel: str, source: str) -> None:
+    """The KaTeX twin must be the same post: same blocks in the same order, a figure where
+    the post has a figure, with the identical image line (so the alt text stays plain)."""
+    a, b = blocks_of(body), blocks_of(twin)
+    if len(a) != len(b):
+        raise BuildError(f"{source}: {len(b)} blocks, but {rel} has {len(a)}; they must match one to one")
+    for n, (x, y) in enumerate(zip(a, b), start=1):
+        xi, yi = x.split("\n")[0], y.split("\n")[0]
+        if bool(IMAGE_LINE.match(xi)) != bool(IMAGE_LINE.match(yi)):
+            raise BuildError(f"{source}: block {n} is a figure in one file and text in the other")
+        if IMAGE_LINE.match(xi) and xi != yi:
+            raise BuildError(f"{source}: block {n} must repeat {rel}'s image line exactly: {xi[:60]!r}")
+
+
+def render_math(items: list[tuple[str, bool]]) -> None:
+    MATH_HTML.clear()
+    if not items:
+        return
+    try:
+        proc = subprocess.run(
+            ["node", str(ROOT / "katex_render.js")],
+            input=json.dumps(items),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+    except FileNotFoundError:
+        raise BuildError("the posts have maths, which needs node (and katex) to render") from None
+    if proc.returncode != 0:
+        raise BuildError(proc.stderr.strip())
+    result = json.loads(proc.stdout)
+    if result["version"] != KATEX_VERSION:
+        raise BuildError(f"katex {result['version']} found; the pages are pinned to {KATEX_VERSION}")
+    MATH_HTML.update(zip(items, result["html"]))
+
+
 def load_posts() -> list[Post]:
     posts = []
     for path in sorted(ROOT.glob("[0-9][0-9][0-9][0-9]/*/*.md")):
+        if path.name.endswith(TWIN):
+            if not path.with_name(path.name[: -len(TWIN)] + ".md").is_file():
+                raise BuildError(f"{path.relative_to(ROOT).as_posix()}: no post beside it")
+            continue
         rel = path.relative_to(ROOT).as_posix()
         m = POST_PATH.match(rel)
         if not m:
@@ -362,7 +438,16 @@ def load_posts() -> list[Post]:
         meta, body = parse_front_matter(path.read_text(encoding="utf-8"), rel)
         if not (ROOT / "assets" / slug / "README.md").is_file():
             raise BuildError(f"{rel}: assets/{slug}/README.md is missing")
-        posts.append(Post(year, month, slug, meta, render_body(body, posixpath.dirname(rel), rel)))
+        twin = path.with_name(f"{slug}{TWIN}")
+        source = rel
+        if twin.is_file():
+            source = twin.relative_to(ROOT).as_posix()
+            twin_text = twin.read_text(encoding="utf-8")
+            if twin_text.startswith("---"):
+                raise BuildError(f"{source}: no front matter here; it lives in {rel}")
+            check_twin(body, twin_text, rel, source)
+            body = twin_text
+        posts.append(Post(year, month, slug, meta, body, source))
     slugs = [p.slug for p in posts]
     dupes = sorted({s for s in slugs if slugs.count(s) > 1})
     if dupes:
@@ -373,6 +458,9 @@ def load_posts() -> list[Post]:
 
 def build(out: Path) -> list[Path]:
     posts = load_posts()
+    render_math(sorted({item for p in posts for item in p.math}))
+    for p in posts:
+        p.body_html = render_body(p.body, f"{p.year}/{p.month}", p.source)
     pages = {Path("exp/index.html"): index_page(posts)}
     for p in posts:
         pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/index.html")] = post_page(p)

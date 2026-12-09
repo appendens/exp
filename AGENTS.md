@@ -19,6 +19,12 @@ Commit to `master`, in one commit named `Add <slug>`:
 - `assets/<slug>/README.md`: the post title linking to `../../YYYY/MM/<slug>.md` and to its
   live page, then a table of every file in the folder: filename | first sentence of its alt.
 
+- `YYYY/MM/<slug>.katex.md`: the same post for the site, with the maths in KaTeX: `\(...\)`
+  inline, `\[...\]` displayed (a bare `$` stays text). No front matter. Block for block the same
+  as the Unicode post: one paragraph per tweet, and each figure's image line repeated exactly
+  (its alt stays the Unicode alt text), with the caption line beneath in KaTeX. The page is
+  built from this file when it exists; the Unicode post stays the verbatim record of the thread.
+
 The 📄 line is `📄 {authors} ({year}) {title} {url}`, authors by surname: `A`, `A & B`, or
 `A et al.` (first name and middle initials dropped). A line written by hand takes precedence.
 
@@ -26,7 +32,9 @@ Then add the post to the table in `README.md`. The `check` workflow must pass.
 
 ## Publishing to arc (GitLab)
 
-1. `python3 test_build.py && python3 build.py` writes `_site/exp/`. It fails, rather than
+1. `python3 test_build.py && python3 build.py` writes `_site/exp/`. Maths needs node and the
+   pinned `katex` (`KATEX_VERSION` in `build.py`) on `NODE_PATH`; the pages then load only
+   KaTeX's stylesheet, no script. It fails, rather than
    guessing, on anything malformed; fix the post, not the generator, unless the post is right.
 2. Commit every file under `_site/exp/` to `appendens/appendens.gitlab.io` twice, with the
    same message `Publish exp/<slug>`:
@@ -42,5 +50,5 @@ Then add the post to the table in `README.md`. The `check` workflow must pass.
 - Commits are by Louis Maddox, with no AI attribution in messages, trailers or PR text
   (enforced by `no-ai-attribution`).
 - Use the vocabulary as written: `tw` for Twitter, `bsky` for Bluesky.
-- `build.py` is standard library only and deterministic: no timestamps, no network, sorted
-  output. Keep it that way.
+- `build.py` is standard library only (plus node with the pinned katex, for maths) and
+  deterministic: no timestamps, no network, sorted output. Keep it that way.

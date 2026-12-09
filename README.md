@@ -12,7 +12,8 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 ## Layout
 
 ```
-YYYY/MM/<slug>.md          post source  →  arc.spin.systems/exp/YYYY/MM/<slug>/
+YYYY/MM/<slug>.md          the thread as posted (Unicode)
+YYYY/MM/<slug>.katex.md    the same, maths in KaTeX  →  arc.spin.systems/exp/YYYY/MM/<slug>/
 assets/<slug>/
 ├── README.md              asset index, linked back to the post
 ├── abstract.png           title and abstract
@@ -20,6 +21,7 @@ assets/<slug>/
 icons/                     the bird and butterfly for thread links (CC0)
 announce.js                the loudhailer: copies "∫⠶arc⠶exp ⇴ <link>"
 build.py                   posts → HTML pages and the /exp index
+katex_render.js            renders the maths at build time (KaTeX, pinned in build.py)
 test_build.py              its tests
 ```
 
@@ -35,6 +37,7 @@ repo by raw URL. The full procedure is in [AGENTS.md](AGENTS.md).
 
 - **Front matter:** `title`, `authors`, `year`, `url`, `tw`, `bsky`. URLs are stored without tracking parameters.
 - **Body:** the abstract, the 📄 line, then the thread verbatim, one paragraph per post.
+- **KaTeX twin:** `<slug>.katex.md` repeats the body with maths as `\(...\)` and `\[...\]`; the site is built from it. Same blocks, same image lines; no front matter.
 - **Figures:** each placed at its position in the thread, with the full Bluesky alt text as both `alt` and an italic caption beneath.
 - **Numbering:** `fig_NN`, zero-padded to the digit count of the post's figure total, minimum 2 (`fig_01`, `fig_001`).
 - **📄 line:** `📄 {authors} ({year}) {title} {url}`. Authors are given by surname: `A`, `A & B`, or `A et al.` A line written by hand in the post takes precedence.

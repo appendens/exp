@@ -1,11 +1,17 @@
 """Tests for build.py: python3 test_build.py"""
 
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 import build
+
+KATEX = (
+    shutil.which("node") is not None
+    and subprocess.run(["node", "-e", "require('katex')"], capture_output=True).returncode == 0
+)
 
 POST = """---
 title: "A Paper"
@@ -36,6 +42,7 @@ class BuildTest(unittest.TestCase):
         (self.root / "assets" / "a-paper" / "README.md").write_text("# A Paper\n")
         (self.root / "assets" / "a-paper" / "abstract.png").write_bytes(b"\x89PNG")
         (self.root / "announce.js").write_text("// announce\n")
+        shutil.copy(Path(build.__file__).parent / "katex_render.js", self.root / "katex_render.js")
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
@@ -139,6 +146,55 @@ class BuildTest(unittest.TestCase):
     def test_missing_icon(self):
         (self.root / "icons" / "bsky.svg").unlink()
         with self.assertRaisesRegex(build.BuildError, "icons/bsky.svg is missing"):
+            build.build(self.tmp / "out")
+
+    def twin(self, text):
+        (self.root / "2026" / "12" / "a-paper.katex.md").write_text(text)
+
+    TWIN_BODY = POST.split("---\n", 2)[2].replace(
+        "Some *emphasis*", r"Some \(O(r \log^4 n)\) and \[\Phi^{-1}\] in mississippi$ *emphasis*"
+    )
+
+    def test_twin_must_match_blocks(self):
+        self.twin(self.TWIN_BODY + "\nAn extra paragraph.\n")
+        with self.assertRaisesRegex(build.BuildError, "blocks, but"):
+            build.build(self.tmp / "out")
+
+    def test_twin_must_repeat_image_lines(self):
+        self.twin(self.TWIN_BODY.replace("![Abstract alt.]", r"![Abstract \(x\).]"))
+        with self.assertRaisesRegex(build.BuildError, "image line exactly"):
+            build.build(self.tmp / "out")
+
+    def test_twin_has_no_front_matter(self):
+        self.twin(POST)
+        with self.assertRaisesRegex(build.BuildError, "no front matter here"):
+            build.build(self.tmp / "out")
+
+    def test_twin_without_post(self):
+        (self.root / "2026" / "12" / "other.katex.md").write_text("Text.\n")
+        with self.assertRaisesRegex(build.BuildError, "no post beside it"):
+            build.build(self.tmp / "out")
+
+    def test_no_maths_no_katex(self):
+        page = self.page()
+        self.assertNotIn("katex", page)
+
+    @unittest.skipUnless(KATEX, "node and katex are needed to render maths")
+    def test_twin_renders_maths(self):
+        self.twin(self.TWIN_BODY)
+        page = self.page()
+        self.assertIn(build.KATEX_CSS, page)
+        self.assertIn('<span class="katex">', page)  # inline
+        self.assertIn('<span class="katex-display">', page)  # displayed
+        self.assertIn("mississippi$", page)  # a dollar outside \( \) stays text
+        self.assertNotIn(r"\(", page.split("<article>")[1])
+        self.assertIn('alt="Abstract alt."', page)  # alt text stays plain
+        self.assertEqual(page, self.page())  # deterministic
+
+    @unittest.skipUnless(KATEX, "node and katex are needed to render maths")
+    def test_bad_tex_fails(self):
+        self.twin(self.TWIN_BODY.replace(r"\log^4 n", r"\frac{"))
+        with self.assertRaisesRegex(build.BuildError, "katex_render.js"):
             build.build(self.tmp / "out")
 
     def test_bad_post_path(self):
