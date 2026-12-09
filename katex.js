@@ -8,10 +8,10 @@
 // to whole formulas and its plain text takes each formula's TeX source, in the post's \(...\)
 // and \[...\] delimiters; the rich-text copy is left as selected.
 //
-// The toggle, a checkbox (ticked by default), swaps the page to the Unicode post: build.py writes each block
-// that differs as a .maths-katex block followed by its hidden .maths-unicode twin. The
-// Markdown button follows it, copying the KaTeX twin or the Unicode post. If KaTeX never
-// loaded, the page shows the Unicode text rather than raw TeX.
+// The toggle, a checkbox (ticked by default), swaps the page to the Unicode post: build.py
+// writes each block that differs as a .maths-katex block followed by its hidden .maths-unicode
+// twin. The Markdown button follows it, copying the KaTeX twin or the Unicode post. If KaTeX
+// never loaded, the page shows the Unicode text rather than raw TeX.
 (() => {
   "use strict";
   const render = () => {

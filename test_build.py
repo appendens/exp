@@ -94,7 +94,8 @@ class BuildTest(unittest.TestCase):
         page = self.page()
         self.assertIn(line, page)
         self.assertIn(" hidden>", page)  # shown only by the script
-        self.assertIn('<script src="/exp/announce.js" defer></script>', page)
+        self.assertIn(f'<script src="/exp/announce.js?v={build.SCRIPTS["announce.js"]}" defer></script>', page)
+        self.assertRegex(build.SCRIPTS["announce.js"], r"^[0-9a-f]{10}$")
         index = (self.tmp / "out/exp/index.html").read_text()
         self.assertIn(line, index)
         self.assertEqual((self.tmp / "out/exp/announce.js").read_text(), "// announce\n")
@@ -186,7 +187,7 @@ class BuildTest(unittest.TestCase):
         page = self.page()
         self.assertIn(build.KATEX_CSS, page)
         self.assertIn(f'<script src="{build.KATEX_JS}" defer></script>', page)
-        self.assertIn('<script src="/exp/katex.js" defer></script>', page)
+        self.assertIn(f'<script src="/exp/katex.js?v={build.SCRIPTS["katex.js"]}" defer></script>', page)
         self.assertIn(r'<span class="math">\(O(r \log^4 n)\)</span>', page)
         self.assertIn(r'<span class="math">\[\Phi^{-1}\]</span>', page)
         self.assertIn("in mississippi$ <em>", page)  # a dollar outside \( \) stays text

@@ -27,6 +27,7 @@ exist in this repo.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import posixpath
 import re
@@ -356,7 +357,7 @@ FOOT = """    <footer>
       <p class="udflip"><small>Louis Maddox | <a href="https://twitter.com/permutans">@</a> | 2016&ndash;</small></p>
     </footer>
     <script src="https://spin.systems/javascripts/scale.fix.js"></script>
-    <script src="/exp/announce.js" defer></script>
+    <script src="{announce}" defer></script>
   </body>
 </html>
 """
@@ -364,10 +365,19 @@ FOOT = """    <footer>
 
 KATEX_HEAD = (
     f'    <link rel="stylesheet" href="{KATEX_CSS}" type="text/css">\n'
-    '    <style>.katex .katex-html { display: inline; } /* sakura hides every [aria-hidden="true"] */</style>\n'
+    '    <style>.katex .katex-html {{ display: inline; }} /* sakura hides every [aria-hidden="true"] */</style>\n'
     f'    <script src="{KATEX_JS}" defer></script>\n'
-    f'    <script src="{BASE}katex.js" defer></script>\n'
+    '    <script src="{katex_js}" defer></script>\n'
 )
+
+
+# each script is linked with a hash of its content (set by build), so a page never runs against
+# a stale cached copy of a script from before it changed
+SCRIPTS: dict[str, str] = {}
+
+
+def script(name: str) -> str:
+    return f"{BASE}{name}?v={SCRIPTS[name]}"
 
 
 def esc(value: str) -> str:
@@ -433,7 +443,7 @@ def post_page(post: Post) -> str:
             title=esc(m["title"]),
             desc=esc(post.byline),
             canonical=esc(SITE + post.href),
-            katex=KATEX_HEAD if post.math else "",
+            katex=KATEX_HEAD.format(katex_js=script("katex.js")) if post.math else "",
         )
         + f"""    <main>
     <article>
@@ -449,7 +459,7 @@ def post_page(post: Post) -> str:
 {texts}    </article>
     </main>
 """
-        + FOOT
+        + FOOT.format(announce=script("announce.js"))
     )
 
 
@@ -474,7 +484,7 @@ def index_page(posts: list[Post]) -> str:
       </section>
     </main>
 """
-        + FOOT
+        + FOOT.format(announce=script("announce.js"))
     )
 
 
@@ -538,6 +548,8 @@ def load_posts() -> list[Post]:
 
 
 def build(out: Path) -> list[Path]:
+    for js in ("announce.js", "katex.js"):
+        SCRIPTS[js] = hashlib.sha256((ROOT / js).read_bytes()).hexdigest()[:10]
     posts = load_posts()
     for p in posts:
         p.body_html = render_twins(p) if p.math else render_body(p.body, f"{p.year}/{p.month}", p.source)
