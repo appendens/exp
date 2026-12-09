@@ -43,6 +43,16 @@ REQUIRED = ("title", "authors", "year", "url")
 OPTIONAL = ("tw", "bsky")
 # thread links are shown as the bird and the butterfly (icons/, from Simple Icons, CC0)
 THREAD_ICONS = {"tw": "Twitter thread", "bsky": "Bluesky thread"}
+# the loudhailer copies "∫⠶arc⠶exp ⇴ <link>" (announce.js); hidden until the script shows it
+ANNOUNCE = "∫⠶arc⠶exp ⇴ {url}"
+LOUDHAILER = (
+    '<svg class="announce-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M3.5 10.2v3.6c0 .6.4 1 1 1h2.6l8.4 4.6V4.6L7.1 9.2H4.5c-.6 0-1 .4-1 1z"/>'
+    '<path d="M7.6 14.8l1.5 4.6h2.1l-1.3-4"/>'
+    '<path d="M18.6 9.2a4 4 0 0 1 0 5.6M20.6 7a7 7 0 0 1 0 10"/></svg>'
+    '<svg class="announce-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+)
 
 
 class BuildError(Exception):
@@ -231,6 +241,19 @@ HEAD = """<!doctype html>
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
       #article-threads {{ margin-left: 3em; }}
       #article-threads img.thread-icon {{ display: inline; width: 1.25em; height: 1.25em; margin: 0; vertical-align: -0.2em; }}
+      button.announce {{ display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; margin: -0.6em 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
+      button.announce[hidden] {{ display: none; }}
+      button.announce:hover, button.announce:focus-visible {{ opacity: 1; background: rgba(0, 0, 0, 0.06); }}
+      button.announce svg {{ width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }}
+      button.announce .announce-icon path:first-child {{ fill: currentColor; fill-opacity: 0.12; }}
+      button.announce .announce-done {{ display: none; }}
+      button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
+      button.announce[data-state="copied"] .announce-icon {{ display: none; }}
+      button.announce[data-state="copied"] .announce-done {{ display: block; }}
+      .announce-status {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
+      .announce-fallback {{ position: fixed; z-index: 10; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(32rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 0.8rem; border: 1px solid #ccc; border-radius: 0.6rem; background: #fff; box-shadow: 0 0.3rem 1.2rem rgba(0, 0, 0, 0.18); font-size: 0.9rem; }}
+      .announce-fallback p {{ margin: 0 0 0.5rem; }}
+      .announce-fallback textarea {{ display: block; width: 100%; box-sizing: border-box; resize: none; }}
       /* on phones the globe and date take the first line and the title starts below them */
       @media (max-width: 760px) {{ aside.article-meta img.icon {{ width: 28px; margin-right: 0; }} #article-title {{ clear: both; }} }}
     </style>
@@ -244,6 +267,7 @@ FOOT = """    <footer>
       <p class="udflip"><small>Louis Maddox | <a href="https://twitter.com/permutans">@</a> | 2016&ndash;</small></p>
     </footer>
     <script src="https://spin.systems/javascripts/scale.fix.js"></script>
+    <script src="/exp/announce.js" defer></script>
   </body>
 </html>
 """
@@ -251,6 +275,13 @@ FOOT = """    <footer>
 
 def esc(value: str) -> str:
     return html.escape(value)
+
+
+def announce_button(url: str) -> str:
+    return (
+        f'<button type="button" class="announce" data-announce="{esc(ANNOUNCE.format(url=url))}"'
+        f' aria-label="Copy link" title="Copy link" hidden>{LOUDHAILER}</button>'
+    )
 
 
 def post_page(post: Post) -> str:
@@ -262,7 +293,10 @@ def post_page(post: Post) -> str:
         if m.get(k)
     ]
     # the paper is linked by the globe; the threads by the bird and the butterfly
-    threads = f'        <p id="article-threads">{" ⠶ ".join(links)}</p>\n' if links else ""
+    # the loudhailer follows the thread links after a space, so if the script never runs
+    # (and the button stays hidden) no separator is left dangling
+    threads = " ".join(filter(None, [" ⠶ ".join(links), announce_button(SITE + post.href)]))
+    threads = f'        <p id="article-threads">{threads}</p>\n'
     return (
         HEAD.format(
             title=esc(m["title"]), desc=esc(post.byline), canonical=esc(SITE + post.href)
@@ -287,7 +321,7 @@ def post_page(post: Post) -> str:
 
 def index_page(posts: list[Post]) -> str:
     entries = "\n".join(
-        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a></dt>"""
+        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a> {announce_button(SITE + p.href)}</dt>"""
         for p in posts
     )
     return (
@@ -346,6 +380,7 @@ def build(out: Path) -> list[Path]:
         if not icon.is_file():
             raise BuildError(f"icons/{k}.svg is missing")
         pages[Path(f"exp/icons/{k}.svg")] = icon.read_text(encoding="utf-8")
+    pages[Path("exp/announce.js")] = (ROOT / "announce.js").read_text(encoding="utf-8")
     written = []
     for rel, content in sorted(pages.items()):
         target = out / rel

@@ -35,6 +35,7 @@ class BuildTest(unittest.TestCase):
         (self.root / "assets" / "a-paper").mkdir(parents=True)
         (self.root / "assets" / "a-paper" / "README.md").write_text("# A Paper\n")
         (self.root / "assets" / "a-paper" / "abstract.png").write_bytes(b"\x89PNG")
+        (self.root / "announce.js").write_text("// announce\n")
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
@@ -75,7 +76,19 @@ class BuildTest(unittest.TestCase):
 
     def test_no_thread_links(self):
         self.write(POST.replace("tw: https://x.com/appendens/status/1\n", "tw:\n"))
-        self.assertNotIn('id="article-threads"', self.page())
+        page = self.page()
+        self.assertNotIn('class="thread-icon"', page)
+        self.assertIn('class="announce"', page)  # the loudhailer stays
+
+    def test_announce(self):
+        line = 'data-announce="∫⠶arc⠶exp ⇴ https://arc.spin.systems/exp/2026/12/a-paper/"'
+        page = self.page()
+        self.assertIn(line, page)
+        self.assertIn(" hidden>", page)  # shown only by the script
+        self.assertIn('<script src="/exp/announce.js" defer></script>', page)
+        index = (self.tmp / "out/exp/index.html").read_text()
+        self.assertIn(line, index)
+        self.assertEqual((self.tmp / "out/exp/announce.js").read_text(), "// announce\n")
 
     def test_index_lists_posts_newest_first(self):
         (self.root / "2027" / "01").mkdir(parents=True)

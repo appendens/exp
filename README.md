@@ -18,6 +18,7 @@ assets/<slug>/
 ├── abstract.png           title and abstract
 └── fig_NN.png             figures in thread order
 icons/                     the bird and butterfly for thread links (CC0)
+announce.js                the loudhailer: copies "∫⠶arc⠶exp ⇴ <link>"
 build.py                   posts → HTML pages and the /exp index
 test_build.py              its tests
 ```
