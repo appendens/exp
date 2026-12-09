@@ -35,6 +35,9 @@ class BuildTest(unittest.TestCase):
         (self.root / "assets" / "a-paper").mkdir(parents=True)
         (self.root / "assets" / "a-paper" / "README.md").write_text("# A Paper\n")
         (self.root / "assets" / "a-paper" / "abstract.png").write_bytes(b"\x89PNG")
+        (self.root / "icons").mkdir()
+        for k in build.THREAD_ICONS:
+            (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
         self.write(POST)
         self.saved_root, build.ROOT = build.ROOT, self.root
 
@@ -65,8 +68,8 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<strong>strength</strong>", page)
         self.assertIn("<code>code</code>", page)
         self.assertIn('<a href="https://example.org">link</a>', page)
-        self.assertIn(">tw</a>", page)
-        self.assertNotIn(">bsky</a>", page)  # blank in front matter: no link
+        self.assertIn('src="/exp/icons/tw.svg" alt="Twitter thread"', page)
+        self.assertNotIn("bsky.svg", page)  # blank in front matter: no link
 
     def test_index_lists_posts_newest_first(self):
         (self.root / "2027" / "01").mkdir(parents=True)
@@ -109,6 +112,15 @@ class BuildTest(unittest.TestCase):
 
     def test_image_must_be_own_block(self):
         self.assertFails(POST + "\ntext\n![a](../../assets/a-paper/abstract.png)\n", "own block")
+
+    def test_icons_are_copied(self):
+        build.build(self.tmp / "out")
+        self.assertEqual((self.tmp / "out/exp/icons/tw.svg").read_text(), "<svg><title>tw</title></svg>")
+
+    def test_missing_icon(self):
+        (self.root / "icons" / "bsky.svg").unlink()
+        with self.assertRaisesRegex(build.BuildError, "icons/bsky.svg is missing"):
+            build.build(self.tmp / "out")
 
     def test_bad_post_path(self):
         self.write(POST, name="Bad_Name")

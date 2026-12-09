@@ -17,6 +17,7 @@ assets/<slug>/
 ├── README.md              asset index, linked back to the post
 ├── abstract.png           title and abstract
 └── fig_NN.png             figures in thread order
+icons/                     the bird and butterfly for thread links (CC0)
 build.py                   posts → HTML pages and the /exp index
 test_build.py              its tests
 ```

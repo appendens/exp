@@ -41,6 +41,8 @@ MONTHS = (
 POST_PATH = re.compile(r"^(\d{4})/(0[1-9]|1[0-2])/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
 REQUIRED = ("title", "authors", "year", "url")
 OPTIONAL = ("tw", "bsky")
+# thread links are shown as the bird and the butterfly (icons/, from Simple Icons, CC0)
+THREAD_ICONS = {"tw": "Twitter thread", "bsky": "Bluesky thread"}
 
 
 class BuildError(Exception):
@@ -228,6 +230,7 @@ HEAD = """<!doctype html>
       figure img {{ display: block; max-width: 100%; height: auto; }}
       figcaption {{ font-size: 0.9em; font-style: italic; margin-top: 0.5em; }}
       #article-threads {{ margin-left: 3em; font-variant: all-small-caps; }}
+      #article-threads img.thread-icon {{ display: inline; width: 1em; height: 1em; margin: 0; vertical-align: -0.125em; }}
       /* the floated icon squeezes long titles on phones; the paper link is in #article-threads too */
       @media (max-width: 760px) {{ #article-link {{ display: none; }} }}
     </style>
@@ -253,7 +256,12 @@ def esc(value: str) -> str:
 def post_page(post: Post) -> str:
     m = post.meta
     links = [f'<a href="{esc(m["url"])}">paper</a>']
-    links += [f'<a href="{esc(m[k])}">{k}</a>' for k in OPTIONAL if m.get(k)]
+    links += [
+        f'<a href="{esc(m[k])}" title="{THREAD_ICONS[k]}">'
+        f'<img class="thread-icon" src="{BASE}icons/{k}.svg" alt="{THREAD_ICONS[k]}"></a>'
+        for k in OPTIONAL
+        if m.get(k)
+    ]
     return (
         HEAD.format(
             title=esc(m["title"]), desc=esc(post.byline), canonical=esc(SITE + post.href)
@@ -334,6 +342,11 @@ def build(out: Path) -> list[Path]:
     pages = {Path("exp/index.html"): index_page(posts)}
     for p in posts:
         pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/index.html")] = post_page(p)
+    for k in THREAD_ICONS:
+        icon = ROOT / "icons" / f"{k}.svg"
+        if not icon.is_file():
+            raise BuildError(f"icons/{k}.svg is missing")
+        pages[Path(f"exp/icons/{k}.svg")] = icon.read_text(encoding="utf-8")
     written = []
     for rel, content in sorted(pages.items()):
         target = out / rel

@@ -33,7 +33,7 @@ Then add the post to the table in `README.md`. The `check` workflow must pass.
    - branch `www`, under `site/exp/`: the Pages job deploys it on push;
    - branch `master`, under `static/exp/`: quill copies `static/` into `site/` on every
      rebuild, so without this the next rebuild would drop the pages.
-   Include `exp/index.html` each time: it lists every post.
+   Include `exp/index.html` each time (it lists every post), and `exp/icons/` whenever it changes.
 3. Check `https://arc.spin.systems/exp/YYYY/MM/<slug>/` loads with its images.
 
 ## Rules
