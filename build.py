@@ -4,7 +4,8 @@ r"""Generate the arc.spin.systems/exp pages from the post sources in this repo.
     python3 build.py [--out DIR]
 
 Reads every post at YYYY/MM/<slug>.md (and, when there is one, its KaTeX twin
-YYYY/MM/<slug>.katex.md, which the page is then built from) and writes, under DIR
+YYYY/MM/<slug>.katex.md, which the page is then built from, with the Unicode text beside it for
+the KaTeX toggle) and writes, under DIR
 (default _site):
 
     exp/index.html                      the post index
@@ -57,12 +58,24 @@ THREAD_ICONS = {"tw": "Twitter thread", "bsky": "Bluesky thread"}
 # the loudhailer copies "∫⠶arc⠶exp ⇴ <link>" (announce.js); hidden until the script shows it
 ANNOUNCE = "∫⠶arc⠶exp ⇴ {url}"
 LOUDHAILER = (
-    '<svg class="announce-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<svg class="announce-icon loudhailer" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
     '<path d="M3.5 10.2v3.6c0 .6.4 1 1 1h2.6l8.4 4.6V4.6L7.1 9.2H4.5c-.6 0-1 .4-1 1z"/>'
     '<path d="M7.6 14.8l1.5 4.6h2.1l-1.3-4"/>'
     '<path d="M18.6 9.2a4 4 0 0 1 0 5.6M20.6 7a7 7 0 0 1 0 10"/></svg>'
+    "{done}"
+)
+DONE = (
     '<svg class="announce-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
     '<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+)
+LOUDHAILER = LOUDHAILER.format(done=DONE)
+# the Markdown button (announce.js) copies the post's text as Markdown: the KaTeX twin while the
+# maths is typeset, the Unicode post while it is not; its icon is icons/markdown.svg, inlined
+MARKDOWN = {"katex": "markdown-katex", "unicode": "markdown-unicode"}
+# the KaTeX toggle (katex.js) swaps each block that differs between the two texts; on by default
+TOGGLE = (
+    '<button type="button" class="maths-toggle" aria-pressed="true" aria-label="KaTeX maths"'
+    ' title="Typeset maths with KaTeX" hidden><span class="math">\\(\\KaTeX\\)</span></button>'
 )
 
 
@@ -78,6 +91,8 @@ class Post:
     meta: dict
     body: str  # the text the page is built from: the KaTeX twin if there is one
     source: str  # the file that text came from, for error messages
+    plain: str  # the Unicode post's text (the same as body when there is no twin)
+    rel: str  # the Unicode post's path
     body_html: str = ""
 
     @property
@@ -201,6 +216,10 @@ def image_src(path: str, post_dir: str, where: str) -> str:
 
 
 def render_body(text: str, post_dir: str, where: str) -> str:
+    return "\n".join(render_blocks(text, post_dir, where))
+
+
+def render_blocks(text: str, post_dir: str, where: str) -> list[str]:
     blocks = [b for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
     out = []
     for block in blocks:
@@ -239,7 +258,34 @@ def render_body(text: str, post_dir: str, where: str) -> str:
         if any(IMAGE_LINE.match(line) for line in lines):
             raise BuildError(f"{where}: an image must start its own block: {block[:60]!r}")
         out.append(f"<p>{inline(' '.join(lines))}</p>")
+    return out
+
+
+def render_twins(post: Post) -> str:
+    """The page body for a post with maths: each block once where the two texts render alike,
+    otherwise the KaTeX block, then the Unicode one hidden, for katex.js to swap."""
+    post_dir = f"{post.year}/{post.month}"
+    out = []
+    for k, u in zip(
+        render_blocks(post.body, post_dir, post.source), render_blocks(post.plain, post_dir, post.rel)
+    ):
+        if k == u:
+            out.append(k)
+        else:
+            out.append(re.sub(r"^<(\w+)", r'<\1 class="maths-katex"', k))
+            out.append(re.sub(r"^<(\w+)", r'<\1 class="maths-unicode" hidden', u))
     return "\n".join(out)
+
+
+def markdown(text: str, post_dir: str, where: str) -> str:
+    """A post's text as the Markdown button copies it: as written, with image paths absolute."""
+    lines = []
+    for line in text.strip().split("\n"):
+        image = IMAGE_LINE.match(line.rstrip())
+        if image:
+            line = f"![{image.group(1)}]({image_src(image.group(2), post_dir, where)})"
+        lines.append(line)
+    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------- pages
@@ -266,7 +312,12 @@ HEAD = """<!doctype html>
       button.announce:hover, button.announce:focus-visible {{ opacity: 1; color: inherit; background: rgba(0, 0, 0, 0.06); border-color: transparent; }}
       button.announce svg {{ width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }}
       button.announce .announce-icon {{ display: block; }} /* sakura hides every [aria-hidden="true"] */
-      button.announce .announce-icon path:first-child {{ fill: currentColor; fill-opacity: 0.12; }}
+      button.announce .loudhailer path:first-child {{ fill: currentColor; fill-opacity: 0.12; }}
+      button.announce svg.markdown-icon {{ fill: currentColor; stroke: none; }}
+      button.maths-toggle {{ display: inline-block; margin: -0.6em 0; padding: 0.15em 0.35em; border: 0; border-radius: 0.3em; background: transparent; color: inherit; font-size: 0.85em; line-height: 1; opacity: 0.8; cursor: pointer; vertical-align: middle; }}
+      button.maths-toggle[hidden] {{ display: none; }}
+      button.maths-toggle[aria-pressed="false"] {{ opacity: 0.35; }}
+      button.maths-toggle:hover, button.maths-toggle:focus-visible {{ opacity: 1; color: inherit; background: rgba(0, 0, 0, 0.06); border-color: transparent; }}
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
       button.announce[data-state="copied"] .announce-icon {{ display: none; }}
@@ -313,6 +364,30 @@ def announce_button(url: str) -> str:
     )
 
 
+def markdown_button(source: str) -> str:
+    path = ROOT / "icons" / "markdown.svg"
+    if not path.is_file():
+        raise BuildError("icons/markdown.svg is missing")
+    d = re.search(r'<path d="([^"]+)"', path.read_text(encoding="utf-8"))
+    if not d:
+        raise BuildError("icons/markdown.svg: no path")
+    icon = (
+        '<svg class="announce-icon markdown-icon" viewBox="0 0 24 24" aria-hidden="true"'
+        f' focusable="false"><path d="{esc(d.group(1))}"/></svg>'
+    )
+    return (
+        f'<button type="button" class="announce" id="copy-markdown" data-announce-source="{source}"'
+        ' data-announce-noun="Markdown" aria-label="Copy as Markdown" title="Copy as Markdown"'
+        f" hidden>{icon}{DONE}</button>"
+    )
+
+
+def markdown_text(id_: str, text: str) -> str:
+    # a textarea holds text with nothing but & and < escaped; the newline after the tag is
+    # dropped by the parser, so the text keeps its first line whatever that is
+    return f'      <textarea id="{id_}" hidden readonly>\n{html.escape(text, quote=False)}</textarea>\n'
+
+
 def post_page(post: Post) -> str:
     m = post.meta
     links = [
@@ -322,9 +397,19 @@ def post_page(post: Post) -> str:
         if m.get(k)
     ]
     # the paper is linked by the globe; the threads by the bird and the butterfly
-    # the loudhailer follows the thread links after a space, so if the script never runs
-    # (and the button stays hidden) no separator is left dangling
-    threads = " ".join(filter(None, [" ⠶ ".join(links), announce_button(SITE + post.href)]))
+    # then the buttons, each after a space, so if the scripts never run (and the buttons stay
+    # hidden) no separator is left dangling: the KaTeX toggle (pages with maths), the Markdown
+    # button, the loudhailer
+    post_dir = f"{post.year}/{post.month}"
+    texts = markdown_text(MARKDOWN["unicode"], markdown(post.plain, post_dir, post.rel))
+    if post.math:
+        texts = markdown_text(MARKDOWN["katex"], markdown(post.body, post_dir, post.source)) + texts
+    buttons = [
+        TOGGLE if post.math else "",
+        markdown_button(MARKDOWN["katex" if post.math else "unicode"]),
+        announce_button(SITE + post.href),
+    ]
+    threads = " ".join(filter(None, [" ⠶ ".join(links), *buttons]))
     threads = f'        <p id="article-threads">{threads}</p>\n'
     return (
         HEAD.format(
@@ -344,7 +429,7 @@ def post_page(post: Post) -> str:
       <section id="article-content">
 {indent(post.body_html, 8)}
       </section>
-    </article>
+{texts}    </article>
     </main>
 """
         + FOOT
@@ -425,8 +510,8 @@ def load_posts() -> list[Post]:
             if twin_text.startswith("---"):
                 raise BuildError(f"{source}: no front matter here; it lives in {rel}")
             check_twin(body, twin_text, rel, source)
-            body = twin_text
-        posts.append(Post(year, month, slug, meta, body, source))
+        text = twin.read_text(encoding="utf-8") if twin.is_file() else body
+        posts.append(Post(year, month, slug, meta, text, source, body, rel))
     slugs = [p.slug for p in posts]
     dupes = sorted({s for s in slugs if slugs.count(s) > 1})
     if dupes:
@@ -438,7 +523,7 @@ def load_posts() -> list[Post]:
 def build(out: Path) -> list[Path]:
     posts = load_posts()
     for p in posts:
-        p.body_html = render_body(p.body, f"{p.year}/{p.month}", p.source)
+        p.body_html = render_twins(p) if p.math else render_body(p.body, f"{p.year}/{p.month}", p.source)
     pages = {Path("exp/index.html"): index_page(posts)}
     for p in posts:
         pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/index.html")] = post_page(p)

@@ -47,6 +47,7 @@ class BuildTest(unittest.TestCase):
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
+        (self.root / "icons" / "markdown.svg").write_text('<svg><path d="M0 0h24"/></svg>')
         self.write(POST)
         self.saved_root, build.ROOT = build.ROOT, self.root
 
@@ -192,6 +193,44 @@ class BuildTest(unittest.TestCase):
         self.assertIn('alt="Abstract alt."', page)  # alt text stays plain
         self.assertNotIn("katex", (self.tmp / "out/exp/index.html").read_text().split("</head>")[0])
         self.assertTrue((self.tmp / "out/exp/katex.js").is_file())
+
+    def test_markdown_button(self):
+        page = self.page()
+        self.assertIn('id="copy-markdown" data-announce-source="markdown-unicode"', page)
+        self.assertIn('<path d="M0 0h24"/>', page)
+        self.assertNotIn('class="maths-toggle"', page)  # no maths, no toggle
+        self.assertNotIn('id="markdown-katex"', page)
+        text = page.split('<textarea id="markdown-unicode" hidden readonly>\n')[1].split("</textarea>")[0]
+        self.assertTrue(text.startswith(f"![Abstract alt.]({build.RAW}assets/a-paper/abstract.png)\n"))
+        self.assertNotIn("title:", text)  # front matter stays out
+        self.assertTrue(text.endswith("[link](https://example.org).\n"))
+
+    def test_markdown_text_is_escaped(self):
+        self.write(POST.replace("Some *emphasis*", "x < y & </textarea><script>"))
+        page = self.page()
+        self.assertIn("x &lt; y &amp; &lt;/textarea&gt;&lt;script&gt;, **strength**", page)
+
+    def test_missing_markdown_icon(self):
+        (self.root / "icons" / "markdown.svg").unlink()
+        with self.assertRaisesRegex(build.BuildError, "icons/markdown.svg is missing"):
+            build.build(self.tmp / "out")
+
+    def test_twin_toggle(self):
+        self.twin(self.TWIN_BODY)
+        page = self.page()
+        content = page.split('<section id="article-content">')[1].split("</section>")[0]
+        self.assertIn(build.TOGGLE, page)
+        self.assertIn('data-announce-source="markdown-katex"', page)
+        # blocks that differ come twice, the Unicode one hidden; the rest once
+        self.assertIn('<p class="maths-katex">Some <span class="math">', content)
+        self.assertIn('<p class="maths-unicode" hidden>Some <em>emphasis</em>', content)
+        self.assertEqual(content.count("📄"), 1)
+        self.assertEqual(content.count("<figure>"), 1)
+        katex = page.split('<textarea id="markdown-katex" hidden readonly>\n')[1].split("</textarea>")[0]
+        unicode = page.split('<textarea id="markdown-unicode" hidden readonly>\n')[1].split("</textarea>")[0]
+        self.assertIn(r"Some \(O(r \log^4 n)\)", katex)
+        self.assertIn("Some *emphasis*", unicode)
+        self.assertIn(build.RAW + "assets/a-paper/abstract.png", katex)
 
     def test_maths_is_escaped(self):
         self.twin(self.TWIN_BODY.replace(r"\(O(r \log^4 n)\)", r"\(a < b\)"))

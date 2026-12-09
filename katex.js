@@ -7,10 +7,14 @@
 // HTML, and a plain copy takes both ("F L FL"). As in KaTeX's copy-tex, a selection is widened
 // to whole formulas and its plain text takes each formula's TeX source, in the post's \(...\)
 // and \[...\] delimiters; the rich-text copy is left as selected.
+//
+// The toggle (on by default) swaps the page to the Unicode post: build.py writes each block
+// that differs as a .maths-katex block followed by its hidden .maths-unicode twin. The
+// Markdown button follows it, copying the KaTeX twin or the Unicode post. If KaTeX never
+// loaded, the page shows the Unicode text rather than raw TeX.
 (() => {
   "use strict";
   const render = () => {
-    if (!window.katex) return;
     document.querySelectorAll("span.math").forEach((el) => {
       if (el.dataset.katex) return;
       const tex = el.textContent.trim();
@@ -19,8 +23,26 @@
       el.dataset.katex = "1";
     });
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
-  else render();
+  const show = (typeset) => {
+    document.querySelectorAll(".maths-katex").forEach((el) => { el.hidden = !typeset; });
+    document.querySelectorAll(".maths-unicode").forEach((el) => { el.hidden = typeset; });
+    const markdown = document.getElementById("copy-markdown");
+    if (markdown) markdown.dataset.announceSource = typeset ? "markdown-katex" : "markdown-unicode";
+  };
+  const start = () => {
+    if (!window.katex) return show(false);
+    render();
+    const toggle = document.querySelector("button.maths-toggle");
+    if (!toggle) return;
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const typeset = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(typeset));
+      show(typeset);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 
   const formula = (node) => {
     const el = node instanceof Element ? node : node.parentElement;

@@ -1,12 +1,12 @@
 // The loudhailer: copies a post's share line, "∫⠶arc⠶exp ⇴ <link>", which build.py writes
-// into each button's data-announce. Buttons are hidden in the HTML and shown here, so a page
+// into each button's data-announce. The Markdown button works the same way, copying the text
+// of the hidden textarea named by its data-announce-source (katex.js switches which one).
+// Buttons are hidden in the HTML and shown here, so a page
 // without this script never shows a button that does nothing. A tick shows once the
 // clipboard has the line; if the browser refuses, the line is shown selected in a small
 // panel to copy by hand. Adapted from mibz2's announce.js.
 (() => {
   "use strict";
-
-  const LABEL = "Copy link";
 
   const copy = async (text) => {
     try {
@@ -45,20 +45,21 @@
     return s;
   };
 
-  const fallback = (text, from) => {
+  const fallback = (text, from, noun) => {
     const old = document.querySelector(".announce-fallback");
     if (old) old.remove();
     const panel = document.createElement("div");
     panel.className = "announce-fallback";
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Link to copy");
+    const Noun = noun[0].toUpperCase() + noun.slice(1);
+    panel.setAttribute("aria-label", `${Noun} to copy`);
     const note = document.createElement("p");
-    note.textContent = "Copying was blocked. The link is selected: copy it from here.";
+    note.textContent = `Copying was blocked. The ${noun} is selected: copy it from here.`;
     const field = document.createElement("textarea");
     field.readOnly = true;
-    field.rows = 2;
+    field.rows = text.includes("\n") ? 8 : 2;
     field.value = text;
-    field.setAttribute("aria-label", "Link");
+    field.setAttribute("aria-label", Noun);
     const close = document.createElement("button");
     close.type = "button";
     close.textContent = "Close";
@@ -79,25 +80,35 @@
     field.select();
   };
 
-  document.querySelectorAll("button.announce[data-announce]").forEach((b) => {
+  document.querySelectorAll("button.announce").forEach((b) => {
+    const label = b.title;
+    const noun = b.dataset.announceNoun || "link";
+    const read = () => {
+      if (b.dataset.announceSource) {
+        const source = document.getElementById(b.dataset.announceSource);
+        return source ? source.value : "";
+      }
+      return b.dataset.announce || "";
+    };
+    if (!read()) return;
     b.hidden = false;
     let timer = 0;
     b.addEventListener("click", async () => {
-      const text = b.dataset.announce;
+      const text = read();
       delete b.dataset.state;
       if (await copy(text)) {
         b.dataset.state = "copied";
         b.title = "Copied";
         const s = status();
         s.textContent = "";
-        s.textContent = "Copied link";
+        s.textContent = `Copied ${noun}`;
         clearTimeout(timer);
         timer = setTimeout(() => {
           delete b.dataset.state;
-          b.title = LABEL;
+          b.title = label;
         }, 1800);
       } else {
-        fallback(text, b);
+        fallback(text, b, noun);
       }
     });
   });
