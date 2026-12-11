@@ -76,8 +76,6 @@
       if (!post.querySelector(":scope > p")) return;
       add(post, "Copy this post's text", () => text(shown(post.querySelectorAll(":scope > p"))));
     });
-    const citation = document.querySelector("#article-content .lead .citation");
-    if (citation) add(citation, "Copy the citation", () => text([citation]));
     document.querySelectorAll("#article-content figure").forEach((fig) => {
       const caps = fig.querySelectorAll("figcaption");
       if (!caps.length) return;
