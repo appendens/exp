@@ -14,7 +14,7 @@
   if (!label) return;
   const box = label.querySelector("input");
   const mode = label.querySelector(".layout-mode");
-  const figures = () => document.querySelectorAll("#article-content .post figure");
+  const figures = () => document.querySelectorAll("#article-content figure");
 
   function set(handout, save) {
     root.classList.toggle("handout", handout);
@@ -48,12 +48,12 @@
 
   document.addEventListener("click", (e) => {
     if (!root.classList.contains("handout")) return;
-    const img = e.target.closest("#article-content .post figure img");
+    const img = e.target.closest("#article-content figure img");
     if (img) flip(img);
   });
   document.addEventListener("keydown", (e) => {
     if (!root.classList.contains("handout") || (e.key !== "Enter" && e.key !== " ")) return;
-    const img = e.target.closest && e.target.closest("#article-content .post figure img");
+    const img = e.target.closest && e.target.closest("#article-content figure img");
     if (img) { e.preventDefault(); flip(img); }
   });
   box.addEventListener("change", () => set(box.checked, true));

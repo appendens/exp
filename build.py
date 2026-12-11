@@ -396,14 +396,14 @@ HEAD = """<!doctype html>
       label.maths-toggle input, label.layout-toggle input {{ margin: 0; cursor: pointer; }}
       label.maths-toggle .maths-mode, label.layout-toggle .layout-mode {{ display: inline-block; min-width: 3.6em; font-size: 0.8em; }}
       /* the handout: each post's figure small on the left, its description beside it */
-      .handout .post figure {{ display: grid; grid-template-columns: minmax(8.5em, 36%) 1fr; gap: 0 1.3em; align-items: start; margin-top: 1.3em; }}
-      .handout .post figure img {{ width: 100%; margin: 0; padding: 0.35em; cursor: zoom-in; transition: box-shadow 0.15s; }}
-      .handout .post figure img:hover, .handout .post figure img:focus-visible {{ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); outline: none; }}
-      .handout .post figure figcaption {{ margin-top: 0; font-size: 0.82em; }}
-      .handout .post figure.open {{ display: block; }}
-      .handout .post figure.open img {{ margin: 0 auto; padding: 0.8em; cursor: zoom-out; }}
-      .handout .post figure.open figcaption {{ margin-top: 0.9em; }}
-      @media (max-width: 760px) {{ .handout .post figure {{ grid-template-columns: 40% 1fr; gap: 0 0.8em; }} .handout .post figure figcaption {{ padding-left: 0.6em; }} }}
+      .handout #article-content figure {{ display: grid; grid-template-columns: minmax(8.5em, 36%) 1fr; gap: 0 1.3em; align-items: start; margin-top: 1.3em; }}
+      .handout #article-content figure img {{ width: 100%; margin: 0; padding: 0.35em; cursor: zoom-in; transition: box-shadow 0.15s; }}
+      .handout #article-content figure img:hover, .handout #article-content figure img:focus-visible {{ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); outline: none; }}
+      .handout #article-content figure figcaption {{ margin-top: 0; font-size: 0.82em; }}
+      .handout #article-content figure.open {{ display: block; }}
+      .handout #article-content figure.open img {{ margin: 0 auto; padding: 0.8em; cursor: zoom-out; }}
+      .handout #article-content figure.open figcaption {{ margin-top: 0.9em; }}
+      @media (max-width: 760px) {{ .handout #article-content figure {{ grid-template-columns: 40% 1fr; gap: 0 0.8em; }} .handout #article-content figure figcaption {{ padding-left: 0.6em; }} }}
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
       button.announce[data-state="copied"] .announce-icon {{ display: none; }}
@@ -465,10 +465,9 @@ def script(name: str) -> str:
 
 
 def thread_figures(post: Post) -> bool:
-    """Whether the thread itself has figures (the lead's abstract does not count): only then
-    is there a layout to choose."""
-    lead = 1 if '<div class="lead">' in post.body_html else 0
-    return post.body_html.count("<figure>") > lead
+    """Whether the post has figures (the lead's abstract included): only then is there a
+    layout to choose."""
+    return "<figure>" in post.body_html
 
 
 def esc(value: str) -> str:
