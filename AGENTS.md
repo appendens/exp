@@ -36,13 +36,12 @@ Then add the post to the table in `README.md`. The `check` workflow must pass.
    pinned KaTeX (`KATEX_VERSION` in `build.py`) and `katex.js` to typeset it; with node and that
    katex on `NODE_PATH`, the tests also parse every formula, as the check workflow does. It fails, rather than
    guessing, on anything malformed; fix the post, not the generator, unless the post is right.
-2. Commit every file under `_site/exp/` to `appendens/appendens.gitlab.io` twice, with the
-   same message `Publish exp/<slug>`:
-   - branch `www`, under `site/exp/`: the Pages job deploys it on push;
-   - branch `master`, under `static/exp/`: quill copies `static/` into `site/` on every
-     rebuild, so without this the next rebuild would drop the pages.
-   Include `exp/index.html` each time (it lists every post), and `exp/icons/`,
-   `exp/announce.js` and `exp/katex.js` whenever they change.
+2. The Pages job in `appendens/appendens.gitlab.io` builds exp itself from a pinned commit of
+   this repository and refuses to deploy unless the build matches the pinned digest. To publish,
+   set `EXP_COMMIT` to the master commit and `EXP_DIGEST` to
+   `(cd _site && LC_ALL=C find . -type f -print0 | sort -z | xargs -0 sha256sum) | sha256sum`
+   in its `.gitlab-ci.yml` on both `www` (the deploy) and `master` (quill's source, `[skip ci]`),
+   with the message `Publish exp/<slug>`. No built pages are copied by hand.
 3. Check `https://arc.spin.systems/exp/YYYY/MM/<slug>/` loads with its images.
 
 ## Rules
