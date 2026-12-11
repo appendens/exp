@@ -403,6 +403,14 @@ HEAD = """<!doctype html>
       .handout #article-content figure.open {{ display: block; }}
       .handout #article-content figure.open img {{ margin: 0 auto; padding: 0.8em; cursor: zoom-out; }}
       .handout #article-content figure.open figcaption {{ margin-top: 0.9em; }}
+      /* in the handout the lead is one row: the abstract small on the left, its description and the citation beside it */
+      .handout #article-content .lead {{ display: grid; grid-template-columns: minmax(8.5em, 36%) 1fr; gap: 0 1.3em; align-items: start; }}
+      .handout #article-content .lead figure {{ display: contents; }}
+      .handout #article-content .lead figure img {{ grid-row: 1 / span 2; }}
+      .handout #article-content .lead .citation {{ margin: 0.8em 0 0; text-align: left; font-size: 0.82em; }}
+      .handout #article-content .lead:has(figure.open) {{ display: block; }}
+      .handout #article-content .lead:has(figure.open) figure {{ display: block; }}
+      .handout #article-content .lead:has(figure.open) .citation {{ text-align: center; }}
       @media (max-width: 760px) {{ .handout #article-content figure {{ grid-template-columns: 40% 1fr; gap: 0 0.8em; }} .handout #article-content figure figcaption {{ padding-left: 0.6em; }} }}
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
@@ -418,6 +426,7 @@ HEAD = """<!doctype html>
       .copy-caption figcaption {{ padding-right: 2.2em; }}
       .copy-button {{ position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.9em; padding: 0; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 0.45em; background: rgba(255, 255, 255, 0.85); color: inherit; opacity: 0; cursor: pointer; transition: opacity 0.15s; }}
       .post > .copy-button {{ top: 1.3em; }}
+      .lead .citation.copyable {{ padding-right: 2.2em; }}
       .copyable:hover > .copy-button, .copyable:focus-within > .copy-button, .copy-button:focus-visible {{ opacity: 0.6; }}
       .copy-button:hover {{ opacity: 1 !important; background: #fff; border-color: rgba(0, 0, 0, 0.18); }}
       .copy-button svg {{ display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }}
