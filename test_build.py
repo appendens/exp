@@ -261,7 +261,7 @@ class BuildTest(unittest.TestCase):
 
     def test_layout_twin_citation(self):
         self.twin(self.TWIN_BODY.replace("📄 Lovelace", r"📄 \(x\) Lovelace"))
-        lead = self.page().split('<div class="lead">')[1].split("</div>")[0]
+        lead = self.page().split('<div class="lead" id="post-1">')[1].split("</div>")[0]
         self.assertIn('<p class="citation maths-katex">📄 <span class="math">', lead)
         self.assertIn('<p class="citation maths-unicode" hidden>📄 Lovelace', lead)
 

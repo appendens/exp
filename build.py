@@ -97,7 +97,7 @@ LAYOUT_TOGGLE = (
     '<span class="layout-mode">Slides</span></label>'
 )
 LAYOUT_HEAD = (
-    "    <script>try {{ if (localStorage.getItem(\"exp-layout\") === \"handout\") "
+    "    <script id=\"layout-init\">try {{ if (localStorage.getItem(\"exp-layout\") === \"handout\") "
     "document.documentElement.classList.add(\"handout\"); }} catch (e) {{}}</script>\n"
     '    <script src="{layout_js}" defer></script>\n'
 )
@@ -263,7 +263,7 @@ def arrange(blocks: list[str]) -> str:
         )
     total = len(posts) + 1
     # the wrappers sit at the level of the blocks they hold, so adding them shifts no line
-    out = ['<div class="lead">', *lead, "</div>"]
+    out = ['<div class="lead" id="post-1">', f'<a class="post-n" href="#post-1">1/{total}</a>', *lead, "</div>"]
     for n, post in enumerate(posts, start=2):
         out.append(f'<div class="post" id="post-{n}">')
         out.append(f'<a class="post-n" href="#post-{n}">{n}/{total}</a>')
@@ -404,9 +404,10 @@ HEAD = """<!doctype html>
       .handout #article-content figure.open img {{ margin: 0 auto; padding: 0.8em; cursor: zoom-out; }}
       .handout #article-content figure.open figcaption {{ margin-top: 0.9em; }}
       /* in the handout the lead is one row: the abstract small on the left, its description and the citation beside it */
-      .handout #article-content .lead {{ display: grid; grid-template-columns: minmax(8.5em, 36%) 1fr; gap: 0 1.3em; align-items: start; }}
+      .handout #article-content .lead {{ display: grid; grid-template-columns: minmax(8.5em, 36%) 1fr; grid-template-rows: auto auto 1fr; gap: 0 1.3em; align-items: start; }}
+      .handout #article-content .lead .post-n {{ grid-column: 1 / -1; }}
       .handout #article-content .lead figure {{ display: contents; }}
-      .handout #article-content .lead figure img {{ grid-row: 1 / span 2; }}
+      .handout #article-content .lead figure img {{ grid-row: 2 / span 2; }}
       .handout #article-content .lead .citation {{ margin: 0.8em 0 0; text-align: left; font-size: 0.82em; }}
       .handout #article-content .lead:has(figure.open) {{ display: block; }}
       .handout #article-content .lead:has(figure.open) figure {{ display: block; }}
