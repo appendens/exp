@@ -53,7 +53,10 @@ KATEX_VERSION = "0.16.47"
 KATEX_CSS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.css"
 KATEX_JS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.js"
 MATH = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]")
-OPTIONAL = ("tw", "bsky")
+OPTIONAL = ("tw", "bsky", "posted")
+# posted: the date the post went up (YYYY-MM-DD); posts are listed newest first by it, so two
+# posts in the same month keep the order they were posted in
+POSTED = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
 # thread links are shown as the bird and the butterfly (icons/, from Simple Icons, CC0)
 THREAD_ICONS = {"tw": "Twitter thread", "bsky": "Bluesky thread"}
 # the loudhailer copies "∫⠶arc⠶exp ⇴ <link>" (announce.js); hidden until the script shows it
@@ -508,7 +511,7 @@ def post_page(post: Post) -> str:
     links = [
         f'<a href="{esc(m[k])}" title="{THREAD_ICONS[k]}">'
         f'<img class="thread-icon" src="{BASE}icons/{k}.svg" alt="{THREAD_ICONS[k]}"></a>'
-        for k in OPTIONAL
+        for k in THREAD_ICONS
         if m.get(k)
     ]
     # the paper is linked by the globe; the threads by the bird and the butterfly
@@ -633,8 +636,13 @@ def load_posts() -> list[Post]:
     dupes = sorted({s for s in slugs if slugs.count(s) > 1})
     if dupes:
         raise BuildError(f"slugs must be unique across dates (they name assets/<slug>/): {dupes}")
-    # newest first; ties broken by slug so the order never depends on the filesystem
-    return sorted(posts, key=lambda p: (p.year, p.month, p.slug), reverse=True)
+    for p in posts:
+        posted = str(p.meta.get("posted") or "")
+        if posted and not (POSTED.match(posted) and posted[:7] == f"{p.year}-{p.month}"):
+            raise BuildError(f"{p.rel}: posted must be a YYYY-MM-DD date in {p.year}-{p.month}: {posted!r}")
+    # newest first by the date posted (a post without one counts as the start of its month);
+    # ties broken by slug so the order never depends on the filesystem
+    return sorted(posts, key=lambda p: (str(p.meta.get("posted") or f"{p.year}-{p.month}-00"), p.slug), reverse=True)
 
 
 def build(out: Path) -> list[Path]:

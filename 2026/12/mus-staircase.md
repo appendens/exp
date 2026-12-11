@@ -5,6 +5,7 @@ authors:
   - Dominik Köppl
 year: 2026
 url: https://arxiv.org/abs/2612.07135v1
+posted: 2026-12-08
 tw: https://x.com/appendens/status/2130425221731557788
 bsky: https://bsky.app/profile/permutans.bsky.social/post/3n46ukes6ws2z
 ---
