@@ -44,6 +44,8 @@ class BuildTest(unittest.TestCase):
         (self.root / "assets" / "a-paper" / "abstract.png").write_bytes(b"\x89PNG")
         (self.root / "announce.js").write_text("// announce\n")
         (self.root / "katex.js").write_text("// katex\n")
+        (self.root / "layout.js").write_text("// layout\n")
+        (self.root / "copy.js").write_text("// copy\n")
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")

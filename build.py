@@ -84,6 +84,21 @@ TOGGLE = (
     '<span class="maths-mode">KaTeX</span></label>'
 )
 
+# the layout toggle (layout.js): figures as slides (full width, the description beneath; the
+# default) or as a handout (small, to the left, the description beside it), like printed slides
+# with or without notes; the choice is kept in the browser and applied before the page paints
+TIP_LAYOUT = "Figures as slides, full width; tick for a handout"
+LAYOUT_TOGGLE = (
+    f'<label class="layout-toggle" title="{TIP_LAYOUT}" hidden>'
+    f'<input type="checkbox" autocomplete="off" title="{TIP_LAYOUT}" aria-label="Show figures as a handout">'
+    '<span class="layout-mode">Slides</span></label>'
+)
+LAYOUT_HEAD = (
+    "    <script>try {{ if (localStorage.getItem(\"exp-layout\") === \"handout\") "
+    "document.documentElement.classList.add(\"handout\"); }} catch (e) {{}}</script>\n"
+    '    <script src="{layout_js}" defer></script>\n'
+)
+
 
 class BuildError(Exception):
     pass
@@ -351,7 +366,7 @@ HEAD = """<!doctype html>
     <link rel="canonical" href="{canonical}">
     <link rel="stylesheet" href="/main.css" type="text/css">
     <link rel="stylesheet" href="https://spin.systems/stylesheets/sakura-earthly.css" type="text/css">
-{katex}    <style>
+{katex}{layout}    <style>
       .lead {{ margin: 0 0 2.5em; }}
       .lead figure {{ margin: 0; }}
       .lead .citation {{ margin: 1.2em 0 0; font-size: 0.9em; line-height: 1.6; text-align: center; opacity: 0.85; }}
@@ -372,11 +387,20 @@ HEAD = """<!doctype html>
       button.announce .announce-icon {{ display: block; }} /* sakura hides every [aria-hidden="true"] */
       button.announce .loudhailer path:first-child {{ fill: currentColor; fill-opacity: 0.12; }}
       button.announce svg.markdown-icon {{ fill: currentColor; stroke: none; }}
-      label.maths-toggle {{ display: inline-flex; align-items: center; gap: 0.15em; margin: -0.6em 0.3em; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
-      label.maths-toggle[hidden] {{ display: none; }}
-      label.maths-toggle:hover, label.maths-toggle:focus-within {{ opacity: 1; }}
-      label.maths-toggle input {{ margin: 0; cursor: pointer; }}
-      label.maths-toggle .maths-mode {{ display: inline-block; min-width: 3.6em; font-size: 0.8em; }}
+      label.maths-toggle, label.layout-toggle {{ display: inline-flex; align-items: center; gap: 0.15em; margin: -0.6em 0.3em; opacity: 0.55; cursor: pointer; vertical-align: middle; }}
+      label.maths-toggle[hidden], label.layout-toggle[hidden] {{ display: none; }}
+      label.maths-toggle:hover, label.maths-toggle:focus-within, label.layout-toggle:hover, label.layout-toggle:focus-within {{ opacity: 1; }}
+      label.maths-toggle input, label.layout-toggle input {{ margin: 0; cursor: pointer; }}
+      label.maths-toggle .maths-mode, label.layout-toggle .layout-mode {{ display: inline-block; min-width: 3.6em; font-size: 0.8em; }}
+      /* the handout: each post's figure small on the left, its description beside it */
+      .handout .post figure {{ display: grid; grid-template-columns: minmax(8.5em, 36%) 1fr; gap: 0 1.3em; align-items: start; margin-top: 1.3em; }}
+      .handout .post figure img {{ width: 100%; margin: 0; padding: 0.35em; cursor: zoom-in; transition: box-shadow 0.15s; }}
+      .handout .post figure img:hover, .handout .post figure img:focus-visible {{ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); outline: none; }}
+      .handout .post figure figcaption {{ margin-top: 0; font-size: 0.82em; }}
+      .handout .post figure.open {{ display: block; }}
+      .handout .post figure.open img {{ margin: 0 auto; padding: 0.8em; cursor: zoom-out; }}
+      .handout .post figure.open figcaption {{ margin-top: 0.9em; }}
+      @media (max-width: 760px) {{ .handout .post figure {{ grid-template-columns: 40% 1fr; gap: 0 0.8em; }} .handout .post figure figcaption {{ padding-left: 0.6em; }} }}
       button.announce .announce-done {{ display: none; }}
       button.announce[data-state="copied"] {{ color: #1b7339; opacity: 1; }}
       button.announce[data-state="copied"] .announce-icon {{ display: none; }}
@@ -385,6 +409,20 @@ HEAD = """<!doctype html>
       .announce-fallback {{ position: fixed; z-index: 10; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(32rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 0.8rem; border: 1px solid #ccc; border-radius: 0.6rem; background: #fff; box-shadow: 0 0.3rem 1.2rem rgba(0, 0, 0, 0.18); font-size: 0.9rem; }}
       .announce-fallback p {{ margin: 0 0 0.5rem; }}
       .announce-fallback textarea {{ display: block; width: 100%; box-sizing: border-box; resize: none; }}
+      /* copy buttons (copy.js): shown on hover or focus, a tick once copied */
+      .copyable {{ position: relative; }}
+      .copy-caption {{ position: relative; }}
+      .copy-caption figcaption {{ padding-right: 2.2em; }}
+      .copy-button {{ position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.9em; padding: 0; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 0.45em; background: rgba(255, 255, 255, 0.85); color: inherit; opacity: 0; cursor: pointer; transition: opacity 0.15s; }}
+      .post > .copy-button {{ top: 1.3em; }}
+      .copyable:hover > .copy-button, .copyable:focus-within > .copy-button, .copy-button:focus-visible {{ opacity: 0.6; }}
+      .copy-button:hover {{ opacity: 1 !important; background: #fff; border-color: rgba(0, 0, 0, 0.18); }}
+      .copy-button svg {{ display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }}
+      .copy-button .copy-done {{ display: none; }}
+      .copy-button[data-state="copied"] {{ opacity: 1 !important; color: #1b7339; border-color: rgba(27, 115, 57, 0.35); }}
+      .copy-button[data-state="copied"] .copy-icon {{ display: none; }}
+      .copy-button[data-state="copied"] .copy-done {{ display: block; }}
+      @media (hover: none) {{ .copyable > .copy-button {{ opacity: 0.45; }} }}
       /* on phones the globe and date take the first line and the title starts below them */
       @media (max-width: 760px) {{ aside.article-meta img.icon {{ width: 28px; margin-right: 0; }} #article-title {{ clear: both; }} }}
     </style>
@@ -399,6 +437,7 @@ FOOT = """    <footer>
     </footer>
     <script src="https://spin.systems/javascripts/scale.fix.js"></script>
     <script src="{announce}" defer></script>
+    <script src="{copy}" defer></script>
   </body>
 </html>
 """
@@ -420,6 +459,13 @@ SCRIPTS: dict[str, str] = {}
 
 def script(name: str) -> str:
     return f"{BASE}{name}?v={SCRIPTS[name]}"
+
+
+def thread_figures(post: Post) -> bool:
+    """Whether the thread itself has figures (the lead's abstract does not count): only then
+    is there a layout to choose."""
+    lead = 1 if '<div class="lead">' in post.body_html else 0
+    return post.body_html.count("<figure>") > lead
 
 
 def esc(value: str) -> str:
@@ -475,6 +521,7 @@ def post_page(post: Post) -> str:
         texts = markdown_text(MARKDOWN["katex"], markdown(post.body, post_dir, post.source)) + texts
     buttons = [
         TOGGLE if post.math else "",
+        LAYOUT_TOGGLE if thread_figures(post) else "",
         markdown_button(MARKDOWN["katex" if post.math else "unicode"]),
         announce_button(SITE + post.href),
     ]
@@ -486,6 +533,7 @@ def post_page(post: Post) -> str:
             desc=esc(post.byline),
             canonical=esc(SITE + post.href),
             katex=KATEX_HEAD.format(katex_js=script("katex.js")) if post.math else "",
+            layout=LAYOUT_HEAD.format(layout_js=script("layout.js")) if thread_figures(post) else "",
         )
         + f"""    <main>
     <article>
@@ -501,7 +549,7 @@ def post_page(post: Post) -> str:
 {texts}    </article>
     </main>
 """
-        + FOOT.format(announce=script("announce.js"))
+        + FOOT.format(announce=script("announce.js"), copy=script("copy.js"))
     )
 
 
@@ -512,7 +560,7 @@ def index_page(posts: list[Post]) -> str:
     )
     return (
         HEAD.format(
-            title="∫⠶arc⠶exp", desc="Mathematical research expositions", canonical=SITE + BASE, katex=""
+            title="∫⠶arc⠶exp", desc="Mathematical research expositions", canonical=SITE + BASE, katex="", layout=""
         )
         + f"""    <main>
       <section id="article-preamble">
@@ -526,7 +574,7 @@ def index_page(posts: list[Post]) -> str:
       </section>
     </main>
 """
-        + FOOT.format(announce=script("announce.js"))
+        + FOOT.format(announce=script("announce.js"), copy=script("copy.js"))
     )
 
 
@@ -590,7 +638,7 @@ def load_posts() -> list[Post]:
 
 
 def build(out: Path) -> list[Path]:
-    for js in ("announce.js", "katex.js"):
+    for js in ("announce.js", "copy.js", "katex.js", "layout.js"):
         SCRIPTS[js] = hashlib.sha256((ROOT / js).read_bytes()).hexdigest()[:10]
     posts = load_posts()
     for p in posts:
@@ -603,7 +651,7 @@ def build(out: Path) -> list[Path]:
         if not icon.is_file():
             raise BuildError(f"icons/{k}.svg is missing")
         pages[Path(f"exp/icons/{k}.svg")] = icon.read_text(encoding="utf-8")
-    for js in ("announce.js", "katex.js"):
+    for js in ("announce.js", "copy.js", "katex.js", "layout.js"):
         pages[Path(f"exp/{js}")] = (ROOT / js).read_text(encoding="utf-8")
     written = []
     for rel, content in sorted(pages.items()):
