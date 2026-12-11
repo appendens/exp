@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [glass-bead-game](2026/12/glass-bead-game.md) | Matei P. Coiculescu (2026) Mathematics and the Glass Bead Game |
 | 2026-12 | [bsp-bridging](2026/12/bsp-bridging.md) | Leslie G. Valiant (1990) A Bridging Model for Parallel Computation |
 | 2026-12 | [mus-staircase](2026/12/mus-staircase.md) | Tomohiro I & Dominik Köppl (2026) Monotone Enumeration of Minimal Unique Substrings in Compressed Space |
 
