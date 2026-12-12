@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [quantifying-noninvertibility](2026/12/quantifying-noninvertibility.md) | Colin Defant & James Propp (2020) Quantifying Noninvertibility in Discrete Dynamical Systems |
 | 2026-12 | [irreducible-subcube-partitions](2026/12/irreducible-subcube-partitions.md) | Yuval Filmus, Edward A. Hirsch, Sascha Kurz, Ferdinand Ihringer, Artur Riazanov, Alexander V. Smal & Marc Vinyals (2023) Irreducible Subcube Partitions |
 | 2026-12 | [unbordered-partial-words-sparse-rulers](2026/12/unbordered-partial-words-sparse-rulers.md) | Aleksi Saarela & Aleksi Vanhatalo (2026) A Connection Between Unbordered Partial Words and Sparse Rulers |
 | 2026-12 | [bipartite-pop-insertion-encoding](2026/12/bipartite-pop-insertion-encoding.md) | Christian Bean, Émile Nadeau, Jay Pantone & Henning Ulfarsson (2024) Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding |
