@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [k-set-synchronizing](2026/12/k-set-synchronizing.md) | Natalie Behague & Robert Johnson (2022) Synchronizing Times for k-sets in Automata |
 | 2026-12 | [dendricity](2026/12/dendricity.md) | France Gheeraert, Herman Goulet-Ouellet, Julien Leroy & Pierre Stas (2025) Algebraic Characterization of Dendricity |
 | 2026-12 | [perfectly-clustering](2026/12/perfectly-clustering.md) | Mélodie Lapointe & Christophe Reutenauer (2025) Characterizations of Perfectly Clustering Words |
 | 2026-12 | [simple-bwt](2026/12/simple-bwt.md) | Jamie Simpson & Simon J. Puglisi (2008) Words with Simple Burrows-Wheeler Transforms |
