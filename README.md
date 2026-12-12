@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [dendricity](2026/12/dendricity.md) | France Gheeraert, Herman Goulet-Ouellet, Julien Leroy & Pierre Stas (2025) Algebraic Characterization of Dendricity |
 | 2026-12 | [perfectly-clustering](2026/12/perfectly-clustering.md) | Mélodie Lapointe & Christophe Reutenauer (2025) Characterizations of Perfectly Clustering Words |
 | 2026-12 | [simple-bwt](2026/12/simple-bwt.md) | Jamie Simpson & Simon J. Puglisi (2008) Words with Simple Burrows-Wheeler Transforms |
 | 2026-12 | [glass-bead-game](2026/12/glass-bead-game.md) | Matei P. Coiculescu (2026) Mathematics and the Glass Bead Game |
