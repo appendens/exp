@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [greedy-necklace-universal-cycles](2026/12/greedy-necklace-universal-cycles.md) | Joe Sawada, Aaron Williams & Dennis Wong (2016) Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles |
 | 2026-12 | [de-bruijn-games](2026/12/de-bruijn-games.md) | Gal Amram, Amir Rubin, Yotam Svoray & Gera Weiss (2025) De Bruijn Sequences: from Games to Shift-Rules to a Proof of the Fredricksen-Kessler-Maiorana Theorem |
 | 2026-12 | [phased-de-bruijn](2026/12/phased-de-bruijn.md) | Glenn Tesler (2026) Phased Multi de Bruijn Sequences |
 | 2026-12 | [transformation-monoids](2026/12/transformation-monoids.md) | Benjamin Steinberg (2010) A Theory of Transformation Monoids: Combinatorics and Representation Theory |
