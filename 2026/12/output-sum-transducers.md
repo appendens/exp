@@ -1,0 +1,51 @@
+---
+title: "Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation"
+authors:
+  - Clemens Heuberger
+  - Sara Kropf
+  - Helmut Prodinger
+year: 2015
+url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p19
+posted: 2026-12-12
+tw:
+bsky:
+---
+
+![Title and abstract of Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation, by Clemens Heuberger, Sara Kropf and Helmut Prodinger (2015).](../../assets/output-sum-transducers/abstract.png)
+*Title and abstract of Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation, by Clemens Heuberger, Sara Kropf and Helmut Prodinger (2015).*
+
+📄 Heuberger et al. (2015) Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p19
+
+Count the 1s in the binary expansions of 0, …, N − 1 and divide by N. The average is ½ log₂N plus a correction that never settles: it repeats its jagged shape each time N doubles. Heuberger, Kropf and Prodinger explain such curves for a whole class of digit functions.
+
+Feed the base-q digits of n, least significant first, to a complete deterministic transducer. Each transition emits a number, each state a final number, and T(n) is their total. The digit sum is the one-state case; the weight of the non-adjacent form (NAF) needs three states.
+
+![Two transducers that read n least significant bit first. Left, the binary sum of digits: one state with loops 0|0 and 1|1 and final output 0. Right, the Hamming weight of the non-adjacent form: start state 0 with loop 0|0 and edge 1|0 to state 1; state 1 with edges 0|1 back to 0 and 1|1 on to state 2; state 2 with loop 1|0 and edge 0|0 back to 1; final outputs 0, 1, 1. A note explains that with fair random bits the chain is uniform on the three states and only state 1 emits, so a third of NAF digits are nonzero, and that the transducer was checked against popcount((3n ⊕ n) ≫ 1) for every n below 2¹⁶.](../../assets/output-sum-transducers/fig_01.png)
+*Two transducers that read n least significant bit first. Left, the binary sum of digits: one state with loops 0|0 and 1|1 and final output 0. Right, the Hamming weight of the non-adjacent form: start state 0 with loop 0|0 and edge 1|0 to state 1; state 1 with edges 0|1 back to 0 and 1|1 on to state 2; state 2 with loop 1|0 and edge 0|0 back to 1; final outputs 0, 1, 1. A note explains that with fair random bits the chain is uniform on the three states and only state 1 emits, so a third of NAF digits are nonzero, and that the transducer was checked against popcount((3n ⊕ n) ≫ 1) for every n below 2¹⁶.*
+
+With random digits the states walk as a Markov chain, and the main term e_T is the average output per digit under its stationary law, combined over the final components. For the NAF transducer the chain is uniform on its three states and only state 1 emits, so e_T = ⅓.
+
+Theorem 1: for n uniform in [0, N), E T(n) = e_T log_q N + Ψ₁(log_q N) + O(N^−ξ log N), Ψ₁ periodic and Hölder continuous. The variance is v_T log_q N plus bounded terms if final components agree, else of order log²N; with one final component and v_T ≠ 0 the law is normal.
+
+Theorem 2 gives Ψ₁'s Fourier coefficients as residues of a Dirichlet series at d + χ_k, χ_k = 2πik/(p log q). For the binary digit sum this recovers Delange: c₀ = (log 2π − 1)/(2 log 2) − ¾ ≈ −0.1456 and c_k = −ζ(χ_k)/(χ_k(1 + χ_k) log 2).
+
+Checking it directly: integrating the exact fluctuation over N from 2¹⁷ to 2¹⁸ reproduces c₀ through c₈, the largest relative error 1.4 × 10⁻⁵. The zeta function on the imaginary axis is sitting inside a count of binary digits.
+
+![Left, the average binary digit sum over n < N minus ½ log₂ N, plotted against log₂ N from 0 to 12: a jagged curve that repeats its shape on every unit interval, with peaks at 0 at powers of two and troughs near −0.21, and a dashed line at its mean c₀ = −0.14560. Right, on a logarithmic scale, the moduli of the Fourier coefficients c₀ to c₈ of this periodic curve, measured from all n < 2¹⁸ (crosses), sitting inside circles for the closed form |ζ(χₖ)| / (|χₖ(1 + χₖ)| log 2), falling from about 0.146 to about 0.001.](../../assets/output-sum-transducers/fig_02.png)
+*Left, the average binary digit sum over n < N minus ½ log₂ N, plotted against log₂ N from 0 to 12: a jagged curve that repeats its shape on every unit interval, with peaks at 0 at powers of two and troughs near −0.21, and a dashed line at its mean c₀ = −0.14560. Right, on a logarithmic scale, the moduli of the Fourier coefficients c₀ to c₈ of this periodic curve, measured from all n < 2¹⁸ (crosses), sitting inside circles for the closed form |ζ(χₖ)| / (|χₖ(1 + χₖ)| log 2), falling from about 0.146 to about 0.001.*
+
+Theorem 3: in one dimension, if e_T is not an integer, the transducer has a reset sequence and the outputs are integers, then Ψ₁ is nowhere differentiable. Both examples qualify: e_T = ½ and ⅓, and reading two 0s returns the NAF transducer to state 0 from anywhere.
+
+The NAF weight shows the whole picture: its own fluctuation, offset upwards, and over all n < 2²⁰ a distribution already close to normal, its variance growing by 0.07407 per added bit, in line with 2/27.
+
+![Left, two fluctuation curves against log₂ N from 0 to 12: the average NAF weight minus ⅓ log₂ N, oscillating between about 0.37 and 0.52 with period 1, and the binary digit sum minus ½ log₂ N, oscillating between about −0.21 and 0. Right, a bar chart of the NAF weight of every n < 2²⁰, from 0 to 10 nonzero digits, peaking at 7 with about 30 per cent, overlaid with a normal curve of mean 7.111 and variance 1.654.](../../assets/output-sum-transducers/fig_03.png)
+*Left, two fluctuation curves against log₂ N from 0 to 12: the average NAF weight minus ⅓ log₂ N, oscillating between about 0.37 and 0.52 with period 1, and the binary digit sum minus ½ log₂ N, oscillating between about −0.21 and 0. Right, a bar chart of the NAF weight of every n < 2²⁰, from 0 to 10 nonzero digits, peaking at 7 with about 30 per cent, overlaid with a normal curve of mean 7.111 and variance 1.654.*
+
+The showcase is ρ(n), the abelian complexity of the paperfolding word: how many letter counts its length-n factors take. Madill and Rampersad gave recurrences for ρ; as a transducer sum: mean (8/13) log₂N, variance (432/2197) log₂N, a normal limit and a nowhere-differentiable Ψ₁.
+
+Computing ρ(n) for n ≤ 2048 straight from a 2¹⁹-letter prefix: the average grows like (8/13) log₂N, and the remainder averaged over a period climbs 1.5195, 1.5232, 1.5262 over successive doublings, towards the paper's c₀ ≈ 1.5308.
+
+![Left, the abelian complexity ρ(n) of the paperfolding word for n from 1 to 2048 on a logarithmic axis: integer values from 2 up to 13, banded and slowly rising. Right, the average of ρ(n) over n < N minus (8/13) log₂ N, against log₂ N: after an initial climb it oscillates with period 1 between about 1.40 and 1.61, around a dashed line at the paper's c₀ ≈ 1.5308151288.](../../assets/output-sum-transducers/fig_04.png)
+*Left, the abelian complexity ρ(n) of the paperfolding word for n from 1 to 2048 on a logarithmic axis: integer values from 2 up to 13, banded and slowly rising. Right, the average of ρ(n) over n < N minus (8/13) log₂ N, against log₂ N: after an initial climb it oscillates with period 1 between about 1.40 and 1.61, around a dashed line at the paper's c₀ ≈ 1.5308151288.*
+
+Limits: general q-regular sequences behave more variously, a reset sequence is not guaranteed when final components are periodic, and some higher-dimensional recursions need infinitely many states. Heuberger, Krenn and Prodinger later treated q-regular summatory functions.

@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [output-sum-transducers](2026/12/output-sum-transducers.md) | Clemens Heuberger, Sara Kropf & Helmut Prodinger (2015) Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation |
 | 2026-12 | [k-set-synchronizing](2026/12/k-set-synchronizing.md) | Natalie Behague & Robert Johnson (2022) Synchronizing Times for k-sets in Automata |
 | 2026-12 | [dendricity](2026/12/dendricity.md) | France Gheeraert, Herman Goulet-Ouellet, Julien Leroy & Pierre Stas (2025) Algebraic Characterization of Dendricity |
 | 2026-12 | [perfectly-clustering](2026/12/perfectly-clustering.md) | Mélodie Lapointe & Christophe Reutenauer (2025) Characterizations of Perfectly Clustering Words |
