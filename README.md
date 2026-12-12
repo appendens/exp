@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [bipartite-pop-insertion-encoding](2026/12/bipartite-pop-insertion-encoding.md) | Christian Bean, Émile Nadeau, Jay Pantone & Henning Ulfarsson (2024) Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding |
 | 2026-12 | [cayley-insertion-encoding](2026/12/cayley-insertion-encoding.md) | Christian Bean, Paul C. Bell & Abigail Ollson (2026) The Insertion Encoding of Cayley Permutations |
 | 2026-12 | [zero-forcing-relaxed-chronologies](2026/12/zero-forcing-relaxed-chronologies.md) | Leslie Hogben, Mark Hunnell, Kevin Liu, Houston Schuerger, Ben Small & Yaqi Zhang (2025) New Structures and their Applications to Variants of Zero Forcing and Propagation Time |
 | 2026-12 | [resolutions-convex-geometries](2026/12/resolutions-convex-geometries.md) | Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta & Stephen Watson (2021) Resolutions of Convex Geometries |
