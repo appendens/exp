@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [resolutions-convex-geometries](2026/12/resolutions-convex-geometries.md) | Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta & Stephen Watson (2021) Resolutions of Convex Geometries |
 | 2026-12 | [shattering-extremal-systems](2026/12/shattering-extremal-systems.md) | Bogdan Chornomaz (2022) What Convex Geometries Tell About Shattering-Extremal Systems |
 | 2026-12 | [acyclic-convex-geometry-translation](2026/12/acyclic-convex-geometry-translation.md) | Oscar Defrain, Arthur Ohana & Simon Vilmin (2026) Translating Between the Representations of an Acyclic Convex Geometry of Bounded Degree |
 | 2026-12 | [somewhere-to-below](2026/12/somewhere-to-below.md) | Darij Grinberg (2026) The Representation Theory of Somewhere-to-Below Shuffles |
