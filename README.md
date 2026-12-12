@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [perfectly-clustering](2026/12/perfectly-clustering.md) | Mélodie Lapointe & Christophe Reutenauer (2025) Characterizations of Perfectly Clustering Words |
 | 2026-12 | [simple-bwt](2026/12/simple-bwt.md) | Jamie Simpson & Simon J. Puglisi (2008) Words with Simple Burrows-Wheeler Transforms |
 | 2026-12 | [glass-bead-game](2026/12/glass-bead-game.md) | Matei P. Coiculescu (2026) Mathematics and the Glass Bead Game |
 | 2026-12 | [bsp-bridging](2026/12/bsp-bridging.md) | Leslie G. Valiant (1990) A Bridging Model for Parallel Computation |
