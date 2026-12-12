@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [color-constrained-arborescences](2026/12/color-constrained-arborescences.md) | P. S. Ardra, Jasine Babu, R. Krithika & Deepak Rajendraprasad (2026) Color-Constrained Arborescences in Edge-Colored Digraphs |
 | 2026-12 | [quantifying-noninvertibility](2026/12/quantifying-noninvertibility.md) | Colin Defant & James Propp (2020) Quantifying Noninvertibility in Discrete Dynamical Systems |
 | 2026-12 | [irreducible-subcube-partitions](2026/12/irreducible-subcube-partitions.md) | Yuval Filmus, Edward A. Hirsch, Sascha Kurz, Ferdinand Ihringer, Artur Riazanov, Alexander V. Smal & Marc Vinyals (2023) Irreducible Subcube Partitions |
 | 2026-12 | [unbordered-partial-words-sparse-rulers](2026/12/unbordered-partial-words-sparse-rulers.md) | Aleksi Saarela & Aleksi Vanhatalo (2026) A Connection Between Unbordered Partial Words and Sparse Rulers |
