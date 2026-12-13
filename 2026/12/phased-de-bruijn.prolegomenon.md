@@ -1,0 +1,13 @@
+^ cycles and circuits
+A [de Bruijn sequence](https://en.wikipedia.org/wiki/De_Bruijn_sequence) of order k is a cycle over an alphabet in which every word of length k appears exactly once. The classical way to count them runs through a graph: the words of length k − 1 are vertices, each word of length k is an edge from its prefix to its suffix, the sequences are the Euler circuits of this de Bruijn graph, and the [BEST theorem](https://en.wikipedia.org/wiki/BEST_theorem) counts Euler circuits through spanning arborescences. Multi de Bruijn sequences, in which every word appears exactly m times, have been counted in the same way by Tesler.
+
+❧ **The BEST theorem** takes its name from the initials of de Bruijn, van Aardenne-Ehrenfest, Smith and Tutte. Tatyana van Aardenne-Ehrenfest and Nicolaas de Bruijn counted the Euler circuits of a directed graph in 1951, and the other two letters honour Cedric Smith and William Tutte, on whose earlier work the count draws.
+
+^ alphabets that change with position
+Tesler now lets the alphabet depend on position, cycling through p alphabets, so that a sequence might alternate a bit, a letter and a digit, as the fields of a record do, and asks each word of length k to appear a number of times that depends on the phase in which it starts. Not every choice is possible: the cycle passes through each phase equally often, so the counts must balance against the numbers of words starting in each phase, and that balance turns out to be {{sufficient}}.
+
+^ counting them
+The proof builds a phased de Bruijn multigraph whose Euler circuits are the sequences, and counts them by the BEST theorem, finding the arborescences from the spectrum of the graph's Laplacian after a change of basis. The resulting product formula contains the classical count of van Aardenne-Ehrenfest and de Bruijn as the case of one phase and single copies, and the multi de Bruijn count as the case of one phase.
+
+^ where such graphs appear
+The same graphs are a working tool in genome assembly, where sequencing reads are cut into words of length k and stitched together along walks in a de Bruijn graph, and Tesler closes by reading phased sequences as universal cycles for walks in periodic Markov chains and by applying the counts to shuffling a deck whose suits are shifted. Two other expositions here take de Bruijn sequences in other directions: through a [game that yields shift-rules](https://arc.spin.systems/exp/2026/12/de-bruijn-games/), and through the [greedy and necklace constructions of universal cycles](https://arc.spin.systems/exp/2026/12/greedy-necklace-universal-cycles/).
