@@ -9,7 +9,7 @@ pages link by raw URL.
 
 Commit to `master`, in one commit named `Add <slug>`:
 
-- `YYYY/MM/<slug>.md`: front matter `title`, `authors` (list), `year`, `url`, `posted` (today, YYYY-MM-DD; posts are listed newest first by it), `tw`, `bsky`
+- `YYYY/MM/<slug>.md`: front matter `title`, `authors` (list), `year`, `url`, `posted` (now, YYYY-MM-DD HH:MM in UTC; posts are listed newest first by it, so the time keeps same-day posts in the order they went up), `tw`, `bsky`
   (leave blank if unknown; strip tracking parameters from every URL), then the abstract
   image, the 📄 line, and the thread verbatim, one paragraph per post. Each figure sits at
   its position in the thread as `![alt](../../assets/<slug>/fig_NN.png)` with the full

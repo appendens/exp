@@ -6,7 +6,7 @@ authors:
   - Dennis Wong
 year: 2016
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v23i1p24
-posted: 2026-12-12
+posted: 2026-12-12 19:27
 tw:
 bsky:
 ---

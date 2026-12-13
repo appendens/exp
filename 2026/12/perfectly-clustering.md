@@ -5,7 +5,7 @@ authors:
   - Christophe Reutenauer
 year: 2025
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i3p8
-posted: 2026-12-12
+posted: 2026-12-12 17:54
 tw:
 bsky:
 ---

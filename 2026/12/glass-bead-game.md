@@ -4,7 +4,7 @@ authors:
   - Matei P. Coiculescu
 year: 2026
 url: https://cims.nyu.edu/~mpc9525/AMSNotices.pdf
-posted: 2026-12-11
+posted: 2026-12-11 11:49
 tw:
 bsky:
 ---

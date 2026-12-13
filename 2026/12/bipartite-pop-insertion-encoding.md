@@ -7,7 +7,7 @@ authors:
   - Henning Ulfarsson
 year: 2024
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i3p3
-posted: 2026-12-12
+posted: 2026-12-12 19:56
 tw:
 bsky:
 ---

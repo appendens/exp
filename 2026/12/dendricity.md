@@ -7,7 +7,7 @@ authors:
   - Pierre Stas
 year: 2025
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i1p51
-posted: 2026-12-12
+posted: 2026-12-12 18:15
 tw:
 bsky:
 ---

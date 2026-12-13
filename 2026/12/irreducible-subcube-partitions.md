@@ -10,7 +10,7 @@ authors:
   - Marc Vinyals
 year: 2023
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v30i3p29
-posted: 2026-12-12
+posted: 2026-12-12 20:17
 tw:
 bsky:
 ---

@@ -9,7 +9,7 @@ authors:
   - Yaqi Zhang
 year: 2025
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i2p19
-posted: 2026-12-12
+posted: 2026-12-12 19:49
 tw:
 bsky:
 ---

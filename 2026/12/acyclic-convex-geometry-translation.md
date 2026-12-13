@@ -6,7 +6,7 @@ authors:
   - Simon Vilmin
 year: 2026
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p22
-posted: 2026-12-12
+posted: 2026-12-12 19:35
 tw:
 bsky:
 ---

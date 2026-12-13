@@ -4,7 +4,7 @@ authors:
   - Benjamin Steinberg
 year: 2010
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1r164
-posted: 2026-12-12
+posted: 2026-12-12 19:10
 tw:
 bsky:
 ---

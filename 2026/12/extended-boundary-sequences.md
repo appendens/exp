@@ -6,7 +6,7 @@ authors:
   - Markus A. Whiteland
 year: 2024
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i1p9
-posted: 2026-12-12
+posted: 2026-12-12 20:47
 tw:
 bsky:
 ---

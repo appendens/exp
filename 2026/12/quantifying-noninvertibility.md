@@ -5,7 +5,7 @@ authors:
   - James Propp
 year: 2020
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v27i3p51
-posted: 2026-12-12
+posted: 2026-12-12 20:28
 tw:
 bsky:
 ---

@@ -113,6 +113,24 @@ class BuildTest(unittest.TestCase):
         index = (self.tmp / "out/exp/index.html").read_text()
         self.assertLess(index.index("B Paper"), index.index("A Paper"))
 
+    def test_same_day_posts_ordered_by_time(self):
+        (self.root / "assets" / "b-paper").mkdir()
+        (self.root / "assets" / "b-paper" / "README.md").write_text("# B\n")
+        self.write(POST.replace("bsky:\n", "bsky:\nposted: 2026-12-05 20:00\n"))
+        self.write(
+            POST.replace("A Paper", "B Paper")
+            .replace("bsky:\n", "bsky:\nposted: 2026-12-05 09:00\n")
+            .replace("![Abstract alt.](../../assets/a-paper/abstract.png)\n*Abstract alt.*\n", ""),
+            "b-paper",
+        )
+        build.build(self.tmp / "out")
+        index = (self.tmp / "out/exp/index.html").read_text()
+        self.assertLess(index.index("A Paper"), index.index("B Paper"))
+
+    def test_posted_must_be_a_date_and_time(self):
+        self.assertFails(POST.replace("bsky:\n", "bsky:\nposted: 2026-12-05 25:00\n"), "posted must be")
+        self.assertFails(POST.replace("bsky:\n", "bsky:\nposted: 2026-11-30 10:00\n"), "posted must be")
+
     def test_deterministic(self):
         self.assertEqual(self.page(), self.page())
 

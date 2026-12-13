@@ -4,7 +4,7 @@ authors:
   - Bogdan Chornomaz
 year: 2022
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v29i3p40
-posted: 2026-12-12
+posted: 2026-12-12 19:40
 tw:
 bsky:
 ---

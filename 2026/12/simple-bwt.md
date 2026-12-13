@@ -5,7 +5,7 @@ authors:
   - Simon J. Puglisi
 year: 2008
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1r83
-posted: 2026-12-12
+posted: 2026-12-12 17:47
 tw:
 bsky:
 ---

@@ -6,7 +6,7 @@ authors:
   - Helmut Prodinger
 year: 2015
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p19
-posted: 2026-12-12
+posted: 2026-12-12 18:54
 tw:
 bsky:
 ---

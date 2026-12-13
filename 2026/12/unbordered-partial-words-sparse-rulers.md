@@ -5,7 +5,7 @@ authors:
   - Aleksi Vanhatalo
 year: 2026
 url: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p40
-posted: 2026-12-12
+posted: 2026-12-12 20:13
 tw:
 bsky:
 ---
