@@ -28,6 +28,10 @@ new here, why would I want it, what do these words mean. Use them to choose and 
 paragraph says. Then answer in plain sentences that stand on their own.
 - No question, or question-shaped heading, in the text. No bold lead-in naming the topic of a
   paragraph. No paragraph that only makes sense after an unstated header.
+- No sentence whose job is to announce the next move or to report the passage's own effect
+  ("With these in hand the abstract reads plainly"). It is the question showing through, and it
+  tells the reader what they should now feel instead of making it so. Louis, 13 December 2026,
+  on exactly that sentence: "a very unnatural sentence".
 - The paragraph's gist, if it helps a reader scan, goes in its **margin note**
   (link-and-gloss): a few words beside it, an abstractive summary, never a hinge for the prose.
 
@@ -47,7 +51,8 @@ reasoning and a short one land it.
 
 ## Definitions enter when needed
 
-No glossary block. A term is defined in the sentence that first needs it, in apposition or a
+No glossary block, and no glossary in disguise: a closing paragraph that defines the leftover
+terms one after another is the same list without bullets. A term is defined in the sentence that first needs it, in apposition or a
 clause ("its rank, the number of states left in its image"). A term that needs more than a
 clause gets a gloss (link-and-gloss), and the prose must still read without it.
 
@@ -59,7 +64,8 @@ used only where it is the exact one.
 
 ## Check
 
-- [ ] No question, question-heading, bold lead-in or term list anywhere in the passage.
+- [ ] No question, question-heading, bold lead-in or term list anywhere in the passage, and no
+      sentence that only announces what comes next.
 - [ ] Read each paragraph alone: it opens on its subject, not on a reference to a missing header.
 - [ ] No run of three short, unjoined sentences; each relation between facts is stated.
 - [ ] Every term is defined, linked or glossed at first use.

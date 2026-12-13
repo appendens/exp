@@ -179,6 +179,7 @@ class BuildTest(unittest.TestCase):
         )
         page = self.page()
         self.assertLess(page.index('id="prolegomenon"'), page.index('id="article-content"'))
+        self.assertIn('<h3 class="pro-title">Prolegomenon</h3>', page)
         self.assertIn(
             '<div class="pro"><p class="margin">the object</p>'
             "<p>A <em>monoid</em> of maps, closed under composition.</p></div>",
@@ -191,6 +192,25 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("the object", md)  # margin notes are summaries, not text
         self.assertIn("No margin here.\n\n❦\n\n", md)
         self.assertNotIn("monoid", page.split('id="markdown-unicode"')[1])  # the copy stays the thread
+
+    def test_prolegomenon_katex_twin(self):
+        self.prolegomenon("^ rank\nIts least rank r.\n\nNo maths here.\n")
+        (self.root / "2026" / "12" / "a-paper.prolegomenon.katex.md").write_text(
+            "^ rank\nIts least rank \\(r\\).\n\nNo maths here.\n"
+        )
+        page = self.page()
+        self.assertIn(
+            '<div class="pro maths-katex"><p class="margin">rank</p><p>Its least rank <span class="math">\\(r\\)</span>.</p></div>',
+            page,
+        )
+        self.assertIn('<div class="pro maths-unicode" hidden><p class="margin">rank</p><p>Its least rank r.</p></div>', page)
+        self.assertEqual(page.count("No maths here."), 1)  # blocks that agree are written once
+        self.assertIn('class="maths-toggle"', page)  # the KaTeX toggle appears for the passage's maths
+        katex_md = (self.tmp / "out/exp/2026/12/a-paper/index.katex.md").read_text()
+        self.assertIn("Its least rank \\(r\\).", katex_md)
+        (self.root / "2026" / "12" / "a-paper.prolegomenon.katex.md").write_text("Its least rank \\(r\\).\n")
+        with self.assertRaisesRegex(build.BuildError, "block for block"):
+            build.build(self.tmp / "out")
 
     def test_no_prolegomenon_no_section(self):
         self.assertNotIn('id="prolegomenon"', self.page())

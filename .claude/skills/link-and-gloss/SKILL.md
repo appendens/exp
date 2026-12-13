@@ -14,16 +14,19 @@ The **prolegomenon** supplies both, before the thread, in prose written to the r
 ## The prolegomenon
 
 `YYYY/MM/<slug>.prolegomenon.md` beside the post: no front matter, plain Markdown paragraphs,
-Unicode maths, no length limit per paragraph. It renders above the thread, closed by a fleuron
-rule, and is included in the post's Markdown for readers and models. About 300 to 500 words,
-usually four or five paragraphs, in roughly this order of the reader's unspoken questions (which
-never appear in the text):
+Unicode maths. If it has maths, `<slug>.prolegomenon.katex.md` is its KaTeX twin, block for block
+the same (margin notes included), and the page's KaTeX toggle swaps the two as it does the thread.
+It renders under the heading "Prolegomenon" in a tinted block before the thread, and is included
+in the post's Markdown for readers and models. About 300 to 500 words, usually four paragraphs,
+in roughly this order of the reader's unspoken questions (which never appear in the text):
 1. what kind of object the paper studies, with the standard example;
 2. what was already known, and what breaks or is missing in this setting;
 3. the idea the paper turns on;
 4. why someone would come to it: the route a working reader arrives by, stated generally unless
-   there is a direct, honest link to a project of ours;
-5. the remaining terms of the abstract, each defined in a sentence, not listed.
+   there is a direct, honest link to a project of ours.
+
+Every term of the abstract is defined where the passage first needs it, never gathered into a
+closing paragraph of definitions.
 
 ## Margin notes
 
