@@ -42,9 +42,13 @@ We present a class of languages that have an interesting property: For each lang
 
 📄 Sawada et al. (2016) Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles https://www.combinatorics.org/ojs/index.php/eljc/article/view/v23i1p24
 
+^ universal cycles
+
 A universal cycle for a set S of length-n strings is a cyclic sequence of length |S| in which every string of S appears exactly once as a window. For S = all k-ary strings this is a de Bruijn sequence; Chung, Diaconis and Graham asked about other sets in 1992.
 
 Two classic routes to the smallest de Bruijn sequence. Greedy: start from kⁿ⁻¹ and keep appending the smallest symbol that makes a new window. Necklace (FKM): list necklaces in lexicographic order and concatenate their aperiodic prefixes. For n = 2, k = 3 both give 112132233.
+
+^ the theorem
 
 Sawada, Williams and Wong run both on a subset S. Theorem 1: if S is closed under rotation and its necklaces stay in S when any suffix of length i is replaced by kⁱ, the two constructions output the same cycle, and it is the lexicographically smallest universal cycle for S.
 
@@ -60,6 +64,8 @@ The condition says raising a tail to all k's never leaves the language. Digit su
 
 Theorem 2 compresses the condition to one step: the language must be closed under τ, which turns the rightmost symbol below k into k. Such languages form an ideal of a poset on strings, and the class is closed under union and intersection.
 
+^ tests and failures
+
 Testing on twelve languages: whenever the hypothesis holds, greedy and necklace concatenation agree and match the smallest universal cycle found by exhaustive search. Aperiodic strings fail the condition only at kⁿ, which Corollary 1 allows.
 
 ![A table of twelve languages tested by computer, with size, whether the necklaces are k-suffix closed, whether greedy equals necklace concatenation, and whether both are the lexicographically smallest universal cycle. All strings for (n, k) = (2, 3), (3, 3), (4, 3), (5, 2); digit sum at least 10 and at least 8 for n = 4, k = 3; at most one cyclic descent; at most one cyclic decrement; at least two 3s; no cyclic factor 12: all yes. Aperiodic strings for n = 4, k = 2: closure fails only at 2222, as Corollary 1 allows, and both checks pass. No cyclic factor 13 for n = 3, k = 3: closure fails and both checks fail.](../../assets/greedy-necklace-universal-cycles/fig_03.png)
@@ -69,5 +75,7 @@ Without the hypothesis both break. Length-3 strings over {1,2,3} avoiding the cy
 
 ![Three outputs for the 18 strings of length 3 over {1, 2, 3} with no cyclic factor 13. Necklace concatenation, 1 · 112 · 122 · 123 · 2 · 223 · 233 · 3 = 111212212322232333, is not a universal cycle: its windows include 331 and 311, outside the language, and miss 211, 312, 231 and 332. Greedy gives 221112122231232333, a universal cycle but not the smallest. Exhaustive search finds the smallest, 111212223123233322.](../../assets/greedy-necklace-universal-cycles/fig_04.png)
 *Three outputs for the 18 strings of length 3 over {1, 2, 3} with no cyclic factor 13. Necklace concatenation, 1 · 112 · 122 · 123 · 2 · 223 · 233 · 3 = 111212212322232333, is not a universal cycle: its windows include 331 and 311, outside the language, and miss 211, 312, 231 and 332. Greedy gives 221112122231232333, a universal cycle but not the smallest. Exhaustive search finds the smallest, 111212223123233322.*
+
+^ what follows
 
 Corollary 3: every language in the class has a universal cycle, and the theorem covers earlier constructions by Moreno (rotations of the largest necklaces) and Au (aperiodic strings). Left open: exactly when FKM, or greedy, works.
