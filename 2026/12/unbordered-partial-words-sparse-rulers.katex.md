@@ -39,9 +39,13 @@ Mathematics Subject Classifications: 68R15*
 
 📄 Saarela & Vanhatalo (2026) A Connection Between Unbordered Partial Words and Sparse Rulers https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p40
 
+^ holes and rulers
+
 A partial word has letters and holes ◇, which mean "don't know". Two are compatible if they agree wherever both have letters. A border is a proper prefix compatible with the suffix of the same length. Holes make borders easy, so how many can an unbordered word hold?
 
 A complete sparse ruler of length \(n\) is a set of marks in \(\{0, \dots, n\}\), including both ends, whose differences give every distance from 0 to \(n\). {0, 1, 4, 6} measures 1 through 6 with four marks. \(M_1(n)\) is the fewest marks possible.
+
+^ the correspondence
 
 Theorem 12: in an unbordered partial word of length \(n\), the letter positions form a complete ruler of length \(n - 1\). A border of length \(\ell\) can only be blocked by two clashing letters at distance \(n - \ell\). Conversely, distinct letters on any such ruler's marks block every border.
 
@@ -49,6 +53,8 @@ Theorem 12: in an unbordered partial word of length \(n\), the letter positions 
 *The partial word w = ab◇◇c◇d of length 7, letters at positions 0, 1, 4 and 6, the ruler {0, 1, 4, 6}, which measures every distance 1 to 6. Below, for each border length ℓ = 1 to 6, the prefix and suffix of length ℓ side by side with the clashing pair outlined: ℓ = 1, positions 0 and 6 hold a ≠ d (distance 6); ℓ = 2, positions 1 and 6, b ≠ d (distance 5); ℓ = 3, positions 0 and 4, a ≠ c (4); ℓ = 4, positions 1 and 4, b ≠ c (3); ℓ = 5, positions 4 and 6, c ≠ d (2); ℓ = 6, positions 0 and 1, a ≠ b (1). Each clash is a pair of marks at distance 7 − ℓ.*
 
 So with enough letters the most holes is exactly \(n - M_1(n - 1)\), and word questions become ruler questions. Lower bounds on marks, going back to Rédei–Rényi and Leech, give at most \(n - \sqrt{2.43(n - 1)}\) holes, whatever the alphabet.
+
+^ few letters
 
 Good rulers are Wichmann's: gaps 1 (\(r\) times), \(r+1\), \(2r+1\) (\(r\) times), \(4r+3\) (\(s\) times), \(2r+2\) (\(r+1\) times), 1 (\(r\) times). That spans \(4r(r+s+2)+3s+3\) with \(4r+s+3\) marks, so \(M_1(n) \le \sqrt{3n} + 4\). w(1, 2) has marks 0, 1, 3, 6, 13, 20, 24, 28, 29.
 
@@ -62,7 +68,11 @@ Exhaustive search here: four letters reach \(n - M_1(n - 1)\) at every length up
 ![Left, the most holes in an unbordered partial word of length n: the curve n − M₁(n − 1) for an unlimited alphabet up to n = 45, exhaustive search values for 2, 3 and 4 letters, and the upper bound n − √(2.43(n − 1)). The 4-letter values equal n − M₁(n − 1) for every n up to 17; the 3-letter values fall short at n = 7, 10, 14 and 18; the 2-letter values fall further short. Right, the fewest marks M₁(n) of a complete ruler of length n, computed for n up to 45, between the curves √(2.43 n) and √(3 n), with Wichmann rulers marked at lengths 15, 22, 29, 36, 43 (7 to 11 marks, all optimal) and 35 (11 marks, one more than optimal).](../../assets/unbordered-partial-words-sparse-rulers/fig_03.png)
 *Left, the most holes in an unbordered partial word of length n: the curve n − M₁(n − 1) for an unlimited alphabet up to n = 45, exhaustive search values for 2, 3 and 4 letters, and the upper bound n − √(2.43(n − 1)). The 4-letter values equal n − M₁(n − 1) for every n up to 17; the 3-letter values fall short at n = 7, 10, 14 and 18; the 2-letter values fall further short. Right, the fewest marks M₁(n) of a complete ruler of length n, computed for n up to 45, between the curves √(2.43 n) and √(3 n), with Wichmann rulers marked at lengths 15, 22, 29, 36, 43 (7 to 11 marks, all optimal) and 35 (11 marks, one more than optimal).*
 
+^ a non-monotone ruler
+
 \(M_1\) is not monotone: the reported values \(M_1(135) = 21\) and \(M_1(138) = 20\) mean the hole count rises by 4 from length 136 to 139, so some single step gains 2. That contradicts an earlier published theorem, if the reported \(M_1(135)\), which the authors did not verify, is right.
+
+^ two dimensions
 
 In two dimensions, the most holes in a binary unbordered \(m \times n\) partial word is \(mn - 2\sqrt{2}\sqrt{mn} + O(\sqrt{m} + \sqrt{n})\). The lower bound comes from two-dimensional rulers; the upper from Turán's theorem, since the letters' clash graph can have no clique larger than the alphabet.
 
