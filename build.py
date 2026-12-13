@@ -504,7 +504,7 @@ HEAD = """<!doctype html>
       #prolegomenon .pro-title::after {{ content: "☙"; margin-left: 0.5em; }}
       #prolegomenon .pro {{ position: relative; }}
       #prolegomenon .pro > p:not(.margin) {{ margin-top: 0; font-family: var(--serif); font-size: 1.14em; line-height: 1.6; color: #262626; }}
-      #prolegomenon .pro:first-of-type > p:not(.margin)::first-letter {{ float: left; margin: 0.07em 0.09em 0 0; font: 700 3.25em/0.82 "Cinzel Decorative", var(--serif); color: var(--lapis); text-shadow: 0.05em 0.05em 0 var(--gold); }}
+      #prolegomenon .pro:first-of-type > p:not(.margin)::first-letter {{ float: left; margin: 0.07em 0.17em 0 0; font: 700 3.25em/0.82 "Cinzel Decorative", var(--serif); color: var(--lapis); text-shadow: 0.05em 0.05em 0 var(--gold); }}
       #prolegomenon .margin {{ margin: 0 0 0.25em; text-align: right; font: italic 0.98em/1.35 var(--serif); color: var(--lapis); opacity: 0.7; }}
       @media (min-width: 1150px) {{ #prolegomenon .margin {{ position: absolute; left: 100%; top: 0.35em; width: 10em; margin-left: 2.6em; padding-left: 0.7em; border-left: 1px solid rgba(35, 70, 224, 0.3); text-align: left; }} }}
       #prolegomenon .gloss {{ display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55em; margin: 0 0 1.3em 1.2em; }}
