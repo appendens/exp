@@ -417,13 +417,27 @@ def prolegomenon_blocks(text: str, where: str) -> list[tuple[str, str, str]]:
     return blocks
 
 
+BLACK = re.compile(r"\{\{([^{}]+)\}\}")
+
+
+def pro_inline(text: str) -> str:
+    """inline(), plus {{word}}: blackletter on the one word a sentence turns on."""
+    out, pos = [], 0
+    for m in BLACK.finditer(text):
+        out.append(inline(text[pos : m.start()]))
+        out.append(f'<span class="black">{inline(m.group(1))}</span>')
+        pos = m.end()
+    out.append(inline(text[pos:]))
+    return "".join(out)
+
+
 def prolegomenon_block(kind: str, margin: str, body: str, cls: str = "") -> str:
     attr = f' class="{cls}"' if cls else ""
     hidden = " hidden" if cls == "maths-unicode" else ""
     if kind == "gloss":
-        return f'<aside class="gloss{" " + cls if cls else ""}"{hidden}><p>{inline(body)}</p></aside>'
+        return f'<aside class="gloss{" " + cls if cls else ""}"{hidden}><p>{pro_inline(body)}</p></aside>'
     note = f'<p class="margin">{inline(margin)}</p>' if margin else ""
-    return f'<div class="pro{" " + cls if cls else ""}"{hidden}>{note}<p>{inline(body)}</p></div>'
+    return f'<div class="pro{" " + cls if cls else ""}"{hidden}>{note}<p>{pro_inline(body)}</p></div>'
 
 
 def prolegomenon_html(post: Post) -> str:
@@ -450,7 +464,10 @@ def prolegomenon_markdown(post: Post, katex: bool = False) -> str:
     if not post.prolegomenon:
         return ""
     text = post.prolegomenon_katex if katex and post.prolegomenon_katex else post.prolegomenon
-    paras = [("❧ " if kind == "gloss" else "") + body for kind, _, body in prolegomenon_blocks(text, post.rel)]
+    paras = [
+        ("❧ " if kind == "gloss" else "") + BLACK.sub(r"\1", body)
+        for kind, _, body in prolegomenon_blocks(text, post.rel)
+    ]
     return "\n\n".join(paras) + "\n\n❦\n\n"
 
 
@@ -482,9 +499,15 @@ HEAD = """<!doctype html>
       #prolegomenon .gloss {{ display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55em; margin: 0 0 1.3em 1.2em; }}
       #prolegomenon .gloss[hidden] {{ display: none; }}
       #prolegomenon .gloss::before {{ content: "❧"; font-size: 1.15em; opacity: 0.6; }}
-      #prolegomenon .gloss p {{ margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; line-height: 1.55; opacity: 0.8; }}
-      #prolegomenon .gloss strong {{ font-style: normal; font-variant: small-caps; letter-spacing: 0.03em; }}
-      .fleuron {{ margin: 0 0 0.6em; text-align: center; font-size: 1.3em; opacity: 0.5; }}
+      @font-face {{ font-family: "Manufacturing Consent"; font-weight: 400; font-display: swap; src: url("/exp/fonts/manufacturing-consent-400-latin.woff2") format("woff2"); }}
+      @font-face {{ font-family: "EB Garamond"; font-style: italic; font-display: swap; src: url("/exp/fonts/eb-garamond-italic-latin.woff2") format("woff2"); }}
+      @font-face {{ font-family: "EB Garamond"; font-display: swap; src: url("/exp/fonts/eb-garamond-fleurons.woff2") format("woff2"); unicode-range: U+2619, U+2766-2767; }}
+      @font-face {{ font-family: "Cinzel"; font-weight: 700; font-display: swap; src: url("/exp/fonts/cinzel-700-latin.woff2") format("woff2"); }}
+      #prolegomenon .black {{ font-family: "Manufacturing Consent", "EB Garamond", Georgia, serif; font-size: 1.22em; line-height: 1; letter-spacing: 0.01em; }}
+      #prolegomenon .gloss::before {{ font-family: "EB Garamond", Georgia, serif; }}
+      #prolegomenon .gloss p {{ margin: 0; font-family: "EB Garamond", Georgia, serif; font-style: italic; font-size: 1.08em; line-height: 1.5; opacity: 0.85; }}
+      #prolegomenon .gloss strong {{ font-family: Cinzel, "EB Garamond", Georgia, serif; font-style: normal; font-weight: 700; font-size: 0.78em; letter-spacing: 0.03em; }}
+      .fleuron {{ margin: 0 0 0.6em; text-align: center; font-family: "EB Garamond", Georgia, serif; font-size: 1.4em; opacity: 0.5; }}
       figure {{ margin: 1.6em 0 0; }}
       figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; box-sizing: border-box; padding: 0.8em; background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }}
       figcaption {{ font-size: 0.85em; line-height: 1.6; margin-top: 0.9em; padding-left: 0.9em; border-left: 2px solid rgba(0, 0, 0, 0.12); opacity: 0.8; }}
@@ -964,11 +987,18 @@ def build(out: Path) -> list[Path]:
         pages[Path(f"exp/icons/{k}.svg")] = icon.read_text(encoding="utf-8")
     for js in ("announce.js", "copy.js", "katex.js", "layout.js"):
         pages[Path(f"exp/{js}")] = (ROOT / js).read_text(encoding="utf-8")
+    # the prolegomenon's fonts, served beside the pages (fonts/README.md)
+    if any(p.prolegomenon for p in posts):
+        for font in sorted((ROOT / "fonts").glob("*.woff2")):
+            pages[Path(f"exp/fonts/{font.name}")] = font.read_bytes()
     written = []
     for rel, content in sorted(pages.items()):
         target = out / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content, encoding="utf-8", newline="\n")
+        if isinstance(content, bytes):
+            target.write_bytes(content)
+        else:
+            target.write_text(content, encoding="utf-8", newline="\n")
         written.append(rel)
     return written
 

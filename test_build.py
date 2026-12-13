@@ -212,6 +212,16 @@ class BuildTest(unittest.TestCase):
         with self.assertRaisesRegex(build.BuildError, "block for block"):
             build.build(self.tmp / "out")
 
+    def test_prolegomenon_blackletter_and_fonts(self):
+        self.prolegomenon("Maps that are allowed to {{forget}}.\n")
+        (self.root / "fonts").mkdir()
+        (self.root / "fonts" / "x.woff2").write_bytes(b"wOF2")
+        page = self.page()
+        self.assertIn('allowed to <span class="black">forget</span>.', page)
+        self.assertEqual((self.tmp / "out/exp/fonts/x.woff2").read_bytes(), b"wOF2")
+        md = (self.tmp / "out/exp/2026/12/a-paper/index.md").read_text()
+        self.assertIn("Maps that are allowed to forget.", md)
+
     def test_no_prolegomenon_no_section(self):
         self.assertNotIn('id="prolegomenon"', self.page())
 
