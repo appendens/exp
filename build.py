@@ -189,6 +189,11 @@ def unquote(value: str) -> str:
 # ---------------------------------------------------------------- markdown subset
 
 IMAGE_LINE = re.compile(r"^!\[(.*)\]\(([^)\s]+)\)$")
+# an image's alt text may run over several lines (no blank line inside: a Bluesky alt text with
+# line breaks); the image ends at the first line ending in "](path)", and its caption may span
+# the same lines, opened by "*" and closed by "*"
+IMAGE_END = re.compile(r"^(.*)\]\(([^)\s]+)\)$")
+IMAGES = re.compile(r"^!\[(.*?)\]\(([^)\s]+)\)$", re.M | re.S)
 CAPTION_LINE = re.compile(r"^\*([^*].*[^*]|[^*])\*$")
 HEADING = re.compile(r"^(#{2,4}) (.+)$")
 UNSUPPORTED = (
@@ -277,28 +282,45 @@ def arrange(blocks: list[str]) -> str:
     return "\n".join(out)
 
 
+def figure_parts(lines: list[str], where: str) -> tuple[list[str], str, str, list[str]] | None:
+    """Split a block that starts with an image into its image lines, alt text (line breaks
+    kept), path and caption lines (empty if none); None if the block is not a figure."""
+    if not lines[0].startswith("!["):
+        return None
+    end = next((i for i, line in enumerate(lines) if IMAGE_END.match(line)), None)
+    if end is None:
+        raise BuildError(f"{where}: an image's alt text is never closed by ](path): {lines[0][:60]!r}")
+    image, caption = lines[: end + 1], lines[end + 1 :]
+    alt, path = re.match(r"(.*)\]\(([^)\s]+)\)$", "\n".join(image)[2:], re.S).groups()
+    if any("](" in line for line in image[:-1]) or "](" in alt:
+        raise BuildError(f"{where}: an image's alt text may not contain '](': {lines[0][:60]!r}")
+    if caption:
+        text = "\n".join(caption)
+        if not CAPTION_LINE.match(text.replace("\n", " ")) or any(line.startswith("![") for line in caption):
+            raise BuildError(f"{where}: an image may only be followed by one *caption*: {lines[0][:60]!r}")
+    return image, alt, path, caption
+
+
 def render_blocks(text: str, post_dir: str, where: str) -> list[str]:
-    blocks = [b for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
+    blocks = blocks_of(text)
     out = []
     for block in blocks:
         lines = [line.rstrip() for line in block.split("\n")]
         for pattern, name in UNSUPPORTED:
             if pattern.match(lines[0]):
                 raise BuildError(f"{where}: {name} are not supported: {lines[0][:60]!r}")
-        image = IMAGE_LINE.match(lines[0])
-        if image:
-            alt, path = image.groups()
-            if len(lines) > 2 or (len(lines) == 2 and not CAPTION_LINE.match(lines[1])):
-                raise BuildError(
-                    f"{where}: an image may only be followed by one *caption* line: {lines[0][:60]!r}"
-                )
+        figure = figure_parts(lines, where)
+        if figure:
+            _, alt, path, caption = figure
             src = image_src(path, post_dir, where)
+            alt_attr = html.escape(alt).replace("\n", "&#10;")
             parts = [
                 "<figure>",
-                f'  <img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy">',
+                f'  <img src="{html.escape(src)}" alt="{alt_attr}" loading="lazy">',
             ]
-            if len(lines) == 2:
-                parts.append(f"  <figcaption>{inline(lines[1][1:-1])}</figcaption>")
+            if caption:
+                text = "\n".join(caption)[1:-1]
+                parts.append(f"  <figcaption>{'<br>'.join(inline(line) for line in text.split(chr(10)))}</figcaption>")
             parts.append("</figure>")
             out.append("\n".join(parts))
             continue
@@ -313,7 +335,7 @@ def render_blocks(text: str, post_dir: str, where: str) -> list[str]:
             items = "\n".join(f"  <li>{inline(line[2:])}</li>" for line in lines)
             out.append(f"<ul>\n{items}\n</ul>")
             continue
-        if any(IMAGE_LINE.match(line) for line in lines):
+        if any(line.startswith("![") for line in lines):
             raise BuildError(f"{where}: an image must start its own block: {block[:60]!r}")
         out.append(f"<p>{inline(' '.join(lines))}</p>")
     return out
@@ -352,13 +374,10 @@ def render_twins(post: Post) -> str:
 
 def markdown(text: str, post_dir: str, where: str) -> str:
     """A post's text as the Markdown button copies it: as written, with image paths absolute."""
-    lines = []
-    for line in text.strip().split("\n"):
-        image = IMAGE_LINE.match(line.rstrip())
-        if image:
-            line = f"![{image.group(1)}]({image_src(image.group(2), post_dir, where)})"
-        lines.append(line)
-    return "\n".join(lines) + "\n"
+    return (
+        IMAGES.sub(lambda m: f"![{m.group(1)}]({image_src(m.group(2), post_dir, where)})", text.strip())
+        + "\n"
+    )
 
 
 # ---------------------------------------------------------------- pages
@@ -602,7 +621,30 @@ def indent(text: str, n: int) -> str:
 
 
 def blocks_of(text: str) -> list[str]:
-    return [b.strip() for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
+    """The text's blocks, split at blank lines, except inside a figure: an image's alt text and
+    its caption may hold blank lines (paragraphs of a Bluesky alt text), so a block that opens
+    an image or a caption runs on until it is closed."""
+    out: list[str] = []
+    for chunk in (b.strip() for b in re.split(r"\n\s*\n", text.strip())):
+        if not chunk:
+            continue
+        if out and figure_open(out[-1]):
+            out[-1] += "\n\n" + chunk
+        else:
+            out.append(chunk)
+    return out
+
+
+def figure_open(block: str) -> bool:
+    """A figure block whose alt text or caption has not been closed yet."""
+    lines = block.split("\n")
+    if not lines[0].startswith("!["):
+        return False
+    end = next((i for i, line in enumerate(lines) if IMAGE_END.match(line)), None)
+    if end is None:
+        return True
+    caption = "\n".join(lines[end + 1 :]).strip()
+    return bool(caption) and caption.startswith("*") and (len(caption) == 1 or not caption.endswith("*"))
 
 
 def check_twin(body: str, twin: str, rel: str, source: str) -> None:
@@ -612,11 +654,11 @@ def check_twin(body: str, twin: str, rel: str, source: str) -> None:
     if len(a) != len(b):
         raise BuildError(f"{source}: {len(b)} blocks, but {rel} has {len(a)}; they must match one to one")
     for n, (x, y) in enumerate(zip(a, b), start=1):
-        xi, yi = x.split("\n")[0], y.split("\n")[0]
-        if bool(IMAGE_LINE.match(xi)) != bool(IMAGE_LINE.match(yi)):
+        fx, fy = figure_parts(x.split("\n"), rel), figure_parts(y.split("\n"), source)
+        if bool(fx) != bool(fy):
             raise BuildError(f"{source}: block {n} is a figure in one file and text in the other")
-        if IMAGE_LINE.match(xi) and xi != yi:
-            raise BuildError(f"{source}: block {n} must repeat {rel}'s image line exactly: {xi[:60]!r}")
+        if fx and fx[0] != fy[0]:
+            raise BuildError(f"{source}: block {n} must repeat {rel}'s image line exactly: {fx[0][0][:60]!r}")
 
 
 def load_posts() -> list[Post]:

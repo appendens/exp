@@ -134,6 +134,19 @@ class BuildTest(unittest.TestCase):
         self.assertFails(POST.replace("bsky:\n", "bsky:\nposted: 2026-12-05 25:00\n"), "posted must be")
         self.assertFails(POST.replace("bsky:\n", "bsky:\nposted: 2026-11-30 10:00\n"), "posted must be")
 
+    def test_alt_text_keeps_line_breaks(self):
+        alt = "Title and abstract of A Paper.\n\nA Paper.\nAda Lovelace.\n\nAbstract."
+        self.write(
+            POST.replace(
+                "![Abstract alt.](../../assets/a-paper/abstract.png)\n*Abstract alt.*\n",
+                f"![{alt}](../../assets/a-paper/abstract.png)\n*{alt}*\n",
+            )
+        )
+        page = self.page()
+        self.assertIn('alt="Title and abstract of A Paper.&#10;&#10;A Paper.&#10;Ada Lovelace.&#10;&#10;Abstract."', page)
+        self.assertIn("<figcaption>Title and abstract of A Paper.<br><br>A Paper.<br>Ada Lovelace.<br><br>Abstract.</figcaption>", page)
+        self.assertIn('<a class="post-n" href="#post-1">1/2</a>', page)  # still one figure, in the lead
+
     def test_deterministic(self):
         self.assertEqual(self.page(), self.page())
 

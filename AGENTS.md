@@ -13,7 +13,11 @@ Commit to `master`, in one commit named `Add <slug>`:
   (leave blank if unknown; strip tracking parameters from every URL), then the abstract
   image, the 📄 line, and the thread verbatim, one paragraph per post. Each figure sits at
   its position in the thread as `![alt](../../assets/<slug>/fig_NN.png)` with the full
-  Bluesky alt text as alt, repeated beneath as one `*caption*` line.
+  Bluesky alt text as alt, repeated beneath as the `*caption*`. Alt text keeps its line breaks and
+  blank lines (the image ends at the first line ending in `](path)`, the caption at its closing
+  `*`). The abstract image's alt is its description sentence, a blank line, then the abstract
+  page transcribed as typeset: its lines and paragraphs as lines and blank lines, maths in
+  Unicode, no punctuation added, email addresses left out.
 - `assets/<slug>/abstract.png` and `fig_NN.png`: figures in thread order, zero-padded to the
   digit count of the post's figure total, minimum 2 (`fig_01`, `fig_001`).
 - `assets/<slug>/README.md`: the post title linking to `../../YYYY/MM/<slug>.md` and to its
