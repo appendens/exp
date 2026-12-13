@@ -44,12 +44,16 @@ Mathematics Subject Classifications: 05D05, 05B35*
 
 📄 Chornomaz (2022) What Convex Geometries Tell About Shattering-Extremal Systems https://www.combinatorics.org/ojs/index.php/eljc/article/view/v29i3p40
 
+^ shattering
+
 A family F of subsets of U shatters a set X if the traces F ∩ X, for members F, realise all subsets of X. The intervals of 1 < 2 < 3 < 4 shatter {1,3}: their traces there are ∅, 1, 3 and 13. They never shatter {1,2,3}: no interval contains 1 and 3 but not 2.
 
 ![Left, the 11 intervals of 1 < 2 < 3 < 4, from ∅ to 1234, and the traces they leave on X = {1,3}: ∅ from ∅, 2, 4 and others, 1 from 1 and 12, 3 from 3, 34 and 234, 13 from 123 and 1234, so all four patterns occur and {1,3} is shattered. Right, all 16 subsets of {1,2,3,4} marked shattered or not: exactly the 11 of size at most 2 are, and {1,2,3} is not, since no interval has trace 13 on it. A note says |F| ≤ |Str(F)| always holds and here 11 = 11, so the family is shattering-extremal.](../../assets/shattering-extremal-systems/fig_01.png)
 *Left, the 11 intervals of 1 < 2 < 3 < 4, from ∅ to 1234, and the traces they leave on X = {1,3}: ∅ from ∅, 2, 4 and others, 1 from 1 and 12, 3 from 3, 34 and 234, 13 from 123 and 1234, so all four patterns occur and {1,3} is shattered. Right, all 16 subsets of {1,2,3,4} marked shattered or not: exactly the 11 of size at most 2 are, and {1,2,3} is not, since no interval has trace 13 on it. A note says |F| ≤ |Str(F)| always holds and here 11 = 11, so the family is shattering-extremal.*
 
 Every family shatters at least as many sets as it has members, |F| ≤ |Str(F)|: the Sauer–Shelah–Perles inequality. Families with equality are shattering-extremal (SE). The 11 intervals shatter exactly the 11 sets of size ≤ 2, so they are SE; so is every down-closed family.
+
+^ convex geometries and patterns
 
 Convex geometries are exactly the SE closure systems. The 15 closed sets of 4 → 1, 25 → 3, 12 → 3, 15 → 23 from the Defrain–Ohana–Vilmin thread shatter exactly 15 sets. Chornomaz asks which descriptions of convex geometries carry over to SE systems in general.
 
@@ -62,6 +66,8 @@ For a closure system each forbidden projection is an implication: 1s on A and a 
 
 Dietrich characterised convex geometries, dually antimatroids, by a resolution rule on implications: from A → a and B → b with a ∈ B, some C → b has C ⊆ (A ∪ B) ∖ {a}. In the example, 4 → 1 and 12 → 3 resolve on 1 to 24 → 3, which is indeed forbidden.
 
+^ the theorem
+
 Main theorem: the rule extends to all families once implications become projections. F is SE exactly when, whenever two forbidden projections disagree at x, some forbidden projection supported inside theirs minus x agrees with each of them away from their disagreements.
 
 Brute force over every nonempty family on 3 and 4 points: the resolution condition holds for exactly the SE ones, 127 of 255 and 5,529 of 65,535. Like resolution in SAT solving, it is a closure rule on forbidden patterns, not a property of any single member.
@@ -70,6 +76,8 @@ Brute force over every nonempty family on 3 and 4 points: the resolution conditi
 *A table of brute-force counts over every nonempty family of subsets of a 3- or 4-point set. 3 points: 255 families, 127 shattering-extremal, 127 satisfying the resolution condition on forbidden projections (exactly the SE ones), 131 preserving Hamming distances, of which 4 are not SE. 4 points: 65,535 families, 5,529 SE, 5,529 satisfying the resolution condition (exactly the SE ones), 6,649 preserving Hamming distances, of which 1,120 are not SE. A note says every SE family preserves Hamming distances and the converse fails.*
 
 The proof inducts along downshifts: remove x from each member where that creates no collision. Downshifts preserve SE and commute with forming forbidden projections, and repeating them ends at a down-closed family, where everything is SE.
+
+^ geometry of the family
 
 Then geometry. In an SE family any two members A, B are joined by a path inside the family that changes one element at a time and has length exactly |A △ B|. Every loop in that graph can also be contracted across squares of the cube.
 
