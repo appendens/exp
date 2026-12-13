@@ -1,0 +1,11 @@
+^ one run per letter
+The [Burrows–Wheeler transform](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform) sorts the rotations of a word and reads off their last letters. On repetitive text that column falls into long runs of equal letters, which is why the transform underlies the bzip2 compressor and the run-length indexes of compressed text search. A word is perfectly clustering when the column has the fewest runs possible, one block for each letter, running through the alphabet in reverse order, as the transform of acacacbbbc is ccccbbbaaa.
+
+^ lines and interval exchanges
+On two letters the perfectly clustering words are the Christoffel words and their rotations, the discretisations of a line of rational slope. On any alphabet a theorem of Ferenczi and Zamboni identifies them with the codings of symmetric discrete interval exchanges: cut the positions 1 to n into blocks, one for each letter, lay the same lengths out in reverse order, send each block onto its partner, and if the map is a single cycle, the letters met along it spell a perfectly clustering word.
+
+^ palindromes decide
+Lapointe and Reutenauer characterise them by palindromes. A primitive word is a perfectly clustering Lyndon word exactly when it is a product of two palindromes and has a special factorisation, starting at the smallest letter, ending at the largest and passing each letter once in order, whose gaps are all palindromes; equivalently, exactly when some special factorisation, read with its pieces in reverse order, gives a rotation of the word itself. On two letters these become the classical tests of de Luca and Mignosi and of Pirillo for Christoffel words, so the theorem carries both to {{every}} alphabet.
+
+^ the floor of a measure
+For compressed indexing a perfectly clustering word is the extreme case, a text whose run-length transform has as many runs as letters, the least the run count r can be. The interval exchanges behind them also reappear inside the run-length transform of any text, in an algorithm that [enumerates minimal unique substrings](https://arc.spin.systems/exp/2026/12/mus-staircase/) by Rauzy induction, and the regular interval exchanges are coded by [dendric shifts](https://arc.spin.systems/exp/2026/12/dendricity/).

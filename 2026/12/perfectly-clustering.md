@@ -37,6 +37,8 @@ Mathematics Subject Classifications: 68R15*
 
 📄 Lapointe & Reutenauer (2025) Characterizations of Perfectly Clustering Words https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i3p8
 
+^ clustering words
+
 Sort a word's rotations and read the last column: the Burrows–Wheeler transform. A word is perfectly clustering when the column runs through the alphabet backwards, one block per letter, as acacacbbbc gives ccccbbbaaa. Lapointe and Reutenauer build them round palindromes.
 
 On two letters these are the Christoffel words and their rotations, the discretised lines behind every simple two-letter transform. On more letters a theorem of Ferenczi and Zamboni says they are exactly the words that encode a symmetric discrete interval exchange.
@@ -46,6 +48,8 @@ Cut 1…n into blocks I₁,…,I_k, one per letter, and lay the same lengths out
 ![A symmetric discrete interval exchange on ten points for the composition (3, 3, 4). The top row is split into I₁ = {1, 2, 3} for a, I₂ = {4, 5, 6} for b and I₃ = {7, …, 10} for c. The bottom row lays the same lengths out in reverse, J₁ = {1, …, 4}, J₂ = {5, 6, 7}, J₃ = {8, 9, 10}, and arrows carry each I_h onto J_h in order. Following the map from 1 gives the cycle 1 → 8 → 2 → 9 → 3 → 10 → 4 → 5 → 6 → 7, whose letters spell acacacbbbc, with transform ccccbbbaaa.](../../assets/perfectly-clustering/fig_01.png)
 *A symmetric discrete interval exchange on ten points for the composition (3, 3, 4). The top row is split into I₁ = {1, 2, 3} for a, I₂ = {4, 5, 6} for b and I₃ = {7, …, 10} for c. The bottom row lays the same lengths out in reverse, J₁ = {1, …, 4}, J₂ = {5, 6, 7}, J₃ = {8, 9, 10}, and arrows carry each I_h onto J_h in order. Following the map from 1 gives the cycle 1 → 8 → 2 → 9 → 3 → 10 → 4 → 5 → 6 → 7, whose letters spell acacacbbbc, with transform ccccbbbaaa.*
 
+^ the theorem
+
 Order the alphabet a₁ < ⋯ < a_k. A special factorisation w = a₁π₁a₂π₂⋯π_{k−1}a_k starts at the smallest letter, ends at the largest and passes each letter once in order, with any words π_i in the gaps. Reading the pieces backwards gives W = a_kπ_{k−1}⋯π₁a₁.
 
 Theorem 7: a primitive w is a perfectly clustering Lyndon word exactly when it is a product of two palindromes with a special factorisation whose gaps are all palindromes, and exactly when it has a special factorisation making w and W rotations of each other.
@@ -54,6 +58,8 @@ Theorem 7: a primitive w is a perfectly clustering Lyndon word exactly when it i
 *The definition of special factorisation and the statement of Theorem 7, from page 7 of the paper. For a primitive word w on a totally ordered finite alphabet, these are equivalent: (i) w is a perfectly clustering Lyndon word; (ii) w is a product of two palindromes and has a palindromic special factorisation; (iii) w has a special factorisation a₁π₁a₂π₂⋯π_{k−1}a_k such that w is conjugate to W = a_kπ_{k−1}⋯π₂a₂π₁a₁.*
 
 With two letters the factorisation is w = amb, and the conditions become two classical tests for Christoffel words: de Luca and Mignosi's (amb is a product of two palindromes and m is one) and Pirillo's (amb and bma are conjugate). Theorem 7 carries both to any alphabet.
+
+^ examples and counts
 
 Both halves of the second condition matter. acbcbcc factorises as a·c·b·cbc·c with palindromic gaps, yet is no product of two palindromes; abcb = a·bcb is one, yet no gaps fit. Neither clusters: their transforms are ccccabb and bcab.
 
@@ -66,5 +72,7 @@ Brute force agrees. Over all Lyndon words on a, b, c of lengths 2 to 12 using at
 
 ![A bar chart on a logarithmic scale, by length from 2 to 12, of the Lyndon words on a, b, c that use at least two letters, against those that are perfectly clustering. The totals grow from 3 to 44,220; the perfectly clustering counts are 3, 6, 8, 14, 14, 24, 26, 34, 36, 52 and 50. At every length the three conditions of Theorem 7 select exactly the same words.](../../assets/perfectly-clustering/fig_04.png)
 *A bar chart on a logarithmic scale, by length from 2 to 12, of the Lyndon words on a, b, c that use at least two letters, against those that are perfectly clustering. The totals grow from 3 to 44,220; the perfectly clustering counts are 3, 6, 8, 14, 14, 24, 26, 34, 36, 52 and 50. At every length the three conditions of Theorem 7 select exactly the same words.*
+
+^ the proof
 
 The proof runs through automorphisms of the free group, introduced by Lapointe, which build perfectly clustering words from shorter ones. The authors ask for a direct proof from the definition, or from interval exchanges alone.
