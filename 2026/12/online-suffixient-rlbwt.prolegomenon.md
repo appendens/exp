@@ -1,0 +1,13 @@
+^ the newest letter's past
+A program reading text as it arrives often wants to know, at every letter, how much of what it has just read has been seen before. The longest repeating suffix answers that: the length of the longest suffix of the text so far that also occurs earlier. It is the quantity behind [Lempel–Ziv](https://en.wikipedia.org/wiki/LZ77_and_LZ78) factorisation and many searches for repeats, and the same repeats are what a [smallest suffixient set](https://arc.spin.systems/exp/2026/12/suffixient-set-maintenance/) of the reversed text records, one witness for each way a context can continue.
+
+^ trees cost the text
+Kept up to date with a suffix tree, either answer costs a number of machine words proportional to the text, however repetitive it is, while the run-length Burrows–Wheeler transform of a repetitive text can be far smaller, with r runs where the text has n letters. Earlier compressed online methods for the repeating suffix paid for that saving in time, with bounds that held only amortised over the whole input, so the question was whether the run-length index could do both jobs with a guarantee for {{every}} letter.
+
+^ samples at the runs
+Bonizzoni, Gao, Köppl and Kucherov keep the run-length transform of the reversed text, a prefix array and an array of common suffixes, but store the last two only where a run of the transform begins. Between those places both arrays change by exactly one per step, so any entry can be recovered from the next stored one, and a short block of entries can be listed in a few steps. The suffixient set is then maintained with the same case analysis as in the suffix-tree algorithm, each case answered by queries on the run-length index.
+
+❧ **[The r-index](https://doi.org/10.1145/3375890)** of Travis Gagie, Gonzalo Navarro and Nicola Prezza showed that a Burrows–Wheeler transform with r runs supports fast pattern search when suffix-array samples are kept only at the runs' boundaries. It rests on a reducibility observed by Juha Kärkkäinen, Giovanni Manzini and Simon Puglisi for the permuted longest-common-prefix array, the same property this paper adapts to prefixes and common suffixes.
+
+^ limits and a question
+The paper also shows that some memory proportional to the text cannot be avoided: any deterministic online method needs Ω(n) bits at its peak, even on four letters, and so does keeping either common form of the suffixient set. Read beside [Shibata and Bannai's equations](https://arc.spin.systems/exp/2026/12/substring-equation-systems/), which determine a text from its suffixient positions, the result leaves a question that none of these papers settles: whether a run-length transform could yield such a system of equalities directly, without first rebuilding the text.
