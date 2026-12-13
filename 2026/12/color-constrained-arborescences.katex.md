@@ -35,11 +35,15 @@ Mathematics Subject Classifications: 05C88, 05C89*
 
 📄 Ardra et al. (2026) Color-Constrained Arborescences in Edge-Colored Digraphs https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p34
 
+^ the problem
+
 Colour the edges of a directed graph with \(q\) colours and fix a root \(s\). A spanning out-tree from \(s\) gives every other vertex one incoming edge, with everything reachable from \(s\). Prescribe its count of each colour: does such a tree exist, how many are there, and can we find one?
 
 For two colours this was solved in 1987 by Barahona and Pulleyblank. With unboundedly many colours, the decision problem is NP-complete (Ardra et al., 2024), via directed Hamiltonian paths. Fixed q ≥ 3 stayed open. This paper settles it: polynomial time.
 
 To see why many colours hurt, colour each edge by its tail vertex. Ask for exactly one edge of each colour except that of a chosen vertex \(t\). Every vertex but \(t\) then sends out exactly one tree edge, and \(t\) none: the tree is a Hamiltonian path from \(s\) to \(t\).
+
+^ counting by determinant
 
 The tool is Tutte's matrix-tree theorem. Put the number of edges into \(v\) on the diagonal, minus the number of edges \(u \to v\) at \((v, u)\), and delete the root's row and column. The determinant counts out-trees: each term picks an in-edge per vertex, and choices closing a cycle cancel.
 
@@ -53,6 +57,8 @@ A small case: 4 vertices, 9 edges in red (\(x\)), blue (\(y\)) and black (1). Th
 ![Seven small copies of the digraph, each with one spanning out-tree from vertex 0 drawn bold and the other edges faint, grouped by monomial. y²: 0→2 blue, 2→1 blue, 1→3 black. xy, twice: 0→1 red, 1→2 blue, 1→3 black; and 0→1 red, 0→2 blue, 1→3 black. xy²: 0→2 blue, 2→1 blue, 2→3 red. x²: 0→1 red, 1→3 black, 3→2 red. x²y, twice: 0→1 red, 1→2 blue, 2→3 red; and 0→1 red, 0→2 blue, 2→3 red.](../../assets/color-constrained-arborescences/fig_02.png)
 *Seven small copies of the digraph, each with one spanning out-tree from vertex 0 drawn bold and the other edges faint, grouped by monomial. y²: 0→2 blue, 2→1 blue, 1→3 black. xy, twice: 0→1 red, 1→2 blue, 1→3 black; and 0→1 red, 0→2 blue, 1→3 black. xy²: 0→2 blue, 2→1 blue, 2→3 red. x²: 0→1 red, 1→3 black, 3→2 red. x²y, twice: 0→1 red, 1→2 blue, 2→3 red; and 0→1 red, 0→2 blue, 2→3 red.*
 
+^ counting, finding, weighing
+
 Counting is interpolation: each variable has degree below \(n\), so at most \(n^{q-1}\) coefficients, recovered from that many numerical determinants. Cost: \(\tilde O(2^q \cdot n^{q+3})\), polynomial for each fixed \(q\) and exponential in \(q\), as hardness demands. Whether \(q\) can leave the exponent is open.
 
 Finding a tree uses the counter as an oracle. Go through the edges once, deleting \(e\) whenever the graph without \(e\) still has a tree with the right colours. Whatever survives is such a tree, and nothing more: any extra edge would have been deletable when its turn came.
@@ -64,11 +70,15 @@ Weights enter as exponents. Give an edge of weight \(w\) the value \(r^w\), \(r\
 
 In the example, weigh \(0 \to 1\) at 3, \(0 \to 2\) at 2, and \(1 \to 2\) and \(1 \to 3\) at 1, and take \(r = 11\). The coefficient of \(xy\) is then \(1{,}932{,}612 = 11^5 + 11^6\): its two trees weigh 5 and 6, and \(11^5\) is the largest power of 11 that divides it.
 
+^ Eulerian circuits
+
 Reverse every edge and the same determinant counts trees pointing into the root. In an Eulerian digraph those are last-exit trees: by the BEST theorem, each is the last-exit tree of \(\prod_v (\mathrm{outdeg}\,v - 1)!\) Eulerian circuits. So the polynomial also sorts circuits by last-exit colours.
 
 ![Left, the digraph with the steps of one Eulerian circuit numbered: 0→1, 1→2, 2→0, 0→2, 2→3, 3→2, 2→1, 1→3, 3→0. The last exit from each of 1, 2 and 3 is drawn bold: 1→3 (step 8, black), 2→1 (step 7, blue) and 3→0 (step 9, blue), a tree pointing into 0. Right, the BEST theorem: each in-tree is the last-exit tree of ∏(outdeg(v) − 1)! = 1!·1!·2!·1! = 2 circuits, with 14 circuits in all when the first edge 0→1 is fixed, found by brute force. A table by monomial of the reversed-graph determinant x + y + 2xy + 2y² + xy² lists in-trees and circuits sorted by last-exit colours: y: 1 and 2; y²: 2 and 4; x: 1 and 2; xy: 2 and 4; xy²: 1 and 2; total 7 and 14, each row exactly double.](../../assets/color-constrained-arborescences/fig_04.png)
 *Left, the digraph with the steps of one Eulerian circuit numbered: 0→1, 1→2, 2→0, 0→2, 2→3, 3→2, 2→1, 1→3, 3→0. The last exit from each of 1, 2 and 3 is drawn bold: 1→3 (step 8, black), 2→1 (step 7, blue) and 3→0 (step 9, blue), a tree pointing into 0. Right, the BEST theorem: each in-tree is the last-exit tree of ∏(outdeg(v) − 1)! = 1!·1!·2!·1! = 2 circuits, with 14 circuits in all when the first edge 0→1 is fixed, found by brute force. A table by monomial of the reversed-graph determinant x + y + 2xy + 2y² + xy² lists in-trees and circuits sorted by last-exit colours: y: 1 and 2; y²: 2 and 4; x: 1 and 2; xy: 2 and 4; xy²: 1 and 2; total 7 and 14, each row exactly double.*
 
 The example graph is Eulerian. With the first step fixed, it has 14 circuits, 2 per in-tree, and sorting them by last-exit colours doubles every coefficient of \(x + y + 2xy + 2y^2 + xy^2\). Only the last exits are constrained; the colours of the rest of a circuit are untouched.
+
+^ loose ends
 
 The undirected version, from Kirchhoff's theorem, works the same way. One puzzle: exact perfect matching in bipartite graphs also reduces to intersecting three matroids, yet has only a randomised polynomial algorithm, while coloured arborescences now have a deterministic one.
