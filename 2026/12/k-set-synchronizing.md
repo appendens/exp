@@ -10,8 +10,56 @@ tw:
 bsky:
 ---
 
-![Title and abstract of Synchronizing Times for k-sets in Automata, by Natalie Behague and Robert Johnson (2022).](../../assets/k-set-synchronizing/abstract.png)
-*Title and abstract of Synchronizing Times for k-sets in Automata, by Natalie Behague and Robert Johnson (2022).*
+![Title and abstract of Synchronizing Times for k-sets in Automata, by Natalie Behague and Robert Johnson (2022).
+
+Synchronizing Times for k-sets in Automata
+
+Natalie Behague
+Department of Mathematics and Statistics
+University of Victoria
+Victoria BC, Canada
+
+Robert Johnson
+School of Mathematical Sciences
+Queen Mary University of London
+London, UK
+
+Submitted: Aug 27, 2020; Accepted: Aug 5, 2022; Published: Aug 26, 2022
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+An automaton is synchronizing if there is a word whose action maps all states onto the same state. Černý's conjecture on the length of the shortest such words is one of the most famous open problems in automata theory. We consider the closely related question of determining the minimum length of a word that maps some k states onto a single state.
+
+For synchronizing automata, we find a simple argument for general k almost halving the upper bound on the minimum length of a word sending k states to a single state. We further improve the upper bound on the minimum length of a word sending 4 states to a singleton from 0.5n² to ≈ 0.459n², and the minimum length sending 5 states to a singleton from n² to ≈ 0.798n². In contrast to previous work on triples, our methods are combinatorial. Indeed, we exhibit a fundamental obstacle which suggests that the previously used linear algebraic approach cannot extend to sets of more than 3 states.
+
+In the case of non-synchronizing automata, we give an example to show that the minimum length of a word that sends some k states to a single state can be as large as Θ(nᵏ⁻¹).
+Mathematics Subject Classifications: 68Q45, 68R05, 68R10, 05D40](../../assets/k-set-synchronizing/abstract.png)
+*Title and abstract of Synchronizing Times for k-sets in Automata, by Natalie Behague and Robert Johnson (2022).
+
+Synchronizing Times for k-sets in Automata
+
+Natalie Behague
+Department of Mathematics and Statistics
+University of Victoria
+Victoria BC, Canada
+
+Robert Johnson
+School of Mathematical Sciences
+Queen Mary University of London
+London, UK
+
+Submitted: Aug 27, 2020; Accepted: Aug 5, 2022; Published: Aug 26, 2022
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+An automaton is synchronizing if there is a word whose action maps all states onto the same state. Černý's conjecture on the length of the shortest such words is one of the most famous open problems in automata theory. We consider the closely related question of determining the minimum length of a word that maps some k states onto a single state.
+
+For synchronizing automata, we find a simple argument for general k almost halving the upper bound on the minimum length of a word sending k states to a single state. We further improve the upper bound on the minimum length of a word sending 4 states to a singleton from 0.5n² to ≈ 0.459n², and the minimum length sending 5 states to a singleton from n² to ≈ 0.798n². In contrast to previous work on triples, our methods are combinatorial. Indeed, we exhibit a fundamental obstacle which suggests that the previously used linear algebraic approach cannot extend to sets of more than 3 states.
+
+In the case of non-synchronizing automata, we give an example to show that the minimum length of a word that sends some k states to a single state can be as large as Θ(nᵏ⁻¹).
+Mathematics Subject Classifications: 68Q45, 68R05, 68R10, 05D40*
 
 📄 Behague & Johnson (2022) Synchronizing Times for k-sets in Automata https://www.combinatorics.org/ojs/index.php/eljc/article/view/v29i3p41
 

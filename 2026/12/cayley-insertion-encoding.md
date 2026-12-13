@@ -11,8 +11,32 @@ tw:
 bsky:
 ---
 
-![Title and abstract of The Insertion Encoding of Cayley Permutations, by Christian Bean, Paul C. Bell and Abigail Ollson (2026).](../../assets/cayley-insertion-encoding/abstract.png)
-*Title and abstract of The Insertion Encoding of Cayley Permutations, by Christian Bean, Paul C. Bell and Abigail Ollson (2026).*
+![Title and abstract of The Insertion Encoding of Cayley Permutations, by Christian Bean, Paul C. Bell and Abigail Ollson (2026).
+
+The Insertion Encoding of Cayley Permutations
+Christian Bean
+Paul C. Bell
+Abigail Ollson
+Submitted: May 23, 2025; Accepted: Jun 16, 2026; Published: Aug 7, 2026
+© The authors. Released under the CC BY license (International 4.0).
+
+Abstract
+
+We introduce the vertical and horizontal insertion encodings for Cayley permutations which naturally generalise the insertion encoding for permutations. In both cases, we fully classify the Cayley permutation classes for which these languages are regular, and provide an algorithm for computing the rational generating functions. We use our algorithm to solve an open problem of Cerbai by enumerating the hare pop-stack sortable Cayley permutations.
+Mathematics Subject Classifications: 05A05, 05A15, 05A18](../../assets/cayley-insertion-encoding/abstract.png)
+*Title and abstract of The Insertion Encoding of Cayley Permutations, by Christian Bean, Paul C. Bell and Abigail Ollson (2026).
+
+The Insertion Encoding of Cayley Permutations
+Christian Bean
+Paul C. Bell
+Abigail Ollson
+Submitted: May 23, 2025; Accepted: Jun 16, 2026; Published: Aug 7, 2026
+© The authors. Released under the CC BY license (International 4.0).
+
+Abstract
+
+We introduce the vertical and horizontal insertion encodings for Cayley permutations which naturally generalise the insertion encoding for permutations. In both cases, we fully classify the Cayley permutation classes for which these languages are regular, and provide an algorithm for computing the rational generating functions. We use our algorithm to solve an open problem of Cerbai by enumerating the hare pop-stack sortable Cayley permutations.
+Mathematics Subject Classifications: 05A05, 05A15, 05A18*
 
 📄 Bean et al. (2026) The Insertion Encoding of Cayley Permutations https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i3p26
 

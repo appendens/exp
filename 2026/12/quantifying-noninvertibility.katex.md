@@ -1,5 +1,41 @@
-![Title and abstract of Quantifying Noninvertibility in Discrete Dynamical Systems, by Colin Defant and James Propp (2020).](../../assets/quantifying-noninvertibility/abstract.png)
-*Title and abstract of Quantifying Noninvertibility in Discrete Dynamical Systems, by Colin Defant and James Propp (2020).*
+![Title and abstract of Quantifying Noninvertibility in Discrete Dynamical Systems, by Colin Defant and James Propp (2020).
+
+Quantifying Noninvertibility in
+Discrete Dynamical Systems
+
+Colin Defant
+Department of Mathematics
+Princeton University
+Princeton, NJ, U.S.A.
+
+James Propp
+
+Submitted: Mar 27, 2020; Accepted: Aug 17, 2020; Published: Sep 4, 2020
+© The authors.
+
+Abstract
+
+Given a finite set X and a function f : X → X, we define the degree of noninvertibility of f to be deg(f) = (1/|X|) Σ_(x∈X) |f⁻¹(f(x))|. This is a natural measure of how far the function f is from being bijective. We compute the degrees of noninvertibility of some specific discrete dynamical systems, including the Carolina solitaire map, iterates of the bubble sort map acting on permutations, bubble sort acting on multiset permutations, and a map that we call “nibble sort.” We also obtain estimates for the degrees of noninvertibility of West's stack-sorting map and the Bulgarian solitaire map. We then turn our attention to arbitrary functions and their iterates. In order to compare the degree of noninvertibility of an arbitrary function f : X → X with that of its iterate fᵏ, we prove that max_(f:X→X, |X|=n) deg(fᵏ)/deg(f)^γ = Θ(n^(1−1/2ᵏ⁻¹)) for every real number γ ⩾ 2 − 1/2ᵏ⁻¹. We end with several conjectures and open problems.
+Mathematics Subject Classifications: 05A05, 05A17, 37E15](../../assets/quantifying-noninvertibility/abstract.png)
+*Title and abstract of Quantifying Noninvertibility in Discrete Dynamical Systems, by Colin Defant and James Propp (2020).
+
+Quantifying Noninvertibility in
+Discrete Dynamical Systems
+
+Colin Defant
+Department of Mathematics
+Princeton University
+Princeton, NJ, U.S.A.
+
+James Propp
+
+Submitted: Mar 27, 2020; Accepted: Aug 17, 2020; Published: Sep 4, 2020
+© The authors.
+
+Abstract
+
+Given a finite set X and a function f : X → X, we define the degree of noninvertibility of f to be deg(f) = (1/|X|) Σ_(x∈X) |f⁻¹(f(x))|. This is a natural measure of how far the function f is from being bijective. We compute the degrees of noninvertibility of some specific discrete dynamical systems, including the Carolina solitaire map, iterates of the bubble sort map acting on permutations, bubble sort acting on multiset permutations, and a map that we call “nibble sort.” We also obtain estimates for the degrees of noninvertibility of West's stack-sorting map and the Bulgarian solitaire map. We then turn our attention to arbitrary functions and their iterates. In order to compare the degree of noninvertibility of an arbitrary function f : X → X with that of its iterate fᵏ, we prove that max_(f:X→X, |X|=n) deg(fᵏ)/deg(f)^γ = Θ(n^(1−1/2ᵏ⁻¹)) for every real number γ ⩾ 2 − 1/2ᵏ⁻¹. We end with several conjectures and open problems.
+Mathematics Subject Classifications: 05A05, 05A17, 37E15*
 
 📄 Defant & Propp (2020) Quantifying Noninvertibility in Discrete Dynamical Systems https://www.combinatorics.org/ojs/index.php/eljc/article/view/v27i3p51
 

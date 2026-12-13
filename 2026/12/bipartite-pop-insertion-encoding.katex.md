@@ -1,5 +1,33 @@
-![Title and abstract of Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding, by Christian Bean, Émile Nadeau, Jay Pantone and Henning Ulfarsson (2024).](../../assets/bipartite-pop-insertion-encoding/abstract.png)
-*Title and abstract of Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding, by Christian Bean, Émile Nadeau, Jay Pantone and Henning Ulfarsson (2024).*
+![Title and abstract of Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding, by Christian Bean, Émile Nadeau, Jay Pantone and Henning Ulfarsson (2024).
+
+Permutations Avoiding Bipartite Partially Ordered
+Patterns Have a Regular Insertion Encoding
+Christian Bean
+Émile Nadeau
+Jay Pantone
+Henning Ulfarsson
+Submitted: Jan 2, 2024; Accepted: Apr 8, 2024; Published: Jul 12, 2024
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We prove that any class of permutations defined by avoiding a partially ordered pattern (POP) with height at most two has a regular insertion encoding and thus has a rational generating function. Then, we use Combinatorial Exploration to find combinatorial specifications and generating functions for hundreds of other permutation classes defined by avoiding a size 5 POP, allowing us to resolve several conjectures of Gao and Kitaev (2019) and of Chen and Lin (2024).
+Mathematics Subject Classifications: 05A15, 05-08, 68W30](../../assets/bipartite-pop-insertion-encoding/abstract.png)
+*Title and abstract of Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding, by Christian Bean, Émile Nadeau, Jay Pantone and Henning Ulfarsson (2024).
+
+Permutations Avoiding Bipartite Partially Ordered
+Patterns Have a Regular Insertion Encoding
+Christian Bean
+Émile Nadeau
+Jay Pantone
+Henning Ulfarsson
+Submitted: Jan 2, 2024; Accepted: Apr 8, 2024; Published: Jul 12, 2024
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We prove that any class of permutations defined by avoiding a partially ordered pattern (POP) with height at most two has a regular insertion encoding and thus has a rational generating function. Then, we use Combinatorial Exploration to find combinatorial specifications and generating functions for hundreds of other permutation classes defined by avoiding a size 5 POP, allowing us to resolve several conjectures of Gao and Kitaev (2019) and of Chen and Lin (2024).
+Mathematics Subject Classifications: 05A15, 05-08, 68W30*
 
 📄 Bean et al. (2024) Permutations Avoiding Bipartite Partially Ordered Patterns Have a Regular Insertion Encoding https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i3p3
 

@@ -9,8 +9,16 @@ tw:
 bsky:
 ---
 
-![Title and opening page of Mathematics and the Glass Bead Game, by Matei P. Coiculescu (2026).](../../assets/glass-bead-game/abstract.png)
-*Title and opening page of Mathematics and the Glass Bead Game, by Matei P. Coiculescu (2026).*
+![Title and opening page of Mathematics and the Glass Bead Game, by Matei P. Coiculescu (2026).
+
+Mathematics and the Glass Bead Game
+Matei P. Coiculescu
+September 28, 2026](../../assets/glass-bead-game/abstract.png)
+*Title and opening page of Mathematics and the Glass Bead Game, by Matei P. Coiculescu (2026).
+
+Mathematics and the Glass Bead Game
+Matei P. Coiculescu
+September 28, 2026*
 
 📄 Coiculescu (2026) Mathematics and the Glass Bead Game https://cims.nyu.edu/~mpc9525/AMSNotices.pdf
 

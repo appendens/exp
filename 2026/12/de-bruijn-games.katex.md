@@ -1,5 +1,33 @@
-![Title and abstract of De Bruijn Sequences: from Games to Shift-Rules to a Proof of the Fredricksen-Kessler-Maiorana Theorem, by Gal Amram, Amir Rubin, Yotam Svoray and Gera Weiss (2025).](../../assets/de-bruijn-games/abstract.png)
-*Title and abstract of De Bruijn Sequences: from Games to Shift-Rules to a Proof of the Fredricksen-Kessler-Maiorana Theorem, by Gal Amram, Amir Rubin, Yotam Svoray and Gera Weiss (2025).*
+![Title and abstract of De Bruijn Sequences: from Games to Shift-Rules to a Proof of the Fredricksen-Kessler-Maiorana Theorem, by Gal Amram, Amir Rubin, Yotam Svoray and Gera Weiss (2025).
+
+De Bruijn Sequences: from Games to Shift-Rules to a
+Proof of the Fredricksen-Kessler-Maiorana Theorem
+Gal Amram
+Amir Rubin
+Yotam Svoray
+Gera Weiss
+Submitted: Nov 20, 2024; Accepted: Jun 19, 2025; Published: Jul 18, 2025
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We present a combinatorial game and propose efficiently computable optimal strategies. We then show how these strategies can be translated to efficiently computable shift-rules for the well known prefer-max and prefer-min De Bruijn sequences, in both forward and backward directions. Using these shift-rules, we provide a new proof of the well known theorem by Fredricksen, Kessler, and Maiorana on De Bruijn sequences and Lyndon words.
+Mathematics Subject Classifications: 68R15, 68R10, 91A68](../../assets/de-bruijn-games/abstract.png)
+*Title and abstract of De Bruijn Sequences: from Games to Shift-Rules to a Proof of the Fredricksen-Kessler-Maiorana Theorem, by Gal Amram, Amir Rubin, Yotam Svoray and Gera Weiss (2025).
+
+De Bruijn Sequences: from Games to Shift-Rules to a
+Proof of the Fredricksen-Kessler-Maiorana Theorem
+Gal Amram
+Amir Rubin
+Yotam Svoray
+Gera Weiss
+Submitted: Nov 20, 2024; Accepted: Jun 19, 2025; Published: Jul 18, 2025
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We present a combinatorial game and propose efficiently computable optimal strategies. We then show how these strategies can be translated to efficiently computable shift-rules for the well known prefer-max and prefer-min De Bruijn sequences, in both forward and backward directions. Using these shift-rules, we provide a new proof of the well known theorem by Fredricksen, Kessler, and Maiorana on De Bruijn sequences and Lyndon words.
+Mathematics Subject Classifications: 68R15, 68R10, 91A68*
 
 📄 Amram et al. (2025) De Bruijn Sequences: from Games to Shift-Rules to a Proof of the Fredricksen-Kessler-Maiorana Theorem https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i3p11
 

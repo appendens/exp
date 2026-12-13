@@ -1,5 +1,69 @@
-![Title and abstract of Resolutions of Convex Geometries, by Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta and Stephen Watson (2021).](../../assets/resolutions-convex-geometries/abstract.png)
-*Title and abstract of Resolutions of Convex Geometries, by Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta and Stephen Watson (2021).*
+![Title and abstract of Resolutions of Convex Geometries, by Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta and Stephen Watson (2021).
+
+Resolutions of Convex Geometries
+
+Domenico Cantone
+Department of Mathematics and Computer Science
+University of Catania
+Catania, Italy
+
+Jean-Paul Doignon
+Department of Mathematics
+Université Libre de Bruxelles
+Brussels, Belgium
+
+Alfio Giarlotta
+Department of Economics and Business
+University of Catania
+Catania, Italy
+
+Stephen Watson
+Department of Mathematics and Statistics
+York University
+Toronto, Canada
+
+Submitted: Mar 23, 2021; Accepted: Sep 25, 2021; Published: Nov 19, 2021
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+Convex geometries (Edelman and Jamison, 1985) are finite combinatorial structures dual to union-closed antimatroids or learning spaces. We define an operation of resolution for convex geometries, which replaces each element of a base convex geometry by a fiber convex geometry. Contrary to what happens for similar constructions—compounds of hypergraphs, as in Chein, Habib and Maurer (1981), and compositions of set systems, as in Möhring and Radermacher (1984)—, resolutions of convex geometries always yield a convex geometry.
+
+We investigate resolutions of special convex geometries: ordinal and affine. A resolution of ordinal convex geometries is again ordinal, but a resolution of affine convex geometries may fail to be affine. A notion of primitivity, which generalize the corresponding notion for posets, arises from resolutions: a convex geometry is primitive if it is not a resolution of smaller ones. We obtain a characterization of affine convex geometries that are primitive, and compute the number of primitive convex geometries on at most four elements. Several open problems are listed.
+Mathematics Subject Classifications: 05B25, 06A07, 52A01](../../assets/resolutions-convex-geometries/abstract.png)
+*Title and abstract of Resolutions of Convex Geometries, by Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta and Stephen Watson (2021).
+
+Resolutions of Convex Geometries
+
+Domenico Cantone
+Department of Mathematics and Computer Science
+University of Catania
+Catania, Italy
+
+Jean-Paul Doignon
+Department of Mathematics
+Université Libre de Bruxelles
+Brussels, Belgium
+
+Alfio Giarlotta
+Department of Economics and Business
+University of Catania
+Catania, Italy
+
+Stephen Watson
+Department of Mathematics and Statistics
+York University
+Toronto, Canada
+
+Submitted: Mar 23, 2021; Accepted: Sep 25, 2021; Published: Nov 19, 2021
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+Convex geometries (Edelman and Jamison, 1985) are finite combinatorial structures dual to union-closed antimatroids or learning spaces. We define an operation of resolution for convex geometries, which replaces each element of a base convex geometry by a fiber convex geometry. Contrary to what happens for similar constructions—compounds of hypergraphs, as in Chein, Habib and Maurer (1981), and compositions of set systems, as in Möhring and Radermacher (1984)—, resolutions of convex geometries always yield a convex geometry.
+
+We investigate resolutions of special convex geometries: ordinal and affine. A resolution of ordinal convex geometries is again ordinal, but a resolution of affine convex geometries may fail to be affine. A notion of primitivity, which generalize the corresponding notion for posets, arises from resolutions: a convex geometry is primitive if it is not a resolution of smaller ones. We obtain a characterization of affine convex geometries that are primitive, and compute the number of primitive convex geometries on at most four elements. Several open problems are listed.
+Mathematics Subject Classifications: 05B25, 06A07, 52A01*
 
 📄 Cantone et al. (2021) Resolutions of Convex Geometries https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i4p26
 

@@ -1,5 +1,39 @@
-![Title and abstract of A Theory of Transformation Monoids: Combinatorics and Representation Theory, by Benjamin Steinberg (2010).](../../assets/transformation-monoids/abstract.png)
-*Title and abstract of A Theory of Transformation Monoids: Combinatorics and Representation Theory, by Benjamin Steinberg (2010).*
+![Title and abstract of A Theory of Transformation Monoids: Combinatorics and Representation Theory, by Benjamin Steinberg (2010).
+
+A Theory of Transformation Monoids:
+Combinatorics and Representation Theory
+
+Benjamin Steinberg
+School of Mathematics and Statistics
+Carleton University
+Ottawa, Ontario, Canada
+
+Submitted: May 1, 2010; Accepted: Nov 18, 2010; Published: Dec 3, 2010
+Mathematics Subject Classification: 20M20, 20M30, 20M35
+
+Abstract
+
+The aim of this paper is to develop a theory of finite transformation monoids and in particular to study primitive transformation monoids. We introduce the notion of orbitals and orbital digraphs for transformation monoids and prove a monoid version of D. Higman's celebrated theorem characterizing primitivity in terms of connectedness of orbital digraphs.
+
+A thorough study of the module (or representation) associated to a transformation monoid is initiated. In particular, we compute the projective cover of the transformation module over a field of characteristic zero in the case of a transitive transformation or partial transformation monoid. Applications of probability theory and Markov chains to transformation monoids are also considered and an ergodic theorem is proved in this context. In particular, we obtain a generalization of a lemma of P. Neumann, from the theory of synchronizing groups, concerning the partition associated to a transformation of minimal rank.](../../assets/transformation-monoids/abstract.png)
+*Title and abstract of A Theory of Transformation Monoids: Combinatorics and Representation Theory, by Benjamin Steinberg (2010).
+
+A Theory of Transformation Monoids:
+Combinatorics and Representation Theory
+
+Benjamin Steinberg
+School of Mathematics and Statistics
+Carleton University
+Ottawa, Ontario, Canada
+
+Submitted: May 1, 2010; Accepted: Nov 18, 2010; Published: Dec 3, 2010
+Mathematics Subject Classification: 20M20, 20M30, 20M35
+
+Abstract
+
+The aim of this paper is to develop a theory of finite transformation monoids and in particular to study primitive transformation monoids. We introduce the notion of orbitals and orbital digraphs for transformation monoids and prove a monoid version of D. Higman's celebrated theorem characterizing primitivity in terms of connectedness of orbital digraphs.
+
+A thorough study of the module (or representation) associated to a transformation monoid is initiated. In particular, we compute the projective cover of the transformation module over a field of characteristic zero in the case of a transitive transformation or partial transformation monoid. Applications of probability theory and Markov chains to transformation monoids are also considered and an ergodic theorem is proved in this context. In particular, we obtain a generalization of a lemma of P. Neumann, from the theory of synchronizing groups, concerning the partition associated to a transformation of minimal rank.*
 
 📄 Steinberg (2010) A Theory of Transformation Monoids: Combinatorics and Representation Theory https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1r164
 

@@ -10,8 +10,30 @@ tw:
 bsky:
 ---
 
-![Title and abstract of Characterizations of perfectly clustering words, by Mélodie Lapointe and Christophe Reutenauer (2025).](../../assets/perfectly-clustering/abstract.png)
-*Title and abstract of Characterizations of perfectly clustering words, by Mélodie Lapointe and Christophe Reutenauer (2025).*
+![Title and abstract of Characterizations of perfectly clustering words, by Mélodie Lapointe and Christophe Reutenauer (2025).
+
+Characterizations of perfectly clustering words
+Mélodie Lapointe
+Christophe Reutenauer
+Submitted: Mar 5, 2024; Accepted: May 6, 2025; Published: Jul 4, 2025
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+Perfectly clustering words are one of many possible generalizations of Christoffel words. In this article, we propose a factorization of a perfectly clustering word on a n letters alphabet into a product of n − 1 palindromes with a letter between each of them. This factorization allows us to generalize two combinatorial characterization of Christoffel words due to Pirillo (1999) and de Luca and Mignosi (1994).
+Mathematics Subject Classifications: 68R15](../../assets/perfectly-clustering/abstract.png)
+*Title and abstract of Characterizations of perfectly clustering words, by Mélodie Lapointe and Christophe Reutenauer (2025).
+
+Characterizations of perfectly clustering words
+Mélodie Lapointe
+Christophe Reutenauer
+Submitted: Mar 5, 2024; Accepted: May 6, 2025; Published: Jul 4, 2025
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+Perfectly clustering words are one of many possible generalizations of Christoffel words. In this article, we propose a factorization of a perfectly clustering word on a n letters alphabet into a product of n − 1 palindromes with a letter between each of them. This factorization allows us to generalize two combinatorial characterization of Christoffel words due to Pirillo (1999) and de Luca and Mignosi (1994).
+Mathematics Subject Classifications: 68R15*
 
 📄 Lapointe & Reutenauer (2025) Characterizations of Perfectly Clustering Words https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i3p8
 

@@ -11,8 +11,34 @@ tw:
 bsky:
 ---
 
-![Title and abstract of Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles, by Joe Sawada, Aaron Williams and Dennis Wong (2016).](../../assets/greedy-necklace-universal-cycles/abstract.png)
-*Title and abstract of Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles, by Joe Sawada, Aaron Williams and Dennis Wong (2016).*
+![Title and abstract of Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles, by Joe Sawada, Aaron Williams and Dennis Wong (2016).
+
+Generalizing the Classic Greedy and
+Necklace Constructions of
+de Bruijn Sequences and Universal Cycles
+Joe Sawada
+Aaron Williams
+Dennis Wong
+Submitted: Aug 26, 2015; Accepted: Jan 23, 2016; Published: Feb 5, 2016
+Mathematics Subject Classifications: 05A05, 05A15
+
+Abstract
+
+We present a class of languages that have an interesting property: For each language 𝐋 in the class, both the classic greedy algorithm and the classic Lyndon word (or necklace) concatenation algorithm provide the lexicographically smallest universal cycle for 𝐋. The languages consist of length n strings over {1, 2, …, k} that are closed under rotation with their subset of necklaces also being closed under replacing any suffix of length i by i copies of k. Examples include all strings (in which case universal cycles are commonly known as de Bruijn sequences), strings that sum to at least s, strings with at most d cyclic descents for a fixed d > 0, strings with at most d cyclic decrements for a fixed d > 0, and strings avoiding a given period. Our class is also closed under both union and intersection, and our results generalize results of several previous papers.](../../assets/greedy-necklace-universal-cycles/abstract.png)
+*Title and abstract of Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles, by Joe Sawada, Aaron Williams and Dennis Wong (2016).
+
+Generalizing the Classic Greedy and
+Necklace Constructions of
+de Bruijn Sequences and Universal Cycles
+Joe Sawada
+Aaron Williams
+Dennis Wong
+Submitted: Aug 26, 2015; Accepted: Jan 23, 2016; Published: Feb 5, 2016
+Mathematics Subject Classifications: 05A05, 05A15
+
+Abstract
+
+We present a class of languages that have an interesting property: For each language 𝐋 in the class, both the classic greedy algorithm and the classic Lyndon word (or necklace) concatenation algorithm provide the lexicographically smallest universal cycle for 𝐋. The languages consist of length n strings over {1, 2, …, k} that are closed under rotation with their subset of necklaces also being closed under replacing any suffix of length i by i copies of k. Examples include all strings (in which case universal cycles are commonly known as de Bruijn sequences), strings that sum to at least s, strings with at most d cyclic descents for a fixed d > 0, strings with at most d cyclic decrements for a fixed d > 0, and strings avoiding a given period. Our class is also closed under both union and intersection, and our results generalize results of several previous papers.*
 
 📄 Sawada et al. (2016) Generalizing the Classic Greedy and Necklace Constructions of de Bruijn Sequences and Universal Cycles https://www.combinatorics.org/ojs/index.php/eljc/article/view/v23i1p24
 

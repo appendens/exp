@@ -1,5 +1,23 @@
-![Title and abstract of Monotone Enumeration of Minimal Unique Substrings in Compressed Space, by Tomohiro I and Dominik Köppl (2026).](../../assets/mus-staircase/abstract.png)
-*Title and abstract of Monotone Enumeration of Minimal Unique Substrings in Compressed Space, by Tomohiro I and Dominik Köppl (2026).*
+![Title and abstract of Monotone Enumeration of Minimal Unique Substrings in Compressed Space, by Tomohiro I and Dominik Köppl (2026).
+
+Monotone Enumeration of Minimal Unique Substrings in
+Compressed Space
+Tomohiro I
+Dominik Köppl
+
+Abstract
+
+We study the computation of minimal unique substrings (MUSs) of a text, where a MUS occurs exactly once in the text while all its proper substrings repeat. To this end, we introduce a generic framework, called staircase framework, that performs a sweep-line over the text. We express the staircase framework in terms of the run-length compressed Burrows–Wheeler transform (RLBWT) with r characters runs, a uniqueness oracle using query time t_U and space s_U, and the δ-index, which allows us to obtain various time-space tradeoffs, namely O(r log⁴ n) time and O(r) space, O((k + 1) t_U log n) time and O(s_U) space, or O((k + 1) log^(4+ε) n) time in δ-optimal space, where k is the number of MUSs. As an application, we compute net occurrences from the MUS stream with constant additional work per output. As a side product, we show how to augment the RLBWT with suffix array and LCP samples at the run boundaries in O(r log⁴ n) time.](../../assets/mus-staircase/abstract.png)
+*Title and abstract of Monotone Enumeration of Minimal Unique Substrings in Compressed Space, by Tomohiro I and Dominik Köppl (2026).
+
+Monotone Enumeration of Minimal Unique Substrings in
+Compressed Space
+Tomohiro I
+Dominik Köppl
+
+Abstract
+
+We study the computation of minimal unique substrings (MUSs) of a text, where a MUS occurs exactly once in the text while all its proper substrings repeat. To this end, we introduce a generic framework, called staircase framework, that performs a sweep-line over the text. We express the staircase framework in terms of the run-length compressed Burrows–Wheeler transform (RLBWT) with r characters runs, a uniqueness oracle using query time t_U and space s_U, and the δ-index, which allows us to obtain various time-space tradeoffs, namely O(r log⁴ n) time and O(r) space, O((k + 1) t_U log n) time and O(s_U) space, or O((k + 1) log^(4+ε) n) time in δ-optimal space, where k is the number of MUSs. As an application, we compute net occurrences from the MUS stream with constant additional work per output. As a side product, we show how to augment the RLBWT with suffix array and LCP samples at the run boundaries in O(r log⁴ n) time.*
 
 📄 Tomohiro I & Dominik Köppl (2026) Monotone Enumeration of Minimal Unique Substrings in Compressed Space https://arxiv.org/abs/2612.07135v1
 

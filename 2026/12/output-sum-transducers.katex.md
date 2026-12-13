@@ -1,5 +1,63 @@
-![Title and abstract of Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation, by Clemens Heuberger, Sara Kropf and Helmut Prodinger (2015).](../../assets/output-sum-transducers/abstract.png)
-*Title and abstract of Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation, by Clemens Heuberger, Sara Kropf and Helmut Prodinger (2015).*
+![Title and abstract of Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation, by Clemens Heuberger, Sara Kropf and Helmut Prodinger (2015).
+
+Output sum of transducers:
+Limiting distribution and periodic fluctuation
+
+Clemens Heuberger
+Institut für Mathematik
+Alpen-Adria-Universität Klagenfurt
+Klagenfurt, Austria
+
+Sara Kropf
+Institut für Mathematik
+Alpen-Adria-Universität Klagenfurt
+Klagenfurt, Austria
+
+Helmut Prodinger
+Department of Mathematical Sciences,
+Stellenbosch University
+Stellenbosch, South Africa
+
+Submitted: Feb 5, 2015; Accepted: Apr 22, 2015; Published: Apr 29, 2015
+Mathematics Subject Classifications: 60F05, 68R15, 05A16, 68Q45, 11M41
+
+Abstract
+
+As a generalization of the sum of digits function and other digital sequences, sequences defined as the sum of the output of a transducer are asymptotically analyzed. The input of the transducer is a random integer in [0, N). Analogues in higher dimensions are also considered. Sequences defined by a certain class of recursions can be written in this framework.
+
+Depending on properties of the transducer, the main term, the periodic fluctuation and an error term of the expected value and the variance of this sequence are established. The periodic fluctuation of the expected value is Hölder continuous and, in many cases, nowhere differentiable. A general formula for the Fourier coefficients of this periodic function is derived. Furthermore, it turns out that the sequence is asymptotically normally distributed for many transducers. As an example, the abelian complexity function of the paperfolding sequence is analyzed. This sequence has recently been studied by Madill and Rampersad.
+
+Keywords: Central limit theorem, periodic fluctuation, Fourier coefficient, transducer, automatic sequence, non-differentiability.](../../assets/output-sum-transducers/abstract.png)
+*Title and abstract of Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation, by Clemens Heuberger, Sara Kropf and Helmut Prodinger (2015).
+
+Output sum of transducers:
+Limiting distribution and periodic fluctuation
+
+Clemens Heuberger
+Institut für Mathematik
+Alpen-Adria-Universität Klagenfurt
+Klagenfurt, Austria
+
+Sara Kropf
+Institut für Mathematik
+Alpen-Adria-Universität Klagenfurt
+Klagenfurt, Austria
+
+Helmut Prodinger
+Department of Mathematical Sciences,
+Stellenbosch University
+Stellenbosch, South Africa
+
+Submitted: Feb 5, 2015; Accepted: Apr 22, 2015; Published: Apr 29, 2015
+Mathematics Subject Classifications: 60F05, 68R15, 05A16, 68Q45, 11M41
+
+Abstract
+
+As a generalization of the sum of digits function and other digital sequences, sequences defined as the sum of the output of a transducer are asymptotically analyzed. The input of the transducer is a random integer in [0, N). Analogues in higher dimensions are also considered. Sequences defined by a certain class of recursions can be written in this framework.
+
+Depending on properties of the transducer, the main term, the periodic fluctuation and an error term of the expected value and the variance of this sequence are established. The periodic fluctuation of the expected value is Hölder continuous and, in many cases, nowhere differentiable. A general formula for the Fourier coefficients of this periodic function is derived. Furthermore, it turns out that the sequence is asymptotically normally distributed for many transducers. As an example, the abelian complexity function of the paperfolding sequence is analyzed. This sequence has recently been studied by Madill and Rampersad.
+
+Keywords: Central limit theorem, periodic fluctuation, Fourier coefficient, transducer, automatic sequence, non-differentiability.*
 
 📄 Heuberger et al. (2015) Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p19
 

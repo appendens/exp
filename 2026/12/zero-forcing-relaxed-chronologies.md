@@ -14,8 +14,40 @@ tw:
 bsky:
 ---
 
-![Title and abstract of New Structures and their Applications to Variants of Zero Forcing and Propagation Time, by Leslie Hogben, Mark Hunnell, Kevin Liu, Houston Schuerger, Ben Small and Yaqi Zhang (2025).](../../assets/zero-forcing-relaxed-chronologies/abstract.png)
-*Title and abstract of New Structures and their Applications to Variants of Zero Forcing and Propagation Time, by Leslie Hogben, Mark Hunnell, Kevin Liu, Houston Schuerger, Ben Small and Yaqi Zhang (2025).*
+![Title and abstract of New Structures and their Applications to Variants of Zero Forcing and Propagation Time, by Leslie Hogben, Mark Hunnell, Kevin Liu, Houston Schuerger, Ben Small and Yaqi Zhang (2025).
+
+New structures and their applications to
+variants of zero forcing and propagation time
+Leslie Hogben
+Mark Hunnell
+Kevin Liu
+Houston Schuerger
+Ben Small
+Yaqi Zhang
+Submitted: Jul 20, 2023; Accepted: Mar 7, 2025; Published: May 13, 2025
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We introduce a generalization of the concept of a chronological list of forces, called a relaxed chronology. This concept is used to introduce a new way of formulating the zero forcing process, which we refer to as parallel increasing path covers. The combinatorial properties of parallel increasing path covers are utilized to identify bounds comparing standard zero forcing propagation time to positive semidefinite (PSD) propagation time. A set of paths within a set of PSD forcing trees, called a path bundle, is used to identify the PSD forcing analog of the reverse of a standard zero forcing set, as well as to draw a connection between PSD forcing and rigid linkage forcing.
+Mathematics Subject Classifications: 05C57, 05C69, 05C70, 68R10](../../assets/zero-forcing-relaxed-chronologies/abstract.png)
+*Title and abstract of New Structures and their Applications to Variants of Zero Forcing and Propagation Time, by Leslie Hogben, Mark Hunnell, Kevin Liu, Houston Schuerger, Ben Small and Yaqi Zhang (2025).
+
+New structures and their applications to
+variants of zero forcing and propagation time
+Leslie Hogben
+Mark Hunnell
+Kevin Liu
+Houston Schuerger
+Ben Small
+Yaqi Zhang
+Submitted: Jul 20, 2023; Accepted: Mar 7, 2025; Published: May 13, 2025
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We introduce a generalization of the concept of a chronological list of forces, called a relaxed chronology. This concept is used to introduce a new way of formulating the zero forcing process, which we refer to as parallel increasing path covers. The combinatorial properties of parallel increasing path covers are utilized to identify bounds comparing standard zero forcing propagation time to positive semidefinite (PSD) propagation time. A set of paths within a set of PSD forcing trees, called a path bundle, is used to identify the PSD forcing analog of the reverse of a standard zero forcing set, as well as to draw a connection between PSD forcing and rigid linkage forcing.
+Mathematics Subject Classifications: 05C57, 05C69, 05C70, 68R10*
 
 📄 Hogben et al. (2025) New Structures and their Applications to Variants of Zero Forcing and Propagation Time https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i2p19
 

@@ -10,8 +10,46 @@ tw:
 bsky:
 ---
 
-![Title and abstract of Words with Simple Burrows-Wheeler Transforms, by Jamie Simpson and Simon J. Puglisi (2008).](../../assets/simple-bwt/abstract.png)
-*Title and abstract of Words with Simple Burrows-Wheeler Transforms, by Jamie Simpson and Simon J. Puglisi (2008).*
+![Title and abstract of Words with Simple Burrows-Wheeler Transforms, by Jamie Simpson and Simon J. Puglisi (2008).
+
+Words with simple Burrows-Wheeler Transforms
+
+Jamie Simpson
+Department of Mathematics and Statistics
+Curtin University of Technology, Perth, WA 6850, Australia
+
+and
+
+Simon J. Puglisi
+School of Computer Science and Information Technology
+RMIT University, Melbourne, Victoria 3001,Australia
+
+Submitted: Mar 17, 2008; Accepted: Jun 9, 2008; Published: Jun 20, 2008
+Mathematics Subject Classifications: 68R15, 68W05
+
+Abstract
+
+Mantaci et al have shown that if a word x on the alphabet {a, b} has a Burrows-Wheeler Transform of the form bⁱaʲ then x is a conjugate or a power of a conjugate of a standard word. We give an alternative proof of this result and describe words on the alphabet {a, b, c} whose transforms have the form cⁱbʲaᵏ. These words have some common properties with standard words. We also present some results about words on larger alphabets having similar properties.](../../assets/simple-bwt/abstract.png)
+*Title and abstract of Words with Simple Burrows-Wheeler Transforms, by Jamie Simpson and Simon J. Puglisi (2008).
+
+Words with simple Burrows-Wheeler Transforms
+
+Jamie Simpson
+Department of Mathematics and Statistics
+Curtin University of Technology, Perth, WA 6850, Australia
+
+and
+
+Simon J. Puglisi
+School of Computer Science and Information Technology
+RMIT University, Melbourne, Victoria 3001,Australia
+
+Submitted: Mar 17, 2008; Accepted: Jun 9, 2008; Published: Jun 20, 2008
+Mathematics Subject Classifications: 68R15, 68W05
+
+Abstract
+
+Mantaci et al have shown that if a word x on the alphabet {a, b} has a Burrows-Wheeler Transform of the form bⁱaʲ then x is a conjugate or a power of a conjugate of a standard word. We give an alternative proof of this result and describe words on the alphabet {a, b, c} whose transforms have the form cⁱbʲaᵏ. These words have some common properties with standard words. We also present some results about words on larger alphabets having similar properties.*
 
 📄 Simpson & Puglisi (2008) Words with Simple Burrows-Wheeler Transforms https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1r83
 

@@ -10,8 +10,44 @@ tw:
 bsky:
 ---
 
-![Title and abstract of A Connection Between Unbordered Partial Words and Sparse Rulers, by Aleksi Saarela and Aleksi Vanhatalo (2026).](../../assets/unbordered-partial-words-sparse-rulers/abstract.png)
-*Title and abstract of A Connection Between Unbordered Partial Words and Sparse Rulers, by Aleksi Saarela and Aleksi Vanhatalo (2026).*
+![Title and abstract of A Connection Between Unbordered Partial Words and Sparse Rulers, by Aleksi Saarela and Aleksi Vanhatalo (2026).
+
+A Connection Between Unbordered Partial Words
+and Sparse Rulers
+Aleksi Saarela
+Aleksi Vanhatalo
+Submitted: Jan 24, 2025; Accepted: Jan 19, 2026; Published: Feb 27, 2026
+© The authors. Released under the CC BY license (International 4.0).
+
+Abstract
+
+Partial words are words that contain, in addition to letters, special symbols ◇ called holes. Two partial words a = a₀…aₙ and b = b₀…bₙ are compatible if, for all i, aᵢ = bᵢ or at least one of aᵢ, bᵢ is a hole. A partial word is unbordered if it does not have a proper nonempty prefix and a suffix that are compatible. Otherwise, the partial word is bordered.
+
+A set R ⊆ {0, …, n} is called a complete sparse ruler of length n if, for all k ∈ {0, …, n}, there exists r, s ∈ R such that k = r − s. These are also known as restricted difference bases.
+
+From the definitions it follows that the more holes a partial word has, the more likely it is to be bordered. By introducing a connection between unbordered partial words and sparse rulers, we improve the bounds on the maximum number of holes an unbordered partial word can have over alphabets of sizes 4 or greater. We also provide a counterexample for a previously reported theorem, depending on the reported values of the minimal number of marks in a length-135 ruler. We have not verified this value.
+
+We then study a two-dimensional generalization of these results. We adapt methods from the one-dimensional case to solve the correct asymptotic for the number of holes that an unbordered two-dimensional binary partial word can have.
+Mathematics Subject Classifications: 68R15](../../assets/unbordered-partial-words-sparse-rulers/abstract.png)
+*Title and abstract of A Connection Between Unbordered Partial Words and Sparse Rulers, by Aleksi Saarela and Aleksi Vanhatalo (2026).
+
+A Connection Between Unbordered Partial Words
+and Sparse Rulers
+Aleksi Saarela
+Aleksi Vanhatalo
+Submitted: Jan 24, 2025; Accepted: Jan 19, 2026; Published: Feb 27, 2026
+© The authors. Released under the CC BY license (International 4.0).
+
+Abstract
+
+Partial words are words that contain, in addition to letters, special symbols ◇ called holes. Two partial words a = a₀…aₙ and b = b₀…bₙ are compatible if, for all i, aᵢ = bᵢ or at least one of aᵢ, bᵢ is a hole. A partial word is unbordered if it does not have a proper nonempty prefix and a suffix that are compatible. Otherwise, the partial word is bordered.
+
+A set R ⊆ {0, …, n} is called a complete sparse ruler of length n if, for all k ∈ {0, …, n}, there exists r, s ∈ R such that k = r − s. These are also known as restricted difference bases.
+
+From the definitions it follows that the more holes a partial word has, the more likely it is to be bordered. By introducing a connection between unbordered partial words and sparse rulers, we improve the bounds on the maximum number of holes an unbordered partial word can have over alphabets of sizes 4 or greater. We also provide a counterexample for a previously reported theorem, depending on the reported values of the minimal number of marks in a length-135 ruler. We have not verified this value.
+
+We then study a two-dimensional generalization of these results. We adapt methods from the one-dimensional case to solve the correct asymptotic for the number of holes that an unbordered two-dimensional binary partial word can have.
+Mathematics Subject Classifications: 68R15*
 
 📄 Saarela & Vanhatalo (2026) A Connection Between Unbordered Partial Words and Sparse Rulers https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p40
 

@@ -1,5 +1,29 @@
-![Title and abstract of A Bridging Model for Parallel Computation, by Leslie G. Valiant (1990).](../../assets/bsp-bridging/abstract.png)
-*Title and abstract of A Bridging Model for Parallel Computation, by Leslie G. Valiant (1990).*
+![Title and abstract of A Bridging Model for Parallel Computation, by Leslie G. Valiant (1990).
+
+A
+Bridging
+Model for
+Parallel
+Computation
+
+The success of the von Neumann model of sequential computation is attributable to the fact that it is an efficient bridge between software and hardware: high-level languages can be efficiently compiled on to this model; yet it can be efficiently implemented in hardware. The author argues that an analogous bridge between software and hardware is required for parallel computation if that is to become as widely used. This article introduces the bulk-synchronous parallel (BSP) model as a candidate for this role, and gives results quantifying its efficiency both in implementing high-level language features and algorithms, as well as in being implemented in hardware.
+
+Leslie G. Valiant
+
+COMMUNICATIONS OF THE ACM/August 1990/Vol.33, No.8    103](../../assets/bsp-bridging/abstract.png)
+*Title and abstract of A Bridging Model for Parallel Computation, by Leslie G. Valiant (1990).
+
+A
+Bridging
+Model for
+Parallel
+Computation
+
+The success of the von Neumann model of sequential computation is attributable to the fact that it is an efficient bridge between software and hardware: high-level languages can be efficiently compiled on to this model; yet it can be efficiently implemented in hardware. The author argues that an analogous bridge between software and hardware is required for parallel computation if that is to become as widely used. This article introduces the bulk-synchronous parallel (BSP) model as a candidate for this role, and gives results quantifying its efficiency both in implementing high-level language features and algorithms, as well as in being implemented in hardware.
+
+Leslie G. Valiant
+
+COMMUNICATIONS OF THE ACM/August 1990/Vol.33, No.8    103*
 
 📄 Valiant (1990) A Bridging Model for Parallel Computation https://doi.org/10.1145/79173.79181
 

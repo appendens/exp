@@ -15,8 +15,46 @@ tw:
 bsky:
 ---
 
-![Title and abstract of Irreducible Subcube Partitions, by Yuval Filmus, Edward A. Hirsch, Sascha Kurz, Ferdinand Ihringer, Artur Riazanov, Alexander V. Smal and Marc Vinyals (2023).](../../assets/irreducible-subcube-partitions/abstract.png)
-*Title and abstract of Irreducible Subcube Partitions, by Yuval Filmus, Edward A. Hirsch, Sascha Kurz, Ferdinand Ihringer, Artur Riazanov, Alexander V. Smal and Marc Vinyals (2023).*
+![Title and abstract of Irreducible Subcube Partitions, by Yuval Filmus, Edward A. Hirsch, Sascha Kurz, Ferdinand Ihringer, Artur Riazanov, Alexander V. Smal and Marc Vinyals (2023).
+
+Irreducible Subcube Partitions
+Yuval Filmus
+Edward A. Hirsch
+Sascha Kurz
+Ferdinand Ihringer
+Artur Riazanov
+Alexander V. Smal
+Marc Vinyals
+Submitted: Feb 9, 2023; Accepted: Aug 17, 2023; Published: Sep 8, 2023
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+A subcube partition is a partition of the Boolean cube {0, 1}ⁿ into subcubes. A subcube partition is irreducible if the only sub-partitions whose union is a subcube are singletons and the entire partition. A subcube partition is tight if it “mentions” all coordinates.
+
+We study extremal properties of tight irreducible subcube partitions: minimal size, minimal weight, maximal number of points, maximal size, and maximal minimum dimension. We also consider the existence of homogeneous tight irreducible subcube partitions, in which all subcubes have the same dimensions. We additionally study subcube partitions of {0, …, q − 1}ⁿ, and partitions of 𝔽₂ⁿ into affine subspaces, in both cases focusing on the minimal size.
+
+Our constructions and computer experiments lead to several conjectures on the extremal values of the aforementioned properties.](../../assets/irreducible-subcube-partitions/abstract.png)
+*Title and abstract of Irreducible Subcube Partitions, by Yuval Filmus, Edward A. Hirsch, Sascha Kurz, Ferdinand Ihringer, Artur Riazanov, Alexander V. Smal and Marc Vinyals (2023).
+
+Irreducible Subcube Partitions
+Yuval Filmus
+Edward A. Hirsch
+Sascha Kurz
+Ferdinand Ihringer
+Artur Riazanov
+Alexander V. Smal
+Marc Vinyals
+Submitted: Feb 9, 2023; Accepted: Aug 17, 2023; Published: Sep 8, 2023
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+A subcube partition is a partition of the Boolean cube {0, 1}ⁿ into subcubes. A subcube partition is irreducible if the only sub-partitions whose union is a subcube are singletons and the entire partition. A subcube partition is tight if it “mentions” all coordinates.
+
+We study extremal properties of tight irreducible subcube partitions: minimal size, minimal weight, maximal number of points, maximal size, and maximal minimum dimension. We also consider the existence of homogeneous tight irreducible subcube partitions, in which all subcubes have the same dimensions. We additionally study subcube partitions of {0, …, q − 1}ⁿ, and partitions of 𝔽₂ⁿ into affine subspaces, in both cases focusing on the minimal size.
+
+Our constructions and computer experiments lead to several conjectures on the extremal values of the aforementioned properties.*
 
 📄 Filmus et al. (2023) Irreducible Subcube Partitions https://www.combinatorics.org/ojs/index.php/eljc/article/view/v30i3p29
 

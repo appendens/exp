@@ -11,8 +11,34 @@ tw:
 bsky:
 ---
 
-![Title and abstract of Translating Between the Representations of an Acyclic Convex Geometry of Bounded Degree, by Oscar Defrain, Arthur Ohana and Simon Vilmin (2026).](../../assets/acyclic-convex-geometry-translation/abstract.png)
-*Title and abstract of Translating Between the Representations of an Acyclic Convex Geometry of Bounded Degree, by Oscar Defrain, Arthur Ohana and Simon Vilmin (2026).*
+![Title and abstract of Translating Between the Representations of an Acyclic Convex Geometry of Bounded Degree, by Oscar Defrain, Arthur Ohana and Simon Vilmin (2026).
+
+Translating between the representations
+of an acyclic convex geometry of bounded degree
+Oscar Defrain
+Arthur Ohana
+Simon Vilmin
+Submitted: Dec 3, 2025; Accepted: July 24, 2026; Published: Oct 23, 2026
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We consider the problem of translating between irreducible closed sets and implicational bases in closure systems. To date, the complexity status of this problem is widely open, and it is further known to generalize the notorious hypergraph dualization problem, even in the case of acyclic convex geometries, i.e., closure systems admitting an acyclic implicational base. This paper studies this case with a focus on the degree, which corresponds to the maximal number of implications in which an element occurs. We show that the problem is tractable for bounded values of this parameter, even when relaxed to the notions of premise- and conclusion-degree. Our algorithms rely on structural properties of acyclic convex geometries and involve various techniques from algorithmic enumeration such as solution graph traversal, saturation techniques, and a sequential approach leveraging from acyclicity. They are shown to perform in incremental-polynomial time. Finally, we complete these results by showing that our running times cannot be improved to polynomial delay using the standard framework of flashlight search.
+Mathematics Subject Classifications: 68W40, 06A15](../../assets/acyclic-convex-geometry-translation/abstract.png)
+*Title and abstract of Translating Between the Representations of an Acyclic Convex Geometry of Bounded Degree, by Oscar Defrain, Arthur Ohana and Simon Vilmin (2026).
+
+Translating between the representations
+of an acyclic convex geometry of bounded degree
+Oscar Defrain
+Arthur Ohana
+Simon Vilmin
+Submitted: Dec 3, 2025; Accepted: July 24, 2026; Published: Oct 23, 2026
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+We consider the problem of translating between irreducible closed sets and implicational bases in closure systems. To date, the complexity status of this problem is widely open, and it is further known to generalize the notorious hypergraph dualization problem, even in the case of acyclic convex geometries, i.e., closure systems admitting an acyclic implicational base. This paper studies this case with a focus on the degree, which corresponds to the maximal number of implications in which an element occurs. We show that the problem is tractable for bounded values of this parameter, even when relaxed to the notions of premise- and conclusion-degree. Our algorithms rely on structural properties of acyclic convex geometries and involve various techniques from algorithmic enumeration such as solution graph traversal, saturation techniques, and a sequential approach leveraging from acyclicity. They are shown to perform in incremental-polynomial time. Finally, we complete these results by showing that our running times cannot be improved to polynomial delay using the standard framework of flashlight search.
+Mathematics Subject Classifications: 68W40, 06A15*
 
 📄 Defrain et al. (2026) Translating Between the Representations of an Acyclic Convex Geometry of Bounded Degree https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p22
 

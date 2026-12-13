@@ -1,5 +1,35 @@
-![Title and abstract of What Convex Geometries Tell About Shattering-Extremal Systems, by Bogdan Chornomaz (2022).](../../assets/shattering-extremal-systems/abstract.png)
-*Title and abstract of What Convex Geometries Tell About Shattering-Extremal Systems, by Bogdan Chornomaz (2022).*
+![Title and abstract of What Convex Geometries Tell About Shattering-Extremal Systems, by Bogdan Chornomaz (2022).
+
+What Convex Geometries Tell About
+Shattering-Extremal Systems
+Bogdan Chornomaz
+Department of Mathematics
+Vanderbilt University
+U.S.A.
+
+Submitted: Sep 24, 2021; Accepted: Jun 26, 2022; Published: Aug 12, 2022
+© The author. Released under the CC BY license (International 4.0).
+
+Abstract
+
+We give a characterization of shattering-extremal set systems in terms of forbidden projections, in the spirit of Dietrich's characterization of antimatroids. Apart from that, we prove several metric and topological properties of such systems, which, however, do not amount to a characterization. The ideas for all these results come from the similar characterizations of antimatroids and convex geometries and due to the fact that both of them are special cases of shattering-extremal systems.
+Mathematics Subject Classifications: 05D05, 05B35](../../assets/shattering-extremal-systems/abstract.png)
+*Title and abstract of What Convex Geometries Tell About Shattering-Extremal Systems, by Bogdan Chornomaz (2022).
+
+What Convex Geometries Tell About
+Shattering-Extremal Systems
+Bogdan Chornomaz
+Department of Mathematics
+Vanderbilt University
+U.S.A.
+
+Submitted: Sep 24, 2021; Accepted: Jun 26, 2022; Published: Aug 12, 2022
+© The author. Released under the CC BY license (International 4.0).
+
+Abstract
+
+We give a characterization of shattering-extremal set systems in terms of forbidden projections, in the spirit of Dietrich's characterization of antimatroids. Apart from that, we prove several metric and topological properties of such systems, which, however, do not amount to a characterization. The ideas for all these results come from the similar characterizations of antimatroids and convex geometries and due to the fact that both of them are special cases of shattering-extremal systems.
+Mathematics Subject Classifications: 05D05, 05B35*
 
 📄 Chornomaz (2022) What Convex Geometries Tell About Shattering-Extremal Systems https://www.combinatorics.org/ojs/index.php/eljc/article/view/v29i3p40
 

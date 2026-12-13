@@ -1,5 +1,31 @@
-![Title and abstract of Algebraic Characterization of Dendricity, by France Gheeraert, Herman Goulet-Ouellet, Julien Leroy and Pierre Stas (2025).](../../assets/dendricity/abstract.png)
-*Title and abstract of Algebraic Characterization of Dendricity, by France Gheeraert, Herman Goulet-Ouellet, Julien Leroy and Pierre Stas (2025).*
+![Title and abstract of Algebraic Characterization of Dendricity, by France Gheeraert, Herman Goulet-Ouellet, Julien Leroy and Pierre Stas (2025).
+
+Algebraic Characterization of Dendricity
+France Gheeraert
+Herman Goulet-Ouellet
+Julien Leroy
+Pierre Stas
+Submitted: Aug 23, 2024; Accepted: Mar 7, 2025; Published: Mar 28, 2025
+© The authors. Released under the CC BY license (International 4.0).
+
+Abstract
+
+Dendric shift spaces simultaneously generalize codings of regular interval exchanges and episturmian shift spaces, themselves both generalizations of Sturmian words. One of the key properties enforced by dendricity is the Return Theorem. In this paper, we prove its converse, providing the following natural algebraic perspective on dendricity: A minimal shift space is dendric if and only if every set of return words is a basis of the free group over the alphabet.
+Mathematics Subject Classifications: 37B10, 68R15](../../assets/dendricity/abstract.png)
+*Title and abstract of Algebraic Characterization of Dendricity, by France Gheeraert, Herman Goulet-Ouellet, Julien Leroy and Pierre Stas (2025).
+
+Algebraic Characterization of Dendricity
+France Gheeraert
+Herman Goulet-Ouellet
+Julien Leroy
+Pierre Stas
+Submitted: Aug 23, 2024; Accepted: Mar 7, 2025; Published: Mar 28, 2025
+© The authors. Released under the CC BY license (International 4.0).
+
+Abstract
+
+Dendric shift spaces simultaneously generalize codings of regular interval exchanges and episturmian shift spaces, themselves both generalizations of Sturmian words. One of the key properties enforced by dendricity is the Return Theorem. In this paper, we prove its converse, providing the following natural algebraic perspective on dendricity: A minimal shift space is dendric if and only if every set of return words is a basis of the free group over the alphabet.
+Mathematics Subject Classifications: 37B10, 68R15*
 
 📄 Gheeraert et al. (2025) Algebraic Characterization of Dendricity https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i1p51
 

@@ -1,5 +1,37 @@
-![Title and abstract of Color-Constrained Arborescences in Edge-Colored Digraphs, by P. S. Ardra, Jasine Babu, R. Krithika and Deepak Rajendraprasad (2026).](../../assets/color-constrained-arborescences/abstract.png)
-*Title and abstract of Color-Constrained Arborescences in Edge-Colored Digraphs, by P. S. Ardra, Jasine Babu, R. Krithika and Deepak Rajendraprasad (2026).*
+![Title and abstract of Color-Constrained Arborescences in Edge-Colored Digraphs, by P. S. Ardra, Jasine Babu, R. Krithika and Deepak Rajendraprasad (2026).
+
+Color-Constrained Arborescences in
+Edge-Colored Digraphs
+P. S. Ardra
+Jasine Babu
+R. Krithika
+Deepak Rajendraprasad
+Submitted: Aug 4, 2025; Accepted: Feb 5, 2026; Published: Feb 27, 2026
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+Consider a multigraph G whose edges are colored from [q] (q-colored graph) and α = (α₁, …, α_q) ∈ ℕ^q (color-constraint). A subgraph H of G is called α-colored if H has exactly αᵢ edges of color i for each i ∈ [q]. In this paper, we focus on α-colored arborescences (spanning out-trees) in q-colored multidigraphs. We study the decision, counting and search versions of this problem. It is known that the decision and search problems are polynomial-time solvable when q = 2 [Barahona and Pulleyblank, Discret. Appl. Math. 1987] and that the decision problem is NP-complete when q is arbitrary [Ardra et al., arXiv 2024]. However the complexity status of the problem for fixed q was open for q > 2.
+
+We solve this problem using an algebraic approach. Given a q-colored digraph G and a vertex s in G, we construct a symbolic matrix in q − 1 indeterminates such that the number of α-colored arborescences in G rooted at s for all color-constraints α ∈ ℕ^q can be read from its determinant polynomial. This result extends Tutte's matrix-tree theorem and gives a polynomial-time algorithm for the counting and decision problems for fixed q. We use it to design an algorithm that finds an α-colored arborescence when one exists. We also study the weighted variant of the problem and give a polynomial-time algorithm (when q is fixed and weights are polynomially bounded) which finds a minimum weight solution.
+Mathematics Subject Classifications: 05C88, 05C89](../../assets/color-constrained-arborescences/abstract.png)
+*Title and abstract of Color-Constrained Arborescences in Edge-Colored Digraphs, by P. S. Ardra, Jasine Babu, R. Krithika and Deepak Rajendraprasad (2026).
+
+Color-Constrained Arborescences in
+Edge-Colored Digraphs
+P. S. Ardra
+Jasine Babu
+R. Krithika
+Deepak Rajendraprasad
+Submitted: Aug 4, 2025; Accepted: Feb 5, 2026; Published: Feb 27, 2026
+© The authors. Released under the CC BY-ND license (International 4.0).
+
+Abstract
+
+Consider a multigraph G whose edges are colored from [q] (q-colored graph) and α = (α₁, …, α_q) ∈ ℕ^q (color-constraint). A subgraph H of G is called α-colored if H has exactly αᵢ edges of color i for each i ∈ [q]. In this paper, we focus on α-colored arborescences (spanning out-trees) in q-colored multidigraphs. We study the decision, counting and search versions of this problem. It is known that the decision and search problems are polynomial-time solvable when q = 2 [Barahona and Pulleyblank, Discret. Appl. Math. 1987] and that the decision problem is NP-complete when q is arbitrary [Ardra et al., arXiv 2024]. However the complexity status of the problem for fixed q was open for q > 2.
+
+We solve this problem using an algebraic approach. Given a q-colored digraph G and a vertex s in G, we construct a symbolic matrix in q − 1 indeterminates such that the number of α-colored arborescences in G rooted at s for all color-constraints α ∈ ℕ^q can be read from its determinant polynomial. This result extends Tutte's matrix-tree theorem and gives a polynomial-time algorithm for the counting and decision problems for fixed q. We use it to design an algorithm that finds an α-colored arborescence when one exists. We also study the weighted variant of the problem and give a polynomial-time algorithm (when q is fixed and weights are polynomially bounded) which finds a minimum weight solution.
+Mathematics Subject Classifications: 05C88, 05C89*
 
 📄 Ardra et al. (2026) Color-Constrained Arborescences in Edge-Colored Digraphs https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p34
 
