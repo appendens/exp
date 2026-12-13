@@ -32,6 +32,12 @@ paragraph says. Then answer in plain sentences that stand on their own.
   ("With these in hand the abstract reads plainly"). It is the question showing through, and it
   tells the reader what they should now feel instead of making it so. Louis, 13 December 2026,
   on exactly that sentence: "a very unnatural sentence".
+- No question folded into the answer: clefts and pseudo-clefts such as "That is what a
+  transformation monoid is: …", "How much a map forgets is measured by its rank", "which is
+  what lets …" restate the unasked question before answering it. Put the thing itself in the
+  subject or name it in passing: "the maps of all words form the automaton's transformation
+  monoid"; "a map's rank … measures how much it forgets"; "so a worker can begin". Louis, 13
+  December 2026: "painstakingly constative … horribly clunking prose".
 - The paragraph's gist, if it helps a reader scan, goes in its **margin note**
   (link-and-gloss): a few words beside it, an abstractive summary, never a hinge for the prose.
 
@@ -65,7 +71,8 @@ used only where it is the exact one.
 ## Check
 
 - [ ] No question, question-heading, bold lead-in or term list anywhere in the passage, and no
-      sentence that only announces what comes next.
+      sentence that only announces what comes next, and no cleft that restates a question
+      ("That is what X is", "How … is measured by", "which is what lets").
 - [ ] Read each paragraph alone: it opens on its subject, not on a reference to a missing header.
 - [ ] No run of three short, unjoined sentences; each relation between facts is stated.
 - [ ] Every term is defined, linked or glossed at first use.
