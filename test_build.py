@@ -180,7 +180,7 @@ class BuildTest(unittest.TestCase):
         page = self.page()
         self.assertLess(page.index('id="prolegomenon"'), page.index('id="article-content"'))
         self.assertIn(
-            '<div class="pro"><p class="margin" aria-hidden="true">the object</p>'
+            '<div class="pro"><p class="margin">the object</p>'
             "<p>A <em>monoid</em> of maps, closed under composition.</p></div>",
             page,
         )

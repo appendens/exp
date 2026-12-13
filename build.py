@@ -424,12 +424,12 @@ def prolegomenon_html(post: Post) -> str:
             out.append(f'        <aside class="gloss"><p>{inline(body)}</p></aside>')
         elif margin:
             out.append(
-                f'        <div class="pro"><p class="margin" aria-hidden="true">{inline(margin)}</p>'
+                f'        <div class="pro"><p class="margin">{inline(margin)}</p>'
                 f"<p>{inline(body)}</p></div>"
             )
         else:
             out.append(f'        <div class="pro"><p>{inline(body)}</p></div>')
-    out.append('        <p class="fleuron" aria-hidden="true">❦</p>')
+    out.append('        <p class="fleuron" role="presentation">❦</p>')
     out.append("      </section>")
     return "\n".join(out) + "\n"
 
