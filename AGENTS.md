@@ -37,7 +37,7 @@ Commit to `master`, in one commit named `Add <slug>`:
   margin note), one starting `❧ ` is a gloss, and `{{word}}` sets one word in blackletter. With
   maths, `<slug>.prolegomenon.katex.md` is its KaTeX twin, block for block the same, swapped by the
   page's toggle. Write it with the `prolegomenon` skill in `.claude/skills/`: the reader's
-  questions order it, and none of them appears in it. Its fonts are in `fonts/` (SIL OFL).
+  questions order it, and none of them appears in it. Its look is in `prolegomenon.css`, shared by every post, and its fonts are in `fonts/` (SIL OFL).
 
 The 📄 line is `📄 {authors} ({year}) {title} {url}`, authors by surname: `A`, `A & B`, or
 `A et al.` (first name and middle initials dropped). A line written by hand takes precedence.

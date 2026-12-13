@@ -46,6 +46,7 @@ class BuildTest(unittest.TestCase):
         (self.root / "katex.js").write_text("// katex\n")
         (self.root / "layout.js").write_text("// layout\n")
         (self.root / "copy.js").write_text("// copy\n")
+        (self.root / "prolegomenon.css").write_text("/* prolegomenon */\n")
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
@@ -223,7 +224,17 @@ class BuildTest(unittest.TestCase):
         self.assertIn("Maps that are allowed to forget.", md)
 
     def test_no_prolegomenon_no_section(self):
-        self.assertNotIn('id="prolegomenon"', self.page())
+        page = self.page()
+        self.assertNotIn('id="prolegomenon"', page)
+        self.assertNotIn("prolegomenon.css", page)
+
+    def test_prolegomenon_stylesheet(self):
+        self.prolegomenon("Text.\n")
+        page = self.page()
+        css = build.SCRIPTS["prolegomenon.css"]
+        self.assertIn(f'<link rel="stylesheet" href="/exp/prolegomenon.css?v={css}" type="text/css">', page)
+        self.assertNotIn("#prolegomenon {", page)
+        self.assertEqual((self.tmp / "out/exp/prolegomenon.css").read_text(), "/* prolegomenon */\n")
 
     def test_prolegomenon_markup_errors(self):
         self.prolegomenon("^ dangling\n")

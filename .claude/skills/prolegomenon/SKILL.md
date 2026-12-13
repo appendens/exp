@@ -55,7 +55,8 @@ named outside work or result at first mention, and open the link before using it
 `YYYY/MM/<slug>.prolegomenon.md` beside the post: no front matter, plain paragraphs, Unicode
 maths. With maths, `<slug>.prolegomenon.katex.md` is its KaTeX twin, block for block the same,
 swapped by the page's KaTeX toggle. The page sets it under the heading "Prolegomenon" in a tinted
-block, and it goes into the post's Markdown for readers and models.
+block styled by `prolegomenon.css` (change the look there, for every post, never per post), and it
+goes into the post's Markdown for readers and models.
 
 - `^ gist` on a paragraph's first line is its **margin note**: two to five words, lower case,
   an abstractive summary set beside the paragraph (above it on a phone). The paragraph must read

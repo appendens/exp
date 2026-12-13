@@ -484,36 +484,12 @@ HEAD = """<!doctype html>
     <link rel="canonical" href="{canonical}">
 {alternate}    <link rel="stylesheet" href="/main.css" type="text/css">
     <link rel="stylesheet" href="https://spin.systems/stylesheets/sakura-earthly.css" type="text/css">
-{katex}{layout}    <style>
+{katex}{layout}{prolegomenon}    <style>
       .lead.post {{ border-top: none; padding-top: 0; }}
       .post {{ padding: 1.6em 0 2em; border-top: 1px solid rgba(0, 0, 0, 0.08); }}
       .post-n {{ display: inline-block; margin-bottom: 0.7em; font-size: 0.75em; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: inherit; text-decoration: none; opacity: 0.45; }}
       .post-n:hover, .post-n:focus-visible {{ opacity: 1; }}
       .post > p {{ margin: 0; line-height: 1.7; }}
-      @font-face {{ font-family: "EB Garamond"; font-weight: 400 800; font-display: swap; src: url("/exp/fonts/eb-garamond-latin.woff2") format("woff2"); }}
-      @font-face {{ font-family: "EB Garamond"; font-style: italic; font-display: swap; src: url("/exp/fonts/eb-garamond-italic-latin.woff2") format("woff2"); }}
-      @font-face {{ font-family: "EB Garamond"; font-display: swap; src: url("/exp/fonts/eb-garamond-fleurons.woff2") format("woff2"); unicode-range: U+2619, U+2766-2767; }}
-      @font-face {{ font-family: "EB Garamond"; font-style: italic; font-display: swap; src: url("/exp/fonts/eb-garamond-fleurons.woff2") format("woff2"); unicode-range: U+2619, U+2766-2767; }}
-      @font-face {{ font-family: "Cinzel"; font-weight: 700; font-display: swap; src: url("/exp/fonts/cinzel-700-latin.woff2") format("woff2"); }}
-      @font-face {{ font-family: "Cinzel Decorative"; font-weight: 700; font-display: swap; src: url("/exp/fonts/cinzel-decorative-700-latin.woff2") format("woff2"); }}
-      @font-face {{ font-family: "Manufacturing Consent"; font-weight: 400; font-display: swap; src: url("/exp/fonts/manufacturing-consent-400-latin.woff2") format("woff2"); }}
-      #prolegomenon {{ --lapis: #2346e0; --leaf: #0f8a3c; --gold: #c99a2e; --serif: "EB Garamond", Georgia, "Iowan Old Style", serif; margin: 0.8em 0 1.2em; padding: 1.3em 1.7em 0.6em; border: 1px solid rgba(35, 70, 224, 0.13); border-radius: 6px; background: linear-gradient(rgba(66, 125, 190, 0.085), rgba(66, 125, 190, 0.04)); font-size: 0.92em; }}
-      #prolegomenon .pro-title {{ margin: 0 0 1em; text-align: center; font: 700 1.05em/1.2 "Cinzel Decorative", var(--serif); letter-spacing: 0.09em; color: var(--lapis); }}
-      #prolegomenon .pro-title::before, #prolegomenon .pro-title::after {{ display: inline-block; font: 400 1.25em/1 var(--serif); letter-spacing: 0; color: var(--leaf); }}
-      #prolegomenon .pro-title::before {{ content: "❧"; margin-right: 0.5em; }}
-      #prolegomenon .pro-title::after {{ content: "☙"; margin-left: 0.5em; }}
-      #prolegomenon .pro {{ position: relative; }}
-      #prolegomenon .pro > p:not(.margin) {{ margin-top: 0; font-family: var(--serif); font-size: 1.14em; line-height: 1.6; color: #262626; }}
-      #prolegomenon .pro:first-of-type > p:not(.margin)::first-letter {{ float: left; margin: 0.07em 0.17em 0 0; font: 700 3.25em/0.82 "Cinzel Decorative", var(--serif); color: var(--lapis); text-shadow: 0.05em 0.05em 0 var(--gold); }}
-      #prolegomenon .margin {{ margin: 0 0 0.25em; text-align: right; font: italic 0.98em/1.35 var(--serif); color: var(--lapis); opacity: 0.7; }}
-      @media (min-width: 1150px) {{ #prolegomenon .margin {{ position: absolute; left: 100%; top: 0.35em; width: 10em; margin-left: 2.6em; padding-left: 0.7em; border-left: 1px solid rgba(35, 70, 224, 0.3); text-align: left; }} }}
-      #prolegomenon .gloss {{ display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55em; margin: 0 0 1.3em 1.2em; }}
-      #prolegomenon .gloss[hidden] {{ display: none; }}
-      #prolegomenon .gloss::before {{ content: "❧"; font: 400 1.2em/1.3 var(--serif); color: var(--leaf); }}
-      #prolegomenon .gloss p {{ margin: 0; font: italic 1.1em/1.5 var(--serif); color: #5b5b5b; }}
-      #prolegomenon .gloss strong {{ font: 700 0.8em/1 Cinzel, var(--serif); letter-spacing: 0.03em; color: var(--lapis); }}
-      #prolegomenon .black {{ font: 400 1.2em/1 "Manufacturing Consent", var(--serif); letter-spacing: 0.01em; color: #111; }}
-      .fleuron {{ margin: -0.2em 0 0.7em; text-align: center; font: 400 1.7em/1 "EB Garamond", Georgia, serif; color: #0f8a3c; opacity: 0.75; }}
       figure {{ margin: 1.6em 0 0; }}
       figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; box-sizing: border-box; padding: 0.8em; background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }}
       figcaption {{ font-size: 0.85em; line-height: 1.6; margin-top: 0.9em; padding-left: 0.9em; border-left: 2px solid rgba(0, 0, 0, 0.12); opacity: 0.8; }}
@@ -600,6 +576,8 @@ KATEX_HEAD = (
 # each script is linked with a hash of its content (set by build), so a page never runs against
 # a stale cached copy of a script from before it changed
 SCRIPTS: dict[str, str] = {}
+PRO_HEAD = '    <link rel="stylesheet" href="{css}" type="text/css">\n'
+ASSET_FILES = ("announce.js", "copy.js", "katex.js", "layout.js", "prolegomenon.css")
 
 
 def script(name: str) -> str:
@@ -701,6 +679,7 @@ def post_page(post: Post) -> str:
             canonical=esc(SITE + post.href),
             katex=KATEX_HEAD.format(katex_js=script("katex.js")) if post.math else "",
             layout=LAYOUT_HEAD.format(layout_js=script("layout.js")) if thread_figures(post) else "",
+            prolegomenon=PRO_HEAD.format(css=script("prolegomenon.css")) if post.prolegomenon else "",
             alternate=post_alternates(post),
             note=post_note(post),
         )
@@ -735,6 +714,7 @@ def index_page(posts: list[Post]) -> str:
             canonical=SITE + BASE,
             katex="",
             layout="",
+            prolegomenon="",
             alternate=f'    <link rel="alternate" type="text/plain" href="{BASE}llms.txt" title="Every post, with links to its Markdown">\n',
             note=INDEX_NOTE,
         )
@@ -974,7 +954,7 @@ def llms_txt(posts: list[Post]) -> str:
 
 
 def build(out: Path) -> list[Path]:
-    for js in ("announce.js", "copy.js", "katex.js", "layout.js"):
+    for js in ASSET_FILES:
         SCRIPTS[js] = hashlib.sha256((ROOT / js).read_bytes()).hexdigest()[:10]
     posts = load_posts()
     for p in posts:
@@ -991,7 +971,7 @@ def build(out: Path) -> list[Path]:
         if not icon.is_file():
             raise BuildError(f"icons/{k}.svg is missing")
         pages[Path(f"exp/icons/{k}.svg")] = icon.read_text(encoding="utf-8")
-    for js in ("announce.js", "copy.js", "katex.js", "layout.js"):
+    for js in ASSET_FILES:
         pages[Path(f"exp/{js}")] = (ROOT / js).read_text(encoding="utf-8")
     # the prolegomenon's fonts, served beside the pages (fonts/README.md)
     if any(p.prolegomenon for p in posts):
