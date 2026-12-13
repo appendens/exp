@@ -37,15 +37,23 @@ A thorough study of the module (or representation) associated to a transformatio
 
 📄 Steinberg (2010) A Theory of Transformation Monoids: Combinatorics and Representation Theory https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1r164
 
+^ rank and the minimal ideal
+
 Run an automaton on all its states at once and the letters act as maps; the maps they generate form its transformation monoid. Steinberg sets out a structure theory for these monoids in the spirit of permutation group theory, with the Černý conjecture in the background.
 
 Each element has a rank, the size of its image. The elements of least rank \(r\) form the minimal ideal, and an idempotent \(e\) of rank \(r\) carries a permutation group \(G_e\) on the \(r\) points of its image. Synchronizing automata are exactly the case \(r = 1\).
+
+^ primitivity and orbitals
 
 Primitive: no nontrivial equivalence of states is kept. Higman showed a group is primitive iff its orbital graphs are connected; Steinberg defines monoid orbitals, minimal orbits on pairs, and shows a transitive monoid is primitive iff each nontrivial one is weakly connected.
 
 Orbitals behave unlike the group case. The identity together with all constant maps on \(n\) points has \(n^2 - n + 1\) of them, more than there are points, and when a transitive monoid is aperiodic every nontrivial orbital digraph is acyclic, as Trahtman observed.
 
+^ the linear side
+
 Linearise: the states span a module \(K\Omega\). In characteristic zero a transitive \(K\Omega\) is semisimple only when \(M\) is a group. Theorem 9.7 computes its projective cover, induced from the image of a minimal idempotent, and the top's multiplicities \(m_i\) satisfy \(\sum m_i^2\) = rank of \((\Omega e, G_e)\).
+
+^ random letters
 
 Now drive the states with random letters drawn from \(\mu\). If they generate a transitive monoid the walk has a stationary law \(\pi\), and Theorem 10.4 says every kernel class of every minimal-rank element carries \(\pi\)-mass exactly \(1/r\).
 
@@ -60,6 +68,8 @@ A sample of 300 strongly connected two-letter automata on six states with minima
 
 ![A bar chart over kernel shapes of minimal-rank elements, for 300 Eulerian and 300 non-Eulerian random strongly connected two-letter automata on 6 states with minimal rank at least 2. Eulerian: 3+3 in 180, 2+2+2 in 120, nothing else. Not Eulerian: 3+3 in 188, 4+2 in 50, 3+2+1 in 17, 2+2+1+1 in 17, 2+1+1+1+1 in 12, 2+2+2 in 12, 3+1+1+1 in 1, and both 3+3 and 4+2 within the same monoid in 3.](../../assets/transformation-monoids/fig_02.png)
 *A bar chart over kernel shapes of minimal-rank elements, for 300 Eulerian and 300 non-Eulerian random strongly connected two-letter automata on 6 states with minimal rank at least 2. Eulerian: 3+3 in 180, 2+2+2 in 120, nothing else. Not Eulerian: 3+3 in 188, 4+2 in 50, 3+2+1 in 17, 2+2+1+1 in 17, 2+1+1+1+1 in 12, 2+2+2 in 12, 3+1+1+1 in 1, and both 3+3 and 4+2 within the same monoid in 3.*
+
+^ consequences
 
 Equal classes force \(r\) to divide \(n\), so on a prime number of states an Eulerian automaton is a permutation group or synchronizes. Random Eulerian automata on 5 to 11 states agree: ranks 2 and 3 appear on 6 states, 2 and 4 on 8, 5 on 10, and nothing above 1 on 5, 7 or 11.
 
