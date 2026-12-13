@@ -1,0 +1,11 @@
+^ a colouring game with a purpose
+Colour some vertices of a graph blue, and let any blue vertex with exactly one white neighbour turn that neighbour blue. The zero forcing number Z(G) is the size of the smallest starting set that eventually turns the whole graph blue. The game was introduced to bound the largest nullity of a symmetric matrix whose off-diagonal nonzero entries follow the edges of G, a central quantity in the inverse eigenvalue problem for graphs, and the same rule arose independently in the control of quantum systems. Its variants keep the idea and change the rule: positive semidefinite forcing lets a vertex force into each connected piece of the white vertices separately, and bounds nullity for positive semidefinite matrices.
+
+^ how long it takes
+Beyond how many vertices must start blue, one can ask how many rounds the process takes when every available force fires at once, the propagation time, and how it trades against the size of the starting set. Hogben, Hunnell, Liu, Schuerger, Small and Zhang relax the schedule to a relaxed chronology, in which any valid set of forces fires at each step, even none. The forces then form chains, disjoint paths covering the graph, and they characterise exactly which path covers with time blocks arise this way, so that Z(G) becomes the fewest paths in such a cover.
+
+^ halving time
+Time can also run backwards, since the vertices that never force are themselves a forcing set and the reversed process takes as long. Cutting a chronology at its middle step, where the active vertices separate the graph, positive semidefinite forcing can run forwards on one side and backwards on the other at once, and so for every starting size m from Z(G) up, it needs at most half the rounds, rounded up, that standard forcing needs. The same {{halving}} holds for power domination, the variant used to place monitoring units in electrical networks.
+
+^ the structures
+The point of the paper is its structures, relaxed chronologies, the reversal of time, and for positive semidefinite forcing the trees and path bundles that replace chains, which give a common language for the many forcing variants and the propagation questions about them; skew forcing and cutting at several times to divide by more than two are left open.
