@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [suffixient-set-maintenance](2026/12/suffixient-set-maintenance.md) | Dominik Köppl & Gregory Kucherov (2026) Smallest suffixient set maintenance in near-real-time |
 | 2026-12 | [extended-boundary-sequences](2026/12/extended-boundary-sequences.md) | Michel Rigo, Manon Stipulanti & Markus A. Whiteland (2024) On Extended Boundary Sequences of Morphic and Sturmian Words |
 | 2026-12 | [color-constrained-arborescences](2026/12/color-constrained-arborescences.md) | P. S. Ardra, Jasine Babu, R. Krithika & Deepak Rajendraprasad (2026) Color-Constrained Arborescences in Edge-Colored Digraphs |
 | 2026-12 | [quantifying-noninvertibility](2026/12/quantifying-noninvertibility.md) | Colin Defant & James Propp (2020) Quantifying Noninvertibility in Discrete Dynamical Systems |

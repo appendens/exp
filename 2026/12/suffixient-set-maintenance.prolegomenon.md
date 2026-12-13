@@ -1,0 +1,13 @@
+^ where a text branches
+A [suffix tree](https://en.wikipedia.org/wiki/Suffix_tree) stores every suffix of a text on one path from its root, so its branching points are the substrings that can be followed by more than one letter. Reading a long, repetitive collection, a genome assembly or the history of a repository, means meeting the same contexts over and over, and the useful information is where those contexts diverge. A smallest suffixient set records exactly that: for each context u and following letter x that cannot be explained by a longer context with the same continuation, it keeps one position of the text where ux ends.
+
+^ a measure you can compute
+Measures of repetitiveness let the space of a compressed index be stated in terms of the data rather than its length. The smallest [string attractor](https://arxiv.org/abs/1710.10964), a set of positions touching an occurrence of every distinct substring, is the natural lower bound, but finding one is NP-complete. The size χ of a smallest suffixient set is never smaller than the attractor and never more than twice the number of runs in the Burrows–Wheeler transform, and it can be computed in linear time once the whole text is in hand.
+
+^ two in, two out
+Data that arrives over time needs the measure kept current, and an earlier online algorithm did so only in amortised time: linear in total, but a single letter could still cost time proportional to everything read so far. Köppl and Kucherov's observation is that the set of supermaximal extensions is {{local}} to the suffix tree: each one is an edge, and a new letter changes the tree at one or two places, adding at most two edges to the set and removing at most two. Weiner's algorithm, which builds the tree by prepending letters, already finds those places, and the remaining work is to find them in worst-case time.
+
+❧ **[Weiner's algorithm](https://cacm.acm.org/research/40-years-of-suffix-trees)**, presented at the Symposium on Switching and Automata Theory in October 1973, reads its text from right to left and adds one suffix per letter to a structure Weiner called a bi-tree. McCreight gave a left-to-right construction about three years later, and with it the name suffix tree. Knuth is reported to have called Weiner's the algorithm of the year 1973.
+
+^ where this leads
+The same positions turn out to carry more than a count. Shibata and Bannai show that a smallest suffixient set determines its string through a system of about 2χ substring equalities, and Bonizzoni, Gao, Köppl and Kucherov maintain it online in space proportional to the run-length Burrows–Wheeler transform rather than to the text.
