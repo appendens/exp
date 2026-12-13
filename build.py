@@ -50,6 +50,7 @@ REQUIRED = ("title", "authors", "year", "url")
 # \[..\], typeset in the browser by this KaTeX (katex.js), as on knuth-fascicles; the check
 # workflow parses every formula with the same version first (katex_render.js)
 TWIN = ".katex.md"
+PROLEGOMENON = ".prolegomenon.md"
 KATEX_VERSION = "0.16.47"
 KATEX_CSS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.css"
 KATEX_JS = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist/katex.min.js"
@@ -121,6 +122,7 @@ class Post:
     plain: str  # the Unicode post's text (the same as body when there is no twin)
     rel: str  # the Unicode post's path
     body_html: str = ""
+    prolegomenon: str = ""  # the passage before the thread (<slug>.prolegomenon.md), if any
 
     @property
     def math(self) -> list[tuple[str, bool]]:
@@ -381,6 +383,65 @@ def markdown(text: str, post_dir: str, where: str) -> str:
     )
 
 
+# ---------------------------------------------------------------- the prolegomenon
+
+# A short passage before the thread that gives the background and the motivation a reader brings
+# when they meet a paper in the course of their own work (.claude/skills/link-and-gloss). Plain
+# paragraphs; a paragraph may open with a line "^ gist" (its margin note), and a paragraph that
+# starts "❧ " is a gloss, an aside in a second voice.
+MARGIN, GLOSS = "^ ", "❧ "
+
+
+def prolegomenon_blocks(text: str, where: str) -> list[tuple[str, str, str]]:
+    """The passage as (kind, margin note, text) blocks, kind being "p" or "gloss"."""
+    blocks = []
+    for chunk in re.split(r"\n\s*\n", text.strip()):
+        lines = chunk.strip().split("\n")
+        margin = ""
+        if lines[0].startswith(MARGIN):
+            margin, lines = lines[0][len(MARGIN) :].strip(), lines[1:]
+            if not lines:
+                raise BuildError(f"{where}: the margin note {margin!r} has no paragraph after it")
+        body = " ".join(line.strip() for line in lines)
+        if body.startswith(GLOSS):
+            if margin:
+                raise BuildError(f"{where}: a gloss takes no margin note: {margin!r}")
+            blocks.append(("gloss", "", body[len(GLOSS) :].strip()))
+        elif body.startswith(("#", "- ", "* ", "1. ")):
+            raise BuildError(f"{where}: plain paragraphs only, no headings or lists: {body[:40]!r}")
+        else:
+            blocks.append(("p", margin, body))
+    return blocks
+
+
+def prolegomenon_html(post: Post) -> str:
+    """The passage as the page shows it, before the thread, ending in a fleuron rule."""
+    if not post.prolegomenon:
+        return ""
+    out = ['      <section id="prolegomenon">']
+    for kind, margin, body in prolegomenon_blocks(post.prolegomenon, post.rel):
+        if kind == "gloss":
+            out.append(f'        <aside class="gloss"><p>{inline(body)}</p></aside>')
+        elif margin:
+            out.append(
+                f'        <div class="pro"><p class="margin" aria-hidden="true">{inline(margin)}</p>'
+                f"<p>{inline(body)}</p></div>"
+            )
+        else:
+            out.append(f'        <div class="pro"><p>{inline(body)}</p></div>')
+    out.append('        <p class="fleuron" aria-hidden="true">❦</p>')
+    out.append("      </section>")
+    return "\n".join(out) + "\n"
+
+
+def prolegomenon_markdown(post: Post) -> str:
+    """The passage for the post's Markdown: its paragraphs and glosses, margin notes left out."""
+    if not post.prolegomenon:
+        return ""
+    paras = [("❧ " if kind == "gloss" else "") + body for kind, _, body in prolegomenon_blocks(post.prolegomenon, post.rel)]
+    return "\n\n".join(paras) + "\n\n❦\n\n"
+
+
 # ---------------------------------------------------------------- pages
 
 HEAD = """<!doctype html>
@@ -400,6 +461,16 @@ HEAD = """<!doctype html>
       .post-n {{ display: inline-block; margin-bottom: 0.7em; font-size: 0.75em; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: inherit; text-decoration: none; opacity: 0.45; }}
       .post-n:hover, .post-n:focus-visible {{ opacity: 1; }}
       .post > p {{ margin: 0; line-height: 1.7; }}
+      #prolegomenon {{ margin: 0.5em 0 0; }}
+      #prolegomenon .pro {{ position: relative; }}
+      #prolegomenon .pro > p {{ line-height: 1.7; margin-top: 0; }}
+      #prolegomenon .margin {{ margin: 0 0 0.2em; text-align: right; font-size: 0.78em; font-style: italic; opacity: 0.55; }}
+      @media (min-width: 1150px) {{ #prolegomenon .margin {{ position: absolute; left: 100%; top: 0.35em; width: 11em; margin-left: 2em; text-align: left; }} }}
+      #prolegomenon .gloss {{ display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55em; margin: 0 0 1.4em 1.4em; }}
+      #prolegomenon .gloss::before {{ content: "❧"; font-size: 1.15em; opacity: 0.6; }}
+      #prolegomenon .gloss p {{ margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; line-height: 1.55; opacity: 0.8; }}
+      #prolegomenon .gloss strong {{ font-style: normal; font-variant: small-caps; letter-spacing: 0.03em; }}
+      #prolegomenon .fleuron {{ margin: 1.6em 0 0.4em; text-align: center; font-size: 1.3em; opacity: 0.5; }}
       figure {{ margin: 1.6em 0 0; }}
       figure img {{ display: block; max-width: 100%; height: auto; margin: 0 auto; box-sizing: border-box; padding: 0.8em; background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }}
       figcaption {{ font-size: 0.85em; line-height: 1.6; margin-top: 0.9em; padding-left: 0.9em; border-left: 2px solid rgba(0, 0, 0, 0.12); opacity: 0.8; }}
@@ -598,7 +669,7 @@ def post_page(post: Post) -> str:
         <h1 id="article-title">{esc(m["title"])}</h1>
         <h2 id="article-subtitle">{esc(post.byline)}</h2>
 {threads}      </section>
-      <section id="article-content">
+{prolegomenon_html(post)}      <section id="article-content">
 {indent(post.body_html, 8)}
       </section>
 {texts}      <p class="sources"><small>{post_sources(post)}</small></p>
@@ -711,6 +782,10 @@ def check_twin(body: str, twin: str, rel: str, source: str) -> None:
 def load_posts() -> list[Post]:
     posts = []
     for path in sorted(ROOT.glob("[0-9][0-9][0-9][0-9]/*/*.md")):
+        if path.name.endswith(PROLEGOMENON):
+            if not path.with_name(path.name[: -len(PROLEGOMENON)] + ".md").is_file():
+                raise BuildError(f"{path.relative_to(ROOT).as_posix()}: no post beside it")
+            continue
         if path.name.endswith(TWIN):
             if not path.with_name(path.name[: -len(TWIN)] + ".md").is_file():
                 raise BuildError(f"{path.relative_to(ROOT).as_posix()}: no post beside it")
@@ -737,7 +812,14 @@ def load_posts() -> list[Post]:
                 if n > TWEET_LIMIT:
                     raise BuildError(f"{rel}: a post is {n} characters as Twitter counts them (max {TWEET_LIMIT}): {block[:60]!r}")
         text = twin.read_text(encoding="utf-8") if twin.is_file() else body
-        posts.append(Post(year, month, slug, meta, text, source, body, rel))
+        pro = path.with_name(f"{slug}{PROLEGOMENON}")
+        prolegomenon = ""
+        if pro.is_file():
+            prolegomenon = pro.read_text(encoding="utf-8")
+            if prolegomenon.startswith("---"):
+                raise BuildError(f"{pro.relative_to(ROOT).as_posix()}: no front matter here; it lives in {rel}")
+            prolegomenon_blocks(prolegomenon, pro.relative_to(ROOT).as_posix())  # fail early on bad markup
+        posts.append(Post(year, month, slug, meta, text, source, body, rel, prolegomenon=prolegomenon))
     slugs = [p.slug for p in posts]
     dupes = sorted({s for s in slugs if slugs.count(s) > 1})
     if dupes:
@@ -769,7 +851,7 @@ def post_markdown(post: Post, katex: bool) -> str:
         f"Paper: {post.meta['url']}\nPage: {SITE + post.href}\n"
         f"Maths: {'KaTeX, inline \\(...\\), displayed \\[...\\]' if katex else 'Unicode'}\n\n"
     )
-    return head + body
+    return head + prolegomenon_markdown(post) + body
 
 
 def post_sources(post: Post) -> str:

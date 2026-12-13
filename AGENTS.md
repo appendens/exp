@@ -31,6 +31,12 @@ Commit to `master`, in one commit named `Add <slug>`:
   (its alt stays the Unicode alt text), with the caption line beneath in KaTeX. The page is
   built from this file when it exists; the Unicode post stays the verbatim record of the thread.
 
+- `YYYY/MM/<slug>.prolegomenon.md` (optional): a short passage shown before the thread, giving the
+  background and the reason to care that a reader brings when they meet the paper in their own work.
+  Plain paragraphs, no front matter, no tweet limit; a paragraph may open with a `^ gist` line (its
+  margin note) and one starting `❧ ` is a gloss. Write it with the `register` and `link-and-gloss`
+  skills in `.claude/skills/`: the reader's questions order it, and none of them appears in it.
+
 The 📄 line is `📄 {authors} ({year}) {title} {url}`, authors by surname: `A`, `A & B`, or
 `A et al.` (first name and middle initials dropped). A line written by hand takes precedence.
 

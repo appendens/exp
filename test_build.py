@@ -169,6 +169,40 @@ class BuildTest(unittest.TestCase):
         llms = (self.tmp / "out/exp/llms.txt").read_text()
         self.assertIn("- [A Paper](https://arc.spin.systems/exp/2026/12/a-paper/index.md): Ada Lovelace & Alan Turing (2026)", llms)
 
+    def prolegomenon(self, text):
+        (self.root / "2026" / "12" / "a-paper.prolegomenon.md").write_text(text)
+
+    def test_prolegomenon_before_the_thread(self):
+        self.prolegomenon(
+            "^ the object\nA *monoid* of maps,\nclosed under composition.\n\n"
+            "❧ **A gloss** in a second voice.\n\nNo margin here.\n"
+        )
+        page = self.page()
+        self.assertLess(page.index('id="prolegomenon"'), page.index('id="article-content"'))
+        self.assertIn(
+            '<div class="pro"><p class="margin" aria-hidden="true">the object</p>'
+            "<p>A <em>monoid</em> of maps, closed under composition.</p></div>",
+            page,
+        )
+        self.assertIn('<aside class="gloss"><p><strong>A gloss</strong> in a second voice.</p></aside>', page)
+        self.assertIn('<div class="pro"><p>No margin here.</p></div>', page)
+        md = (self.tmp / "out/exp/2026/12/a-paper/index.md").read_text()
+        self.assertIn("A *monoid* of maps, closed under composition.\n\n❧ **A gloss**", md)
+        self.assertNotIn("the object", md)  # margin notes are summaries, not text
+        self.assertIn("No margin here.\n\n❦\n\n", md)
+        self.assertNotIn("monoid", page.split('id="markdown-unicode"')[1])  # the copy stays the thread
+
+    def test_no_prolegomenon_no_section(self):
+        self.assertNotIn('id="prolegomenon"', self.page())
+
+    def test_prolegomenon_markup_errors(self):
+        self.prolegomenon("^ dangling\n")
+        with self.assertRaisesRegex(build.BuildError, "has no paragraph after it"):
+            build.build(self.tmp / "out")
+        self.prolegomenon("## Why this matters\n\nText.\n")
+        with self.assertRaisesRegex(build.BuildError, "no headings or lists"):
+            build.build(self.tmp / "out")
+
     def test_deterministic(self):
         self.assertEqual(self.page(), self.page())
 
