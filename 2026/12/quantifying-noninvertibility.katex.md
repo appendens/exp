@@ -39,7 +39,7 @@ Mathematics Subject Classifications: 05A05, 05A17, 37E15*
 
 📄 Defant & Propp (2020) Quantifying Noninvertibility in Discrete Dynamical Systems https://www.combinatorics.org/ojs/index.php/eljc/article/view/v27i3p51
 
-The degree of a map \(f: X \to X\) is the average, over \(x\), of the size of the fibre \(f^{-1}(f(x))\) that \(x\) lies in, which is \(\frac{1}{|X|}\sum_y |f^{-1}(y)|^2\). It is 1 for a bijection and \(|X|\) for a constant map, and a \(k\)-to-1 map has degree \(k\). Equivalently, \(|X| \deg f\) counts pairs \(x, x'\) with \(f(x) = f(x')\).
+The degree of a map \(f: X \to X\) is the average, over \(x\), of the size of the fibre \(f^{-1}(f(x))\) that \(x\) lies in, which is \(\frac{1}{|X|}\sum_y |f^{-1}(y)|^2\). It is 1 for a bijection and \(|X|\) for a constant map, and a \(k\)-to-1 map has degree \(k\). So \(|X| \deg f\) counts pairs \(x, x'\) with \(f(x) = f(x')\).
 
 On \(\{1, 2, 3\}\), the map \(1 \to 2,\ 2 \to 3,\ 3 \to 3\) has degree \(5/3\), but its square is constant, with degree \(3 > (5/3)^2\). Degree is not submultiplicative. It lies between \(|X|/|\mathrm{image}|\) (by Cauchy–Schwarz) and the largest fibre; a uniformly random function on \(n\) points averages \(2 - 1/n\).
 

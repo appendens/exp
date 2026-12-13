@@ -99,7 +99,7 @@ The NAF weight shows the whole picture: its own fluctuation, offset upwards, and
 ![Left, two fluctuation curves against log₂ N from 0 to 12: the average NAF weight minus ⅓ log₂ N, oscillating between about 0.37 and 0.52 with period 1, and the binary digit sum minus ½ log₂ N, oscillating between about −0.21 and 0. Right, a bar chart of the NAF weight of every n < 2²⁰, from 0 to 10 nonzero digits, peaking at 7 with about 30 per cent, overlaid with a normal curve of mean 7.111 and variance 1.654.](../../assets/output-sum-transducers/fig_03.png)
 *Left, two fluctuation curves against log₂ N from 0 to 12: the average NAF weight minus ⅓ log₂ N, oscillating between about 0.37 and 0.52 with period 1, and the binary digit sum minus ½ log₂ N, oscillating between about −0.21 and 0. Right, a bar chart of the NAF weight of every n < 2²⁰, from 0 to 10 nonzero digits, peaking at 7 with about 30 per cent, overlaid with a normal curve of mean 7.111 and variance 1.654.*
 
-The showcase is ρ(n), the abelian complexity of the paperfolding word: how many letter counts its length-n factors take. Madill and Rampersad gave recurrences for ρ; as a transducer sum: mean (8/13) log₂N, variance (432/2197) log₂N, a normal limit and a nowhere-differentiable Ψ₁.
+The showcase is ρ(n), the abelian complexity of the paperfolding word: how many letter counts its length-n factors take. Madill and Rampersad gave recurrences; as a transducer sum: mean (8/13) log₂N, variance (432/2197) log₂N, a normal limit and a nowhere-differentiable Ψ₁.
 
 Computing ρ(n) for n ≤ 2048 straight from a 2¹⁹-letter prefix: the average grows like (8/13) log₂N, and the remainder averaged over a period climbs 1.5195, 1.5232, 1.5262 over successive doublings, towards the paper's c₀ ≈ 1.5308.
 

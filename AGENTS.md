@@ -11,7 +11,9 @@ Commit to `master`, in one commit named `Add <slug>`:
 
 - `YYYY/MM/<slug>.md`: front matter `title`, `authors` (list), `year`, `url`, `posted` (now, YYYY-MM-DD HH:MM in UTC; posts are listed newest first by it, so the time keeps same-day posts in the order they went up), `tw`, `bsky`
   (leave blank if unknown; strip tracking parameters from every URL), then the abstract
-  image, the 📄 line, and the thread verbatim, one paragraph per post. Each figure sits at
+  image, the 📄 line, and the thread verbatim, one paragraph per post, each at most 280
+  characters as Twitter counts them (a URL 23; maths symbols, subscripts and most non-Latin
+  characters 2), which the build checks. Each figure sits at
   its position in the thread as `![alt](../../assets/<slug>/fig_NN.png)` with the full
   Bluesky alt text as alt, repeated beneath as the `*caption*`. Alt text keeps its line breaks and
   blank lines (the image ends at the first line ending in `](path)`, the caption at its closing

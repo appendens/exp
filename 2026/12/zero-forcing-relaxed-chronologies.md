@@ -69,7 +69,7 @@ Give each vertex the time block when it is the active end of its chain. Theorem:
 
 Time runs backwards too. The terminus, the vertices that never force, is itself a forcing set, and the reversed chronology finishes in the same time. Here the terminus {2, 4, 8} also finishes in 5 rounds.
 
-Main bound: for m ≥ Z(G), pt₊(G, m) ≤ ⌈pt(G, m)/2⌉. Take the vertices active at the middle time. No edge joins a vertex finished before it to one started after, so they cut the graph, and PSD forcing works both sides at once: forwards on one, the reversed chronology on the other.
+Main bound: for m ≥ Z(G), pt₊(G, m) ≤ ⌈pt(G, m)/2⌉. Take the vertices active at mid-time. No edge joins a vertex finished before it to one started after, so they cut the graph, and PSD forcing works both sides at once: forwards on one, the reversed chronology on the other.
 
 On the 3 × 7 grid, standard forcing from a side column takes 6 rounds, PSD forcing from the middle column 3. On the 10-vertex graph, {2, 5, 8} are active at time 3 and PSD-force everything in 3. The grids P_s □ P_t with t ≤ 3 attain the bound (checked here for s ≤ 8).
 

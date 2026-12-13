@@ -147,6 +147,12 @@ class BuildTest(unittest.TestCase):
         self.assertIn("<figcaption>Title and abstract of A Paper.<br><br>A Paper.<br>Ada Lovelace.<br><br>Abstract.</figcaption>", page)
         self.assertIn('<a class="post-n" href="#post-1">1/2</a>', page)  # still one figure, in the lead
 
+    def test_posts_fit_a_tweet_as_twitter_counts(self):
+        self.assertEqual(build.tweet_length("a" * 280), 280)
+        self.assertEqual(build.tweet_length("x₁ ∪ y"), 8)  # subscripts and ∪ count 2
+        self.assertEqual(build.tweet_length("see https://example.org/a/very/long/path ok"), 4 + 23 + 3)
+        self.assertFails(POST.replace("Some *emphasis*", "∪" * 141), "as Twitter counts them")
+
     def test_deterministic(self):
         self.assertEqual(self.page(), self.page())
 

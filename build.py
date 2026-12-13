@@ -620,6 +620,24 @@ def indent(text: str, n: int) -> str:
 # ---------------------------------------------------------------- build
 
 
+# a post must fit a tweet as Twitter counts it (twitter-text v3): a URL counts 23, a character
+# in these code point ranges 1, any other character 2; at most 280
+TWEET_LIMIT = 280
+TWEET_URL = re.compile(r"https?://\S+")
+TWEET_LIGHT = ((0x0000, 0x10FF), (0x2000, 0x200D), (0x2010, 0x201F), (0x2032, 0x2037))
+
+
+def tweet_length(text: str) -> int:
+    def weight(chunk: str) -> int:
+        return sum(1 if any(a <= ord(c) <= b for a, b in TWEET_LIGHT) else 2 for c in chunk)
+
+    n, pos = 0, 0
+    for m in TWEET_URL.finditer(text):
+        n += weight(text[pos : m.start()]) + 23
+        pos = m.end()
+    return n + weight(text[pos:])
+
+
 def blocks_of(text: str) -> list[str]:
     """The text's blocks, split at blank lines, except inside a figure: an image's alt text and
     its caption may hold blank lines (paragraphs of a Bluesky alt text), so a block that opens
@@ -684,6 +702,11 @@ def load_posts() -> list[Post]:
             if twin_text.startswith("---"):
                 raise BuildError(f"{source}: no front matter here; it lives in {rel}")
             check_twin(body, twin_text, rel, source)
+        for block in blocks_of(body):
+            if not block.startswith("!["):
+                n = tweet_length(" ".join(block.split("\n")))
+                if n > TWEET_LIMIT:
+                    raise BuildError(f"{rel}: a post is {n} characters as Twitter counts them (max {TWEET_LIMIT}): {block[:60]!r}")
         text = twin.read_text(encoding="utf-8") if twin.is_file() else body
         posts.append(Post(year, month, slug, meta, text, source, body, rel))
     slugs = [p.slug for p in posts]
