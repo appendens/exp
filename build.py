@@ -202,6 +202,9 @@ IMAGE_END = re.compile(r"^(.*)\]\(([^)\s]+)\)$")
 IMAGES = re.compile(r"^!\[(.*?)\]\(([^)\s]+)\)$", re.M | re.S)
 CAPTION_LINE = re.compile(r"^\*([^*].*[^*]|[^*])\*$")
 HEADING = re.compile(r"^(#{2,4}) (.+)$")
+# a shoulder note: a block of one line "^ gist" in the thread, set in the margin beside the posts
+# that follow it, up to the next one; it groups them into a section without being a post itself
+SHOULDER = re.compile(r"^\^ (\S.*)$")
 UNSUPPORTED = (
     (re.compile(r"^```"), "code fences"),
     (re.compile(r"^>"), "block quotes"),
@@ -262,11 +265,21 @@ def arrange(blocks: list[str]) -> str:
     paragraph and the figures after it), numbered as on Twitter and Bluesky, n/total."""
     first = next((i for i, b in enumerate(blocks) if b.startswith("<p")), len(blocks))
     lead, rest = blocks[: first + 1], blocks[first + 1 :]
+    if any(b.startswith('<p class="shoulder"') for b in lead):
+        raise BuildError("a shoulder note belongs to the thread, after the 📄 line")
     posts: list[list[str]] = []
+    notes: dict[int, str] = {}  # index of the first post a shoulder note stands beside -> its note
     for block in rest:
+        if block.startswith('<p class="shoulder"'):
+            if len(posts) in notes:
+                raise BuildError("two shoulder notes in a row: a note must stand beside at least one post")
+            notes[len(posts)] = block
+            continue
         if block.startswith("<p") or not posts:
             posts.append([])
         posts[-1].append(block)
+    if len(posts) in notes:
+        raise BuildError("a shoulder note at the end of the thread stands beside no post")
     if lead and lead[-1].startswith("<p"):
         lead[-1] = re.sub(
             r'^<p(?: class="([^"]*)")?',
@@ -280,10 +293,20 @@ def arrange(blocks: list[str]) -> str:
     if lead and lead[-1].startswith("<p"):
         lead = [lead[-1], *lead[:-1]]
     out = ['<div class="lead post" id="post-1">', f'<a class="post-n" href="#post-1">1/{total}</a>', *lead, "</div>"]
-    for n, post in enumerate(posts, start=2):
+    grouped = False
+    for k, post in enumerate(posts):
+        n = k + 2
+        if k in notes:
+            if grouped:
+                out.append("</div>")
+            out.append('<div class="section">')
+            out.append(notes[k].replace('<p class="shoulder"', '<p class="shoulder" role="note"', 1))
+            grouped = True
         out.append(f'<div class="post" id="post-{n}">')
         out.append(f'<a class="post-n" href="#post-{n}">{n}/{total}</a>')
         out.extend(post)
+        out.append("</div>")
+    if grouped:
         out.append("</div>")
     return "\n".join(out)
 
@@ -315,6 +338,12 @@ def render_blocks(text: str, post_dir: str, where: str) -> list[str]:
         for pattern, name in UNSUPPORTED:
             if pattern.match(lines[0]):
                 raise BuildError(f"{where}: {name} are not supported: {lines[0][:60]!r}")
+        shoulder = SHOULDER.match(lines[0])
+        if shoulder:
+            if len(lines) > 1:
+                raise BuildError(f"{where}: a shoulder note is one line, '^ gist', with a blank line after it: {lines[0][:60]!r}")
+            out.append(f'<p class="shoulder">{inline(shoulder.group(1))}</p>')
+            continue
         figure = figure_parts(lines, where)
         if figure:
             _, alt, path, caption = figure
@@ -380,10 +409,11 @@ def render_twins(post: Post) -> str:
 
 def markdown(text: str, post_dir: str, where: str) -> str:
     """A post's text as the Markdown button copies it: as written, with image paths absolute."""
-    return (
-        IMAGES.sub(lambda m: f"![{m.group(1)}]({image_src(m.group(2), post_dir, where)})", text.strip())
-        + "\n"
-    )
+    text = text.strip()
+    if any(SHOULDER.match(b) for b in blocks_of(text)):
+        # shoulder notes become headings over the posts they stand beside
+        text = "\n\n".join(f"### {SHOULDER.match(b).group(1)}" if SHOULDER.match(b) else b for b in blocks_of(text))
+    return IMAGES.sub(lambda m: f"![{m.group(1)}]({image_src(m.group(2), post_dir, where)})", text) + "\n"
 
 
 # ---------------------------------------------------------------- the prolegomenon
@@ -576,12 +606,17 @@ KATEX_HEAD = (
 # each script is linked with a hash of its content (set by build), so a page never runs against
 # a stale cached copy of a script from before it changed
 SCRIPTS: dict[str, str] = {}
-PRO_HEAD = '    <link rel="stylesheet" href="{css}" type="text/css">\n'
-ASSET_FILES = ("announce.js", "copy.js", "katex.js", "layout.js", "prolegomenon.css")
+ORNAMENT_HEAD = '    <link rel="stylesheet" href="{css}" type="text/css">\n'
+ASSET_FILES = ("announce.js", "copy.js", "katex.js", "layout.js", "ornament.css")
 
 
 def script(name: str) -> str:
     return f"{BASE}{name}?v={SCRIPTS[name]}"
+
+
+def ornamented(post: Post) -> bool:
+    """Whether the page sets a prolegomenon or shoulder notes, the two that ornament.css styles."""
+    return bool(post.prolegomenon) or any(SHOULDER.match(b) for b in blocks_of(post.plain))
 
 
 def thread_figures(post: Post) -> bool:
@@ -679,7 +714,7 @@ def post_page(post: Post) -> str:
             canonical=esc(SITE + post.href),
             katex=KATEX_HEAD.format(katex_js=script("katex.js")) if post.math else "",
             layout=LAYOUT_HEAD.format(layout_js=script("layout.js")) if thread_figures(post) else "",
-            prolegomenon=PRO_HEAD.format(css=script("prolegomenon.css")) if post.prolegomenon else "",
+            prolegomenon=ORNAMENT_HEAD.format(css=script("ornament.css")) if ornamented(post) else "",
             alternate=post_alternates(post),
             note=post_note(post),
         )
@@ -800,6 +835,8 @@ def check_twin(body: str, twin: str, rel: str, source: str) -> None:
             raise BuildError(f"{source}: block {n} is a figure in one file and text in the other")
         if fx and fx[0] != fy[0]:
             raise BuildError(f"{source}: block {n} must repeat {rel}'s image line exactly: {fx[0][0][:60]!r}")
+        if (SHOULDER.match(x) or SHOULDER.match(y)) and x.strip() != y.strip():
+            raise BuildError(f"{source}: block {n} must repeat {rel}'s shoulder note exactly: {x[:60]!r}")
 
 
 def load_posts() -> list[Post]:
@@ -834,7 +871,7 @@ def load_posts() -> list[Post]:
                 raise BuildError(f"{source}: no front matter here; it lives in {rel}")
             check_twin(body, twin_text, rel, source)
         for block in blocks_of(body):
-            if not block.startswith("!["):
+            if not block.startswith("![") and not SHOULDER.match(block):
                 n = tweet_length(" ".join(block.split("\n")))
                 if n > TWEET_LIMIT:
                     raise BuildError(f"{rel}: a post is {n} characters as Twitter counts them (max {TWEET_LIMIT}): {block[:60]!r}")
@@ -974,7 +1011,7 @@ def build(out: Path) -> list[Path]:
     for js in ASSET_FILES:
         pages[Path(f"exp/{js}")] = (ROOT / js).read_text(encoding="utf-8")
     # the prolegomenon's fonts, served beside the pages (fonts/README.md)
-    if any(p.prolegomenon for p in posts):
+    if any(ornamented(p) for p in posts):
         for font in sorted((ROOT / "fonts").glob("*.woff2")):
             pages[Path(f"exp/fonts/{font.name}")] = font.read_bytes()
     written = []

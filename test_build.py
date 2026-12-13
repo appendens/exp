@@ -46,7 +46,7 @@ class BuildTest(unittest.TestCase):
         (self.root / "katex.js").write_text("// katex\n")
         (self.root / "layout.js").write_text("// layout\n")
         (self.root / "copy.js").write_text("// copy\n")
-        (self.root / "prolegomenon.css").write_text("/* prolegomenon */\n")
+        (self.root / "ornament.css").write_text("/* ornament */\n")
         (self.root / "icons").mkdir()
         for k in build.THREAD_ICONS:
             (self.root / "icons" / f"{k}.svg").write_text(f"<svg><title>{k}</title></svg>")
@@ -226,15 +226,33 @@ class BuildTest(unittest.TestCase):
     def test_no_prolegomenon_no_section(self):
         page = self.page()
         self.assertNotIn('id="prolegomenon"', page)
-        self.assertNotIn("prolegomenon.css", page)
+        self.assertNotIn("ornament.css", page)
 
     def test_prolegomenon_stylesheet(self):
         self.prolegomenon("Text.\n")
         page = self.page()
-        css = build.SCRIPTS["prolegomenon.css"]
-        self.assertIn(f'<link rel="stylesheet" href="/exp/prolegomenon.css?v={css}" type="text/css">', page)
+        css = build.SCRIPTS["ornament.css"]
+        self.assertIn(f'<link rel="stylesheet" href="/exp/ornament.css?v={css}" type="text/css">', page)
         self.assertNotIn("#prolegomenon {", page)
-        self.assertEqual((self.tmp / "out/exp/prolegomenon.css").read_text(), "/* prolegomenon */\n")
+        self.assertEqual((self.tmp / "out/exp/ornament.css").read_text(), "/* ornament */\n")
+
+    def test_shoulder_notes(self):
+        thread = POST + "\n^ the setting\n\nOne.\n\nTwo.\n\n^ the result\n\nThree.\n"
+        self.write(thread)
+        page = self.page()
+        self.assertIn('<div class="section">\n        <p class="shoulder" role="note">the setting</p>\n        <div class="post" id="post-3">', page)
+        self.assertIn('id="post-4"', page)
+        self.assertIn('<p class="shoulder" role="note">the result</p>\n        <div class="post" id="post-5">', page)
+        self.assertIn("5/5", page)  # notes are not posts
+        self.assertIn('href="/exp/ornament.css?v=', page)
+        md = (self.tmp / "out/exp/2026/12/a-paper/index.md").read_text()
+        self.assertIn("### the setting\n\nOne.", md)
+        self.assertNotIn("^ ", md)
+
+    def test_shoulder_note_errors(self):
+        self.assertFails(POST + "\n^ dangling\n", "stands beside no post")
+        self.assertFails(POST + "\n^ one\n\n^ two\n\nText.\n", "two shoulder notes in a row")
+        self.assertFails(POST + "\n^ two\nlines\n\nText.\n", "a shoulder note is one line")
 
     def test_prolegomenon_markup_errors(self):
         self.prolegomenon("^ dangling\n")

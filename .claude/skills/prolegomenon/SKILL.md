@@ -55,7 +55,7 @@ named outside work or result at first mention, and open the link before using it
 `YYYY/MM/<slug>.prolegomenon.md` beside the post: no front matter, plain paragraphs, Unicode
 maths. With maths, `<slug>.prolegomenon.katex.md` is its KaTeX twin, block for block the same,
 swapped by the page's KaTeX toggle. The page sets it under the heading "Prolegomenon" in a tinted
-block styled by `prolegomenon.css` (change the look there, for every post, never per post), and it
+block styled by `ornament.css` (change the look there, for every post, never per post), and it
 goes into the post's Markdown for readers and models.
 
 - `^ gist` on a paragraph's first line is its **margin note**: two to five words, lower case,
@@ -68,6 +68,15 @@ goes into the post's Markdown for readers and models.
 - `{{word}}` sets one word in **blackletter**: the word a sentence turns on, for emphasis the
   plain text lacks. One word, never a phrase; at most one in a paragraph, and not in every
   paragraph. Emphasis by face, not by bold, keeps the page from reading as uniform type.
+
+## Shoulder notes in the thread
+
+The thread gets the same marginal summaries, one per section rather than one per post: a line
+`^ gist` on its own before the first post of each stage of the argument (setting, example,
+theorem, proof idea, consequence), repeated exactly in the KaTeX twin. A post is already short, so a
+note on every post would only restate it; a note over a run of posts shows the thread's shape at a
+glance, as a frame title does in a slide deck. Two to five words, lower case, abstractive, never a
+question, and never "(cont.)": the hairline beside the run already shows where a section goes on.
 
 ## Check
 

@@ -1,5 +1,7 @@
-/* The prolegomenon: the passage set before a post's thread (AGENTS.md, and the prolegomenon
-   skill in .claude/skills/). build.py links this sheet only from pages that have one.
+/* The page's ornament: the prolegomenon, the passage set before a post's thread, and the
+   shoulder notes, which stand in the margin beside runs of posts and group them into sections
+   (AGENTS.md, and the prolegomenon skill in .claude/skills/). build.py links this sheet only
+   from pages that have either. Change the look here, for every post at once.
 
    The fonts are in fonts/ (fonts/README.md), all under the SIL Open Font License 1.1.
    The colours follow mibz2's illuminated devices: lapis, fleuron green and gold. */
@@ -54,11 +56,14 @@
   src: url("fonts/manufacturing-consent-400-latin.woff2") format("woff2");
 }
 
-#prolegomenon {
+#prolegomenon, .section {
   --lapis: #2346e0;
   --leaf: #0f8a3c;
   --gold: #c99a2e;
   --serif: "EB Garamond", Georgia, "Iowan Old Style", serif;
+}
+
+#prolegomenon {
   margin: 0.8em 0 1.2em;
   padding: 1.3em 1.7em 0.6em;
   border: 1px solid rgba(35, 70, 224, 0.13);
@@ -174,4 +179,33 @@
   font: 400 1.7em/1 "EB Garamond", Georgia, serif;
   color: #0f8a3c;
   opacity: 0.75;
+}
+
+/* Shoulder notes: "^ gist" lines in the thread. On a wide screen each stands in the right margin
+   beside the posts it covers, with a hairline running down beside them to where the next note
+   begins; on a narrower one it sits above them. */
+.section {
+  position: relative;
+}
+
+.shoulder {
+  margin: 1.5em 0 -0.4em;
+  text-align: right;
+  font: italic 1em/1.35 var(--serif);
+  color: var(--lapis);
+  opacity: 0.75;
+}
+
+@media (min-width: 1150px) {
+  .shoulder {
+    position: absolute;
+    left: 100%;
+    top: 1.7em;
+    bottom: 1.2em;
+    width: 10em;
+    margin: 0 0 0 2.6em;
+    padding-left: 0.7em;
+    border-left: 1px solid rgba(35, 70, 224, 0.3);
+    text-align: left;
+  }
 }
