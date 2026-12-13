@@ -437,6 +437,11 @@ HEAD = """<!doctype html>
       /* copy buttons (copy.js): shown on hover or focus, a tick once copied */
       .copyable {{ position: relative; }}
       .copy-caption {{ position: relative; }}
+      .copy-image {{ position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }}
+      .copy-image > .copy-button {{ top: 0.35em; right: 0.35em; }}
+      .handout #article-content figure .copy-image {{ width: auto; margin: 0; }}
+      .handout #article-content figure.open .copy-image {{ width: fit-content; margin: 0 auto; }}
+      button.announce[aria-pressed="true"] {{ opacity: 1; background: rgba(0, 0, 0, 0.06); }}
       .copy-caption figcaption {{ padding-right: 2.2em; }}
       .copy-button {{ position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.9em; padding: 0; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 0.45em; background: rgba(255, 255, 255, 0.85); color: inherit; opacity: 0; cursor: pointer; transition: opacity 0.15s; }}
       .post > .copy-button {{ top: 1.3em; }}
@@ -531,6 +536,18 @@ def markdown_button(source: str) -> str:
     )
 
 
+# the writing-mode button (copy.js): one click sets the figures to a handout and the maths to
+# Unicode, the view for writing the thread out; the feather is Feather's (feathericons.com, MIT)
+WRITE_MODE = (
+    '<button type="button" class="announce" id="write-mode" aria-pressed="false"'
+    ' aria-label="Writing mode: figures as a handout, maths as Unicode"'
+    ' title="Writing mode: figures as a handout, maths as Unicode" hidden>'
+    '<svg class="announce-icon feather-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/>'
+    "</svg></button>"
+)
+
+
 def markdown_text(id_: str, text: str) -> str:
     # a textarea holds text with nothing but & and < escaped; the newline after the tag is
     # dropped by the parser, so the text keeps its first line whatever that is
@@ -557,6 +574,7 @@ def post_page(post: Post) -> str:
         TOGGLE if post.math else "",
         LAYOUT_TOGGLE if thread_figures(post) else "",
         markdown_button(MARKDOWN["katex" if post.math else "unicode"]),
+        WRITE_MODE if post.math or thread_figures(post) else "",
         announce_button(post),
     ]
     threads = " ".join(filter(None, [" ⠶ ".join(links), *buttons]))

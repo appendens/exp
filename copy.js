@@ -1,6 +1,7 @@
-// Copy buttons: a small button appears at the top right of each post and each figure's
-// description on hover (or focus), copies its text, and turns to a tick for a moment, as the
-// copy buttons on code blocks do. It copies what is shown: with maths typeset, each formula as
+// Copy buttons: a small button appears at the top right of each post, each figure's image and
+// each figure's description on hover (or focus), copies the text (or the image, as a PNG to
+// paste into a post; its address if the browser cannot copy images), and turns to a tick for a
+// moment, as the copy buttons on code blocks do. It copies what is shown: with maths typeset, each formula as
 // its TeX source in the post's \(...\) and \[...\] delimiters (as katex.js does for a
 // selection); with the Unicode text shown, that text.
 (() => {
@@ -51,7 +52,21 @@
     }
   };
 
-  const add = (host, label, source) => {
+  // the image as a PNG; ClipboardItem is given the promise at once, as Safari requires
+  const writeImage = async (img) => {
+    const src = img.currentSrc || img.src;
+    try {
+      const png = fetch(src, { mode: "cors" })
+        .then((r) => r.blob())
+        .then((b) => (b.type === "image/png" ? b : new Blob([b], { type: "image/png" })));
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+      return true;
+    } catch (e) {
+      return write(src);
+    }
+  };
+
+  const add = (host, label, source, action) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "copy-button";
@@ -61,7 +76,7 @@
     let timer = 0;
     button.addEventListener("click", async (e) => {
       e.stopPropagation();
-      if (!(await write(source()))) return;
+      if (!(await (action ? action() : write(source())))) return;
       button.dataset.state = "copied";
       button.title = "Copied";
       clearTimeout(timer);
@@ -77,6 +92,14 @@
       add(post, "Copy this post's text", () => text(shown(post.querySelectorAll(":scope > p"))));
     });
     document.querySelectorAll("#article-content figure").forEach((fig) => {
+      const img = fig.querySelector(":scope > img");
+      if (img) {
+        const box = document.createElement("div");
+        box.className = "copy-image";
+        img.before(box);
+        box.appendChild(img);
+        add(box, "Copy this image", null, () => writeImage(img));
+      }
       const caps = fig.querySelectorAll("figcaption");
       if (!caps.length) return;
       // one button per figure, on its description; it copies whichever description is shown
@@ -87,6 +110,33 @@
       add(holder, "Copy this description", () => text(shown(holder.querySelectorAll("figcaption"))));
     });
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  // writing mode: figures as a handout and maths as Unicode, by setting the two toggles as a
+  // reader would; the button shows as pressed while both are so
+  const writing = () => {
+    const button = document.getElementById("write-mode");
+    if (!button) return;
+    const layout = document.querySelector("label.layout-toggle input");
+    const maths = document.querySelector("label.maths-toggle input");
+    const state = () => {
+      const on = (!layout || layout.checked) && (!maths || !maths.checked);
+      button.setAttribute("aria-pressed", String(on));
+    };
+    button.addEventListener("click", () => {
+      if (layout && !layout.checked) {
+        layout.checked = true;
+        layout.dispatchEvent(new Event("change"));
+      }
+      if (maths && maths.checked) {
+        maths.checked = false;
+        maths.dispatchEvent(new Event("change"));
+      }
+      state();
+    });
+    [layout, maths].forEach((box) => box && box.addEventListener("change", state));
+    state();
+    button.hidden = false;
+  };
+  const begin = () => { start(); writing(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin);
+  else begin();
 })();

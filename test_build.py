@@ -153,6 +153,11 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(build.tweet_length("see https://example.org/a/very/long/path ok"), 4 + 23 + 3)
         self.assertFails(POST.replace("Some *emphasis*", "∪" * 141), "as Twitter counts them")
 
+    def test_writing_mode_button(self):
+        page = self.page()
+        self.assertIn('id="write-mode" aria-pressed="false"', page)
+        self.assertIn('class="announce-icon feather-icon"', page)
+
     def test_deterministic(self):
         self.assertEqual(self.page(), self.page())
 
