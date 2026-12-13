@@ -158,6 +158,16 @@ class BuildTest(unittest.TestCase):
         self.assertIn('id="write-mode" aria-pressed="false"', page)
         self.assertIn('class="announce-icon feather-icon"', page)
 
+    def test_markdown_published_for_readers_and_models(self):
+        page = self.page()
+        self.assertIn('<link rel="alternate" type="text/markdown" href="index.md"', page)
+        self.assertIn("For language models and other readers", page)
+        md = (self.tmp / "out/exp/2026/12/a-paper/index.md").read_text()
+        self.assertTrue(md.startswith("# A Paper\n\nAda Lovelace & Alan Turing (2026)\n"))
+        self.assertIn("Page: https://arc.spin.systems/exp/2026/12/a-paper/", md)
+        llms = (self.tmp / "out/exp/llms.txt").read_text()
+        self.assertIn("- [A Paper](https://arc.spin.systems/exp/2026/12/a-paper/index.md): Ada Lovelace & Alan Turing (2026)", llms)
+
     def test_deterministic(self):
         self.assertEqual(self.page(), self.page())
 

@@ -391,7 +391,7 @@ HEAD = """<!doctype html>
     <meta name="description" content="{desc}">
     <meta name="author" content="Louis Maddox">
     <link rel="canonical" href="{canonical}">
-    <link rel="stylesheet" href="/main.css" type="text/css">
+{alternate}    <link rel="stylesheet" href="/main.css" type="text/css">
     <link rel="stylesheet" href="https://spin.systems/stylesheets/sakura-earthly.css" type="text/css">
 {katex}{layout}    <style>
       .lead.post {{ border-top: none; padding-top: 0; }}
@@ -458,7 +458,7 @@ HEAD = """<!doctype html>
     </style>
   </head>
   <body>
-    <a href="/"><img id="site-logo" src="https://spin.systems/images/idents/v3/svg/arc.svg" alt="arc"></a>
+{note}    <a href="/"><img id="site-logo" src="https://spin.systems/images/idents/v3/svg/arc.svg" alt="arc"></a>
 """
 
 FOOT = """    <footer>
@@ -586,6 +586,8 @@ def post_page(post: Post) -> str:
             canonical=esc(SITE + post.href),
             katex=KATEX_HEAD.format(katex_js=script("katex.js")) if post.math else "",
             layout=LAYOUT_HEAD.format(layout_js=script("layout.js")) if thread_figures(post) else "",
+            alternate=post_alternates(post),
+            note=post_note(post),
         )
         + f"""    <main>
     <article>
@@ -612,7 +614,13 @@ def index_page(posts: list[Post]) -> str:
     )
     return (
         HEAD.format(
-            title="∫⠶arc⠶exp", desc="Mathematical research expositions", canonical=SITE + BASE, katex="", layout=""
+            title="∫⠶arc⠶exp",
+            desc="Mathematical research expositions",
+            canonical=SITE + BASE,
+            katex="",
+            layout="",
+            alternate=f'    <link rel="alternate" type="text/plain" href="{BASE}llms.txt" title="Every post, with links to its Markdown">\n',
+            note=INDEX_NOTE,
         )
         + f"""    <main>
       <section id="article-preamble">
@@ -741,6 +749,79 @@ def load_posts() -> list[Post]:
     return sorted(posts, key=lambda p: (str(p.meta.get("posted") or f"{p.year}-{p.month}-00"), p.slug), reverse=True)
 
 
+# ---------------------------------------------------------------- Markdown for readers and models
+
+# each post is also published as Markdown beside its page: index.md (maths as Unicode, the thread
+# as posted) and, for posts with maths, index.katex.md (maths in KaTeX \(...\) and \[...\]); the
+# page links them as alternates and says so in a comment, and /exp/llms.txt lists them all
+MD_UNICODE, MD_KATEX = "index.md", "index.katex.md"
+
+
+def post_markdown(post: Post, katex: bool) -> str:
+    post_dir = f"{post.year}/{post.month}"
+    text = post.body if katex else post.plain
+    body = markdown(text, post_dir, post.source if katex else post.rel)
+    head = (
+        f"# {post.meta['title']}\n\n{post.byline}\n\n"
+        f"Paper: {post.meta['url']}\nPage: {SITE + post.href}\n"
+        f"Maths: {'KaTeX, inline \\(...\\), displayed \\[...\\]' if katex else 'Unicode'}\n\n"
+    )
+    return head + body
+
+
+def post_alternates(post: Post) -> str:
+    out = f'    <link rel="alternate" type="text/markdown" href="{MD_UNICODE}" title="Markdown, maths as Unicode">\n'
+    if post.math:
+        out += f'    <link rel="alternate" type="text/markdown" href="{MD_KATEX}" title="Markdown, maths as KaTeX">\n'
+    return out
+
+
+def post_note(post: Post) -> str:
+    url = SITE + post.href
+    lines = [
+        "For language models and other readers: this post is also published as Markdown.",
+        f"  {url}{MD_UNICODE}  the thread as posted, maths written in Unicode",
+    ]
+    if post.math:
+        lines += [
+            f"  {url}{MD_KATEX}  the same blocks with maths in KaTeX: \\(...\\) inline, \\[...\\] displayed",
+            "The page shows the KaTeX form; its KaTeX checkbox switches the page to the Unicode form, and",
+            "the Markdown button copies whichever form is shown. Figure alt text is Unicode in both.",
+        ]
+    lines += [f"Every post: {SITE}{BASE}llms.txt. Source: https://github.com/appendens/exp"]
+    return "    <!--\n" + "\n".join(f"      {line}" for line in lines) + "\n    -->\n"
+
+
+INDEX_NOTE = (
+    "    <!--\n"
+    "      For language models and other readers: every post here is also published as Markdown,\n"
+    "      at <post>/index.md (maths in Unicode) and, where it has maths, <post>/index.katex.md (KaTeX).\n"
+    f"      The list, with those links: {SITE}{BASE}llms.txt\n"
+    "    -->\n"
+)
+
+
+def llms_txt(posts: list[Post]) -> str:
+    lines = [
+        "# ∫⠶arc⠶exp",
+        "",
+        "> Mathematical research expositions by Louis Maddox: one paper per post, each a thread",
+        "> as posted to Twitter and Bluesky, with figures and their full alt text.",
+        "",
+        f"Each post is published as Markdown: <post>/{MD_UNICODE} with maths in Unicode (the thread",
+        f"as posted) and, for posts with maths, <post>/{MD_KATEX} with maths in KaTeX, \\(...\\)",
+        "inline and \\[...\\] displayed. Newest first. Source: https://github.com/appendens/exp",
+        "",
+        "## Posts",
+        "",
+    ]
+    for p in posts:
+        url = SITE + p.href
+        extra = f" ([KaTeX]({url}{MD_KATEX}))" if p.math else ""
+        lines.append(f"- [{p.meta['title']}]({url}{MD_UNICODE}){extra}: {p.byline}")
+    return "\n".join(lines) + "\n"
+
+
 def build(out: Path) -> list[Path]:
     for js in ("announce.js", "copy.js", "katex.js", "layout.js"):
         SCRIPTS[js] = hashlib.sha256((ROOT / js).read_bytes()).hexdigest()[:10]
@@ -750,6 +831,10 @@ def build(out: Path) -> list[Path]:
     pages = {Path("exp/index.html"): index_page(posts)}
     for p in posts:
         pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/index.html")] = post_page(p)
+        pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/{MD_UNICODE}")] = post_markdown(p, katex=False)
+        if p.math:
+            pages[Path(f"exp/{p.year}/{p.month}/{p.slug}/{MD_KATEX}")] = post_markdown(p, katex=True)
+    pages[Path("exp/llms.txt")] = llms_txt(posts)
     for k in THREAD_ICONS:
         icon = ROOT / "icons" / f"{k}.svg"
         if not icon.is_file():

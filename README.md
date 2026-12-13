@@ -43,7 +43,8 @@ assets/<slug>/
 └── fig_NN.png             figures in thread order
 icons/                     the bird and butterfly for thread links, the Markdown mark (CC0)
 announce.js                the loudhailer, copying the 📄 line + "∫⠶arc⠶exp ⇴ <link>", and the Markdown button
-build.py                   posts → HTML pages and the /exp index
+build.py                   posts → HTML pages, the /exp index, each post's Markdown (index.md,
+                           index.katex.md) and /exp/llms.txt for language models
 copy.js                    copy buttons on posts, images and descriptions; the writing-mode feather
 katex.js                   typesets the maths (KaTeX, pinned in build.py); toggles to Unicode
 katex_render.js            parses every formula with that KaTeX, for the check workflow
