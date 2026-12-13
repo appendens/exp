@@ -60,7 +60,8 @@ OPTIONAL = ("tw", "bsky", "posted")
 POSTED = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])( ([01]\d|2[0-3]):[0-5]\d)?$")
 # thread links are shown as the bird and the butterfly (icons/, from Simple Icons, CC0)
 THREAD_ICONS = {"tw": "Twitter thread", "bsky": "Bluesky thread"}
-# the loudhailer copies "∫⠶arc⠶exp ⇴ <link>" (announce.js); hidden until the script shows it
+# the loudhailer copies the post's first post (its 📄 line), a blank line, then "∫⠶arc⠶exp ⇴ <link>"
+# (announce.js); hidden until the script shows it
 ANNOUNCE = "∫⠶arc⠶exp ⇴ {url}"
 LOUDHAILER = (
     '<svg class="announce-icon loudhailer" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -476,10 +477,20 @@ def esc(value: str) -> str:
     return html.escape(value)
 
 
-def announce_button(url: str) -> str:
+def lead_post(post: Post) -> str:
+    """The thread's first post as written: the 📄 line of the Unicode post."""
+    for block in blocks_of(post.plain):
+        if block.startswith("📄"):
+            return block
+    raise BuildError(f"{post.rel}: no 📄 line")
+
+
+def announce_button(post: Post) -> str:
+    text = f"{lead_post(post)}\n\n{ANNOUNCE.format(url=SITE + post.href)}"
     return (
-        f'<button type="button" class="announce" data-announce="{esc(ANNOUNCE.format(url=url))}"'
-        f' aria-label="Copy link" title="Copy link" hidden>{LOUDHAILER}</button>'
+        f'<button type="button" class="announce" data-announce="{esc(text).replace(chr(10), "&#10;")}"'
+        f' data-announce-noun="post and link" aria-label="Copy first post and link"'
+        f' title="Copy first post and link" hidden>{LOUDHAILER}</button>'
     )
 
 
@@ -527,7 +538,7 @@ def post_page(post: Post) -> str:
         TOGGLE if post.math else "",
         LAYOUT_TOGGLE if thread_figures(post) else "",
         markdown_button(MARKDOWN["katex" if post.math else "unicode"]),
-        announce_button(SITE + post.href),
+        announce_button(post),
     ]
     threads = " ".join(filter(None, [" ⠶ ".join(links), *buttons]))
     threads = f'        <p id="article-threads">{threads}</p>\n'
@@ -559,7 +570,7 @@ def post_page(post: Post) -> str:
 
 def index_page(posts: list[Post]) -> str:
     entries = "\n".join(
-        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a> {announce_button(SITE + p.href)}</dt>"""
+        f"""          <dt><a href="{p.href}">{esc(p.meta["title"])}</a> {announce_button(p)}</dt>"""
         for p in posts
     )
     return (

@@ -92,7 +92,10 @@ class BuildTest(unittest.TestCase):
         self.assertIn('class="announce"', page)  # the loudhailer stays
 
     def test_announce(self):
-        line = 'data-announce="∫⠶arc⠶exp ⇴ https://arc.spin.systems/exp/2026/12/a-paper/"'
+        line = (
+            'data-announce="📄 Lovelace &amp; Turing (2026) A Paper https://arxiv.org/abs/0000.00000'
+            '&#10;&#10;∫⠶arc⠶exp ⇴ https://arc.spin.systems/exp/2026/12/a-paper/"'
+        )
         page = self.page()
         self.assertIn(line, page)
         self.assertIn(" hidden>", page)  # shown only by the script

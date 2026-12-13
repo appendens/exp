@@ -1,5 +1,5 @@
-// The loudhailer: copies a post's share line, "∫⠶arc⠶exp ⇴ <link>", which build.py writes
-// into each button's data-announce. The Markdown button works the same way, copying the text
+// The loudhailer: copies a post's first post (its 📄 line), a blank line, and the share line
+// "∫⠶arc⠶exp ⇴ <link>", which build.py writes into each button's data-announce. The Markdown button works the same way, copying the text
 // of the hidden textarea named by its data-announce-source (katex.js switches which one).
 // Buttons are hidden in the HTML and shown here, so a page
 // without this script never shows a button that does nothing. A tick shows once the

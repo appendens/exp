@@ -42,7 +42,7 @@ assets/<slug>/
 ├── abstract.png           title and abstract
 └── fig_NN.png             figures in thread order
 icons/                     the bird and butterfly for thread links, the Markdown mark (CC0)
-announce.js                the loudhailer, copying "∫⠶arc⠶exp ⇴ <link>", and the Markdown button
+announce.js                the loudhailer, copying the 📄 line + "∫⠶arc⠶exp ⇴ <link>", and the Markdown button
 build.py                   posts → HTML pages and the /exp index
 katex.js                   typesets the maths (KaTeX, pinned in build.py); toggles to Unicode
 katex_render.js            parses every formula with that KaTeX, for the check workflow
