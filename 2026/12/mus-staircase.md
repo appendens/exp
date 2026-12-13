@@ -33,6 +33,8 @@ We study the computation of minimal unique substrings (MUSs) of a text, where a 
 
 📄 Tomohiro I & Dominik Köppl (2026) Monotone Enumeration of Minimal Unique Substrings in Compressed Space https://arxiv.org/abs/2612.07135v1
 
+^ the staircase
+
 Uniqueness is preserved under extension: once a substring occurs only once, so does any substring containing it. Plotting this property for mississippi$ produces a monotone staircase whose outer corners are minimal unique substrings (MUSs) and inner corners are net occurrences.
 
 ![A triangular matrix of all substrings of T = mississippi$, indexed by starting position i (columns) and ending position j (rows). A red monotone staircase separates unique substrings from repeating ones. Its outer corners identify the minimal unique substrings m, sis, ip, pp, pi and $. Its inner corners identify five net occurrences: two occurrences of issi, two of p and one of i. These are repeating fragments whose immediate left and right extensions are unique.](../../assets/mus-staircase/fig_01.png)
@@ -42,6 +44,8 @@ The staircase admits a monotone sweep: R(i) finds the earliest unique endpoint, 
 
 ![Stepwise enumeration of minimal unique substrings in mississippi$. The function R(i) finds the shortest unique substring starting at i, and L(R(i)) removes its hatched prefix to obtain a minimal unique substring, highlighted in blue. Red arrows advance the next starting position to s + 1. The successive starting positions 1, 2, 5, 9 and 10 yield m, sis, ip, pp and pi. The diagram stops at position 11, treating the terminal sentinel as absent from the enumeration.](../../assets/mus-staircase/fig_02.png)
 *Stepwise enumeration of minimal unique substrings in mississippi$. The function R(i) finds the shortest unique substring starting at i, and L(R(i)) removes its hatched prefix to obtain a minimal unique substring, highlighted in blue. Red arrows advance the next starting position to s + 1. The successive starting positions 1, 2, 5, 9 and 10 yield m, sis, ip, pp and pi. The diagram stops at position 11, treating the terminal sentinel as absent from the enumeration.*
+
+^ an interval exchange
 
 The challenge is obtaining those samples from the run-length BWT alone. Its FL permutation is an interval exchange with r pieces, each mapping onto a BWT run. Distances along its single cycle from the sentinel give suffix-array values, linking compression to orbit queries.
 
@@ -58,6 +62,8 @@ Applied to FL, Rauzy induction reduces the nine-position permutation to a single
 ![Successive interval exchanges and their return words illustrate Rauzy induction on the FL permutation of xyxxyxyx$. The domain contracts through sizes 9, 6, 5, 4, 3, 2 and 1. Each step removes a hatched region and updates a return word. At the final singleton, the word $ x₂ y x₂ x₂ y x₂ y x₁ represents the complete original permutation cycle. The singleton labels $ and x₁ appear at offsets 0 and 8, corresponding to suffix-array values 9 and 8 for rows 1 and 2.](../../assets/mus-staircase/fig_05.png)
 *Successive interval exchanges and their return words illustrate Rauzy induction on the FL permutation of xyxxyxyx$. The domain contracts through sizes 9, 6, 5, 4, 3, 2 and 1. Each step removes a hatched region and updates a return word. At the final singleton, the word $ x₂ y x₂ x₂ y x₂ y x₁ represents the complete original permutation cycle. The singleton labels $ and x₁ appear at offsets 0 and 8, corresponding to suffix-array values 9 and 8 for rows 1 and 2.*
 
+^ counting, not spelling
+
 Rather than retain return words, the authors track their lengths and counts of visits to a subset Y. A tree of weighted offsets preserves the locations of marked points as intervals disappear, allowing orbit distances and visit counts to be recovered from a chosen origin.
 
 ![A worked example of weighted Rauzy induction on an eleven-position interval exchange, with marked points p₁ = 1, p₂ = 5 and origin p₀ = 6. The dotted interval ψ represents subset Y. A table records successive induction steps, weights counting traversal length and visits to Y, and mark-tree updates. The final tree gives cumulative weights (0,0), (8,3) and (9,3) for the three marked points. Relative to p₀, these become (2,0), (10,3) and (0,0). An explicit permutation cycle independently verifies the offsets and visit counts.](../../assets/mus-staircase/fig_06.png)
@@ -72,6 +78,8 @@ The same counting machinery turns LCP recovery into a prefix-equivalence problem
 
 ![Two tables show xyxxyxyx$ in text order and lexicographic suffix order. The PLCP values in text order are 3, 2, 1, 3, 2, 1, 0, 0, 0. Violet cutoffs identify positions where PLCP is below the threshold ℓ = 2. In suffix order, these positions begin new length-2 prefix classes. Counting class boundaries along the Φ⁻¹ cycle gives class identifiers 1, 2, 3, 4, 4, 4, 5, 5, 5. Highlighted positions 3 and 8 have different identifiers, establishing PLCP[1] < 4; its actual value is 3.](../../assets/mus-staircase/fig_08.png)
 *Two tables show xyxxyxyx$ in text order and lexicographic suffix order. The PLCP values in text order are 3, 2, 1, 3, 2, 1, 0, 0, 0. Violet cutoffs identify positions where PLCP is below the threshold ℓ = 2. In suffix order, these positions begin new length-2 prefix classes. Counting class boundaries along the Φ⁻¹ cycle gives class identifiers 1, 2, 3, 4, 4, 4, 5, 5, 5. Highlighted positions 3 and 8 have different identifiers, establishing PLCP[1] < 4; its actual value is 3.*
+
+^ the result
 
 Consecutive Rauzy steps with the same winner form a phase: quotient and remainder replace repeated rotations. Combined with run-boundary sampling and the staircase sweep, this yields MUS enumeration from the run-length BWT in O(r log^4 n) time and O(r) space.
 
