@@ -61,6 +61,8 @@ Keywords: Central limit theorem, periodic fluctuation, Fourier coefficient, tran
 
 📄 Heuberger et al. (2015) Output Sum of Transducers: Limiting Distribution and Periodic Fluctuation https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p19
 
+^ digit sums as machines
+
 Count the 1s in the binary expansions of \(0, \dots, N - 1\) and divide by \(N\). The average is \(\tfrac12\log_2 N\) plus a correction that never settles: it repeats its jagged shape each time \(N\) doubles. Heuberger, Kropf and Prodinger explain such curves for a whole class of digit functions.
 
 Feed the base-\(q\) digits of \(n\), least significant first, to a complete deterministic transducer. Each transition emits a number, each state a final number, and \(T(n)\) is their total. The digit sum is the one-state case; the weight of the non-adjacent form (NAF) needs three states.
@@ -70,7 +72,11 @@ Feed the base-\(q\) digits of \(n\), least significant first, to a complete dete
 
 With random digits the states walk as a Markov chain, and the main term \(e_T\) is the average output per digit under its stationary law, combined over the final components. For the NAF transducer the chain is uniform on its three states and only state 1 emits, so \(e_T = \tfrac13\).
 
+^ mean and variance
+
 Theorem 1: for \(n\) uniform in \([0, N)\), \(\mathbb{E}\,T(n) = e_T\log_q N + \Psi_1(\log_q N) + O(N^{-\xi}\log N)\), \(\Psi_1\) periodic and Hölder continuous. The variance is \(v_T\log_q N\) plus bounded terms if final components agree, else of order \(\log^2 N\); with one final component and \(v_T \ne 0\) the law is normal.
+
+^ the Fourier series
 
 Theorem 2 gives \(\Psi_1\)'s Fourier coefficients as residues of a Dirichlet series at \(d + \chi_k\), \(\chi_k = 2\pi i k/(p\log q)\). For the binary digit sum this recovers Delange: \(c_0 = \frac{\log 2\pi - 1}{2\log 2} - \frac34 \approx -0.1456\) and \(c_k = -\frac{\zeta(\chi_k)}{\chi_k(1+\chi_k)\log 2}\).
 
@@ -79,12 +85,16 @@ Checking it directly: integrating the exact fluctuation over \(N\) from \(2^{17}
 ![Left, the average binary digit sum over n < N minus ½ log₂ N, plotted against log₂ N from 0 to 12: a jagged curve that repeats its shape on every unit interval, with peaks at 0 at powers of two and troughs near −0.21, and a dashed line at its mean c₀ = −0.14560. Right, on a logarithmic scale, the moduli of the Fourier coefficients c₀ to c₈ of this periodic curve, measured from all n < 2¹⁸ (crosses), sitting inside circles for the closed form |ζ(χₖ)| / (|χₖ(1 + χₖ)| log 2), falling from about 0.146 to about 0.001.](../../assets/output-sum-transducers/fig_02.png)
 *Left, the average binary digit sum over \(n < N\) minus \(\tfrac12\log_2 N\), plotted against \(\log_2 N\) from 0 to 12: a jagged curve that repeats its shape on every unit interval, with peaks at 0 at powers of two and troughs near −0.21, and a dashed line at its mean \(c_0 = -0.14560\). Right, on a logarithmic scale, the moduli of the Fourier coefficients \(c_0\) to \(c_8\) of this periodic curve, measured from all \(n < 2^{18}\) (crosses), sitting inside circles for the closed form \(|\zeta(\chi_k)|/(|\chi_k(1+\chi_k)|\log 2)\), falling from about 0.146 to about 0.001.*
 
+^ nowhere differentiable
+
 Theorem 3: in one dimension, if \(e_T\) is not an integer, the transducer has a reset sequence and the outputs are integers, then \(\Psi_1\) is nowhere differentiable. Both examples qualify: \(e_T = \tfrac12\) and \(\tfrac13\), and reading two 0s returns the NAF transducer to state 0 from anywhere.
 
 The NAF weight shows the whole picture: its own fluctuation, offset upwards, and over all \(n < 2^{20}\) a distribution already close to normal, its variance growing by 0.07407 per added bit, in line with \(2/27\).
 
 ![Left, two fluctuation curves against log₂ N from 0 to 12: the average NAF weight minus ⅓ log₂ N, oscillating between about 0.37 and 0.52 with period 1, and the binary digit sum minus ½ log₂ N, oscillating between about −0.21 and 0. Right, a bar chart of the NAF weight of every n < 2²⁰, from 0 to 10 nonzero digits, peaking at 7 with about 30 per cent, overlaid with a normal curve of mean 7.111 and variance 1.654.](../../assets/output-sum-transducers/fig_03.png)
 *Left, two fluctuation curves against \(\log_2 N\) from 0 to 12: the average NAF weight minus \(\tfrac13\log_2 N\), oscillating between about 0.37 and 0.52 with period 1, and the binary digit sum minus \(\tfrac12\log_2 N\), oscillating between about −0.21 and 0. Right, a bar chart of the NAF weight of every \(n < 2^{20}\), from 0 to 10 nonzero digits, peaking at 7 with about 30 per cent, overlaid with a normal curve of mean 7.111 and variance 1.654.*
+
+^ paperfolding
 
 The showcase is \(\rho(n)\), the abelian complexity of the paperfolding word: how many letter counts its length-\(n\) factors take. Madill and Rampersad gave recurrences; as a transducer sum: mean \(\tfrac{8}{13}\log_2 N\), variance \(\tfrac{432}{2197}\log_2 N\), a normal limit and a nowhere-differentiable \(\Psi_1\).
 
