@@ -33,12 +33,16 @@ Mathematics Subject Classifications: 68R15, 11B85, 68V15*
 
 📄 Rigo et al. (2024) On Extended Boundary Sequences of Morphic and Sturmian Words https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i1p9
 
+^ boundary sequences
+
 Slide two windows of length \(\ell\) along an infinite word, \(n\) places apart, and record every pair \((u, v)\) of contents that ever occurs. That set is the \(n\)th term of the \(\ell\)-boundary sequence; \(\ell = 1\) is Chen and Wen's original. It keeps which pairs are possible, not where or how often.
 
 The Fibonacci word 0100101001001… has no 11, so with \(\ell = 1\) only the pair \((1, 1)\) can be missing. It takes two values: a when no two 1s lie exactly \(n\) apart, b when all four pairs occur. It runs a b b a b b b b a b b a …, with a at \(n = 1, 4, 9, 12, 17, 22, \dots\).
 
 ![Top, the first 40 letters of the Fibonacci word 0100101001001010010100100101001001010010, indexed from 0, with two length-2 windows boxed seven places apart: u = 01 at positions 3–4 and v = 00 at positions 10–11. The caption says the boundary set at distance n holds all pairs (u, v) of length-ℓ factors with v starting n places after u, anywhere in the word; the letters in between are free, and only which pairs are possible is recorded, not where or how often. Bottom, the ℓ = 1 boundary sequence for n = 1 to 60: a, b, b, a, b, b, b, b, a, …, with a (red) at n = 1, 4, 9, 12, 17, 22, 25, 30, 33, 38, 43, 46, 51, 56, 59. Under each n ≥ 2 the window f[n−2]f[n−1] is printed, red where it is 00. A note says a = {(0,0), (0,1), (1,0)}, meaning no 1 sits n places after another 1, b is all four pairs, and for n ≥ 2 the term is a exactly when that window is 00: a sliding block code on the characteristic word, here f itself.](../../assets/extended-boundary-sequences/fig_01.png)
 *Top, the first 40 letters of the Fibonacci word 0100101001001010010100100101001001010010, indexed from 0, with two length-2 windows boxed seven places apart: u = 01 at positions 3–4 and v = 00 at positions 10–11. The caption says the boundary set at distance n holds all pairs (u, v) of length-ℓ factors with v starting n places after u, anywhere in the word; the letters in between are free, and only which pairs are possible is recorded, not where or how often. Bottom, the ℓ = 1 boundary sequence for n = 1 to 60: a, b, b, a, b, b, b, b, a, …, with a (red) at n = 1, 4, 9, 12, 17, 22, 25, 30, 33, 38, 43, 46, 51, 56, 59. Under each n ≥ 2 the window f[n−2]f[n−1] is printed, red where it is 00. A note says a = {(0,0), (0,1), (1,0)}, meaning no 1 sits n places after another 1, b is all four pairs, and for n ≥ 2 the term is a exactly when that window is 00: a sliding block code on the characteristic word, here f itself.*
+
+^ automatic in, automatic out
 
 The main theorem: in an addable numeration system \(S\), where an automaton can check that two representations sum to a third, if \(x\) is \(S\)-automatic then so is every \(\ell\)-boundary sequence of \(x\). Base \(k\) and Zeckendorf (Fibonacci) are addable; both sequences are then morphic.
 
@@ -54,6 +58,8 @@ For Thue–Morse with \(\ell = 2\) there are seven sets, read off from \(n\): on
 ![Seven 4-by-4 grids, rows u and columns v among 00, 01, 10, 11, for the boundary sets of the Thue–Morse word with ℓ = 2: a and b have 10 pairs, c, d and f have 12, e has 14 and g has all 16. Below, the sequence for n = 2 to 141: a b c d e d f d g d g d g d c d g d …, alternating d at odd n with g at most even n. A note says c occurs at n = 4, 16, 64 (even powers of 2), f at 8, 32, 128 (odd powers of 2 above 2), d at every odd n ≥ 5 and g at the other even n from 10, and that the sequence is the fixed point of #→#$, $→ab, a→cd, b→ed, c→fd, d→gd, e→gd, f→cd, g→gd: 2-automatic.](../../assets/extended-boundary-sequences/fig_03.png)
 *Seven 4-by-4 grids, rows u and columns v among 00, 01, 10, 11, for the boundary sets of the Thue–Morse word with ℓ = 2: a and b have 10 pairs, c, d and f have 12, e has 14 and g has all 16. Below, the sequence for n = 2 to 141: a b c d e d f d g d g d g d c d g d …, alternating d at odd n with g at most even n. A note says c occurs at n = 4, 16, 64 (even powers of 2), f at 8, 32, 128 (odd powers of 2 above 2), d at every odd n ≥ 5 and g at the other even n from 10, and that the sequence is the fixed point of #→#$, $→ab, a→cd, b→ed, c→fd, d→gd, e→gd, f→cd, g→gd: 2-automatic.*
 
+^ without addition
+
 Without addability, anything goes. Take the 0/1 indicator of a sparse set: its \(\ell = 1\) term is b exactly when \(n\) is a difference of two members. For squares that gives the period b a b b (\(n \not\equiv 2 \bmod 4\)); for triangular numbers, constant b; for pentagonal and beyond, aperiodic.
 
 In some non-addable systems, squares, triangular numbers and their boundary sequences are all automatic. It can also fail: in base 1, 3, 7, 15, …, \(2^{j+1} - 1\), the indicator of those numbers is automatic, but its boundary sequence, b at the differences \(2^{m+1} - 2^{j+1}\), is not.
@@ -63,10 +69,14 @@ In some non-addable systems, squares, triangular numbers and their boundary sequ
 
 By a pumping argument, their representations in that base form no regular language, though in base 2 they are just 1…10…0 and both words are 2-automatic. A second base, 1, 4, 15, 54, …, fails likewise: the addability hypothesis cannot simply be dropped.
 
+^ Sturmian words
+
 Sturmian words code rotation by an irrational slope \(\alpha\). Their factors depend only on \(\alpha\), so every Sturmian word of slope \(\alpha\) has the same boundary sequence. After the first term, it is a sliding block code of width \(2\ell\) applied to the characteristic word of slope \(\alpha\).
 
 For \(\ell = 1\), \(n \ge 2\): the \(n\)th term lacks a pair just when letters \(n - 2\) and \(n - 1\) of the characteristic word are both the rarer letter. It held here for six slopes, three starting points each, all \(n\) below 500. It is also a morphic image of a characteristic word of shifted slope.
 
 That shifted slope drops the leading partial quotients of \(\alpha\)'s continued fraction, so for quadratic irrationals, where the expansion is eventually periodic, the boundary sequence is morphic. The Fibonacci word, of slope \(1/\varphi^2\), is the simplest case.
+
+^ possible, not frequent
 
 Possible is not frequent. At slope \(\pi/10\) the pair \((1, 1)\) sits 227 apart with frequency \(\alpha - \lVert 227\alpha \rVert \approx 6.0 \times 10^{-6}\), because \(226\alpha\) lies within \(10^{-5}\) of 71 (the 355/113 approximation to \(\pi\)). In one such word it first appears at position 102,796, yet the boundary set always has it.
