@@ -38,12 +38,16 @@ Mathematics Subject Classifications: 05E99, 20C30, 60J10*
 
 📄 Grinberg (2026) The Representation Theory of Somewhere-to-Below Shuffles https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i2p55
 
+^ the shuffles
+
 Take the card in position ℓ of an n-card deck and push it down to some position j ≥ ℓ, the cards it passes moving up one. Summing over j gives t_ℓ = cyc_ℓ + cyc_{ℓ,ℓ+1} + ⋯ + cyc_{ℓ,…,n} in the group algebra of S_n. t₁ is the classic top-to-random shuffle.
 
 ![Five decks of five cards A to E drawn as coloured stacks with positions 1 to 5. The first is the original deck A, B, C, D, E. The others show the four terms of t₂: cyc₂ leaves it unchanged; cyc₂₃ gives A, C, B, D, E; cyc₂₃₄ gives A, C, D, B, E; cyc₂₃₄₅ gives A, C, D, E, B, with the moved card B outlined each time. A note says t₂ sends the card in position 2 to some position j ≥ 2 while the cards it passes move up one, that t_ℓ/(n − ℓ + 1) is this move made uniformly at random, and that t₁ is top-to-random.](../../assets/somewhere-to-below/fig_01.png)
 *Five decks of five cards A to E drawn as coloured stacks with positions 1 to 5. The first is the original deck A, B, C, D, E. The others show the four terms of t₂: cyc₂ leaves it unchanged; cyc₂₃ gives A, C, B, D, E; cyc₂₃₄ gives A, C, D, B, E; cyc₂₃₄₅ gives A, C, D, E, B, with the moved card B outlined each time. A note says t₂ sends the card in position 2 to some position j ≥ 2 while the cards it passes move up one, that t_ℓ/(n − ℓ + 1) is this move made uniformly at random, and that t₁ is top-to-random.*
 
 Grinberg and Lafrenière found that these n operators, though they do not commute, commute up to nilpotent error terms: any combination ω₁t₁ + ⋯ + ωₙtₙ has explicitly computable eigenvalues, integers for integer weights, at most a Fibonacci number f_{n+1} of them distinct.
+
+^ per Specht module
 
 This paper asks the question one irreducible representation at a time: what is the spectrum on each Specht module S^λ? The answer is indexed by lacunar subsets I of {1, …, n−1}, those with no two consecutive elements, which is where the Fibonacci numbers come from.
 
@@ -53,6 +57,8 @@ For lacunar I let m(I,k) be the distance from k up to the next element of I ∪ 
 *A table of the 8 lacunar subsets I of {1, 2, 3, 4} for n = 5, with the vector m(I,1), …, m(I,5) and the module of the filtration: ∅: 5, 4, 3, 2, 1, H5; {1}: 0, 4, 3, 2, 1, H0 * Z5; {2}: 1, 0, 3, 2, 1, H1 * Z4; {3}: 2, 1, 0, 2, 1, H2 * Z3; {4}: 3, 2, 1, 0, 1, H3 * Z2; {1,3}: 0, 1, 0, 2, 1, H0 * Z2 * Z3; {1,4}: 0, 2, 1, 0, 1, H0 * Z3 * Z2; {2,4}: 1, 0, 1, 0, 1, H1 * Z2 * Z2. A note defines m(I,k) as the distance from k up to the next element of I ∪ {6}, the eigenvalue attached to I as Σ ωₖ m(I,k), Hⱼ as the trivial module, Zⱼ as the Specht module (j−1,1) and * as the induction product.*
 
 Here c_I^λ is the coefficient of s_λ in h_{j₁}·s_{(j₂−1,1)}·s_{(j₃−1,1)}⋯, the j's being the gaps of I ∪ {n+1} counted from 1. It comes from Fibonacci filtration of the group algebra, whose layers are induction products H_{j₁} * Z_{j₂} * ⋯ of trivial & (j−1,1) modules.
+
+^ examples and checks
 
 Computing n = 5 directly, by projecting k[S₅] onto each isotypic component and diagonalising a random combination: the trivial module sees only I = ∅, the sign module only {2, 4}, and S^(2,2,1) sees {2, 4} twice. Every row sums to the dimension f^λ.
 

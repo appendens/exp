@@ -1,0 +1,11 @@
+^ shuffles as algebra
+A card shuffle on a deck of \(n\) cards is a probability distribution on the symmetric group \(S_n\), and repeated shuffling is repeated multiplication in its group algebra, so how fast a shuffle mixes is read off the eigenvalues of the corresponding element. The top-to-random shuffle, which takes the top card and inserts it at a uniformly random position, is a standard example with integer eigenvalues. Grinberg's somewhere-to-below shuffles generalise it: take the card at position \(\ell\) and push it down to any position at or below, the cards it passes moving up one, and sum over the choices to get an element \(t_\ell\).
+
+^ nearly commuting
+The \(n\) elements \(t_1, \dots, t_n\) do not commute, but [Grinberg and Lafrenière](https://arxiv.org/abs/2212.06274) found that they commute up to nilpotent error terms, so that every linear combination of them has explicitly computable eigenvalues, integers when the weights are integers, indexed by the lacunar subsets of \(\{1, \dots, n-1\}\), those with no two consecutive elements. There are a Fibonacci number of these subsets, which bounds how many distinct eigenvalues a combination can have.
+
+^ one representation at a time
+This paper refines the count to each irreducible representation. In characteristic zero the irreducible representations of \(S_n\) are the [Specht modules](https://en.wikipedia.org/wiki/Specht_module) \(S^\lambda\), one for each partition \(\lambda\) of \(n\), and Grinberg shows that on \(S^\lambda\) each lacunar subset contributes its eigenvalue with a multiplicity that is a Littlewood–Richardson coefficient, the number of times \(s_\lambda\) occurs in a product of Schur functions read off the subset's gaps. The proof runs through a filtration of the group algebra by Fibonacci-many layers, each an induction product of trivial and hook-shaped modules.
+
+^ what it gives
+For the top-to-random shuffle alone the answer recovers a classical fact: on the whole group algebra its eigenvalues are \(0, 1, \dots, n-2\) and \(n\), never \(n-1\), with multiplicities counting permutations by their fixed points. For a reader working with Markov chains on permutations, the theorem says exactly which eigenvalues each irreducible piece {{contributes}}, and Grinberg expects most of it to carry over to a \(q\)-deformation in the Hecke algebra.

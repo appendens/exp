@@ -27,12 +27,16 @@ Mathematics Subject Classifications: 05E99, 20C30, 60J10*
 
 📄 Grinberg (2026) The Representation Theory of Somewhere-to-Below Shuffles https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i2p55
 
+^ the shuffles
+
 Take the card in position \(\ell\) of an \(n\)-card deck and push it down to some position \(j \ge \ell\), the cards it passes moving up one. Summing over \(j\) gives \(t_\ell = \mathrm{cyc}_\ell + \mathrm{cyc}_{\ell,\ell+1} + \cdots + \mathrm{cyc}_{\ell,\dots,n}\) in the group algebra of \(S_n\). \(t_1\) is the classic top-to-random shuffle.
 
 ![Five decks of five cards A to E drawn as coloured stacks with positions 1 to 5. The first is the original deck A, B, C, D, E. The others show the four terms of t₂: cyc₂ leaves it unchanged; cyc₂₃ gives A, C, B, D, E; cyc₂₃₄ gives A, C, D, B, E; cyc₂₃₄₅ gives A, C, D, E, B, with the moved card B outlined each time. A note says t₂ sends the card in position 2 to some position j ≥ 2 while the cards it passes move up one, that t_ℓ/(n − ℓ + 1) is this move made uniformly at random, and that t₁ is top-to-random.](../../assets/somewhere-to-below/fig_01.png)
 *Five decks of five cards A to E drawn as coloured stacks with positions 1 to 5. The first is the original deck A, B, C, D, E. The others show the four terms of \(t_2\): \(\mathrm{cyc}_2\) leaves it unchanged; \(\mathrm{cyc}_{2,3}\) gives A, C, B, D, E; \(\mathrm{cyc}_{2,3,4}\) gives A, C, D, B, E; \(\mathrm{cyc}_{2,3,4,5}\) gives A, C, D, E, B, with the moved card B outlined each time. A note says \(t_2\) sends the card in position 2 to some position \(j \ge 2\) while the cards it passes move up one, that \(t_\ell/(n-\ell+1)\) is this move made uniformly at random, and that \(t_1\) is top-to-random.*
 
 Grinberg and Lafrenière found that these \(n\) operators, though they do not commute, commute up to nilpotent error terms: any combination \(\omega_1 t_1 + \cdots + \omega_n t_n\) has explicitly computable eigenvalues, integers for integer weights, at most a Fibonacci number \(f_{n+1}\) of them distinct.
+
+^ per Specht module
 
 This paper asks the question one irreducible representation at a time: what is the spectrum on each Specht module \(\mathcal{S}^\lambda\)? The answer is indexed by lacunar subsets \(I\) of \(\{1, \dots, n-1\}\), those with no two consecutive elements, which is where the Fibonacci numbers come from.
 
@@ -42,6 +46,8 @@ For lacunar \(I\) let \(m(I,k)\) be the distance from \(k\) up to the next eleme
 *A table of the 8 lacunar subsets I of {1, 2, 3, 4} for n = 5, with the vector m(I,1), …, m(I,5) and the module of the filtration: ∅: 5, 4, 3, 2, 1, H5; {1}: 0, 4, 3, 2, 1, H0 * Z5; {2}: 1, 0, 3, 2, 1, H1 * Z4; {3}: 2, 1, 0, 2, 1, H2 * Z3; {4}: 3, 2, 1, 0, 1, H3 * Z2; {1,3}: 0, 1, 0, 2, 1, H0 * Z2 * Z3; {1,4}: 0, 2, 1, 0, 1, H0 * Z3 * Z2; {2,4}: 1, 0, 1, 0, 1, H1 * Z2 * Z2. A note defines m(I,k) as the distance from k up to the next element of I ∪ {6}, the eigenvalue attached to I as Σ ωₖ m(I,k), Hⱼ as the trivial module, Zⱼ as the Specht module (j−1,1) and * as the induction product.*
 
 Here \(c_I^\lambda\) is the coefficient of \(s_\lambda\) in \(h_{j_1}\,s_{(j_2-1,1)}\,s_{(j_3-1,1)}\cdots\), the \(j\)'s being the gaps of \(I \cup \{n+1\}\) counted from 1. It comes from Fibonacci filtration of the group algebra, whose layers are induction products \(H_{j_1} * Z_{j_2} * \cdots\) of trivial & \((j-1,1)\) modules.
+
+^ examples and checks
 
 Computing \(n = 5\) directly, by projecting \(\mathbf{k}[S_5]\) onto each isotypic component and diagonalising a random combination: the trivial module sees only \(I = \varnothing\), the sign module only {2, 4}, and \(\mathcal{S}^{(2,2,1)}\) sees {2, 4} twice. Every row sums to the dimension \(f^\lambda\).
 
