@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://arc.spin.systems"
 BASE = "/exp/"
 RAW = "https://raw.githubusercontent.com/appendens/exp/master/"
+REPO = "https://github.com/appendens/exp"
 MONTHS = (
     "January February March April May June July "
     "August September October November December"
@@ -600,7 +601,8 @@ def post_page(post: Post) -> str:
       <section id="article-content">
 {indent(post.body_html, 8)}
       </section>
-{texts}    </article>
+{texts}      <p class="sources"><small>{post_sources(post)}</small></p>
+    </article>
     </main>
 """
         + FOOT.format(announce=script("announce.js"), copy=script("copy.js"))
@@ -626,6 +628,7 @@ def index_page(posts: list[Post]) -> str:
       <section id="article-preamble">
         <h1 id="article-title">∫⠶arc⠶exp</h1>
         <h2 id="article-subtitle">Mathematical research expositions</h2>
+        <p class="sources"><small>Every post as Markdown: <a href="llms.txt">llms.txt</a> · Source: <a href="{REPO}">GitHub</a></small></p>
       </section>
       <section id="article-content">
         <dl class="feed">
@@ -769,6 +772,14 @@ def post_markdown(post: Post, katex: bool) -> str:
     return head + body
 
 
+def post_sources(post: Post) -> str:
+    """The visible line under a post: its Markdown and its source on GitHub."""
+    md = f'<a href="{MD_UNICODE}">Unicode</a>'
+    if post.math:
+        md += f' · <a href="{MD_KATEX}">KaTeX</a>'
+    return f'Markdown: {md} · Source: <a href="{REPO}/blob/master/{post.rel}">GitHub</a>'
+
+
 def post_alternates(post: Post) -> str:
     out = f'    <link rel="alternate" type="text/markdown" href="{MD_UNICODE}" title="Markdown, maths as Unicode">\n'
     if post.math:
@@ -788,7 +799,7 @@ def post_note(post: Post) -> str:
             "The page shows the KaTeX form; its KaTeX checkbox switches the page to the Unicode form, and",
             "the Markdown button copies whichever form is shown. Figure alt text is Unicode in both.",
         ]
-    lines += [f"Every post: {SITE}{BASE}llms.txt. Source: https://github.com/appendens/exp"]
+    lines += [f"Every post: {SITE}{BASE}llms.txt. Source: {REPO}"]
     return "    <!--\n" + "\n".join(f"      {line}" for line in lines) + "\n    -->\n"
 
 
@@ -796,7 +807,7 @@ INDEX_NOTE = (
     "    <!--\n"
     "      For language models and other readers: every post here is also published as Markdown,\n"
     "      at <post>/index.md (maths in Unicode) and, where it has maths, <post>/index.katex.md (KaTeX).\n"
-    f"      The list, with those links: {SITE}{BASE}llms.txt\n"
+    f"      The list, with those links: {SITE}{BASE}llms.txt. Source: {REPO}\n"
     "    -->\n"
 )
 

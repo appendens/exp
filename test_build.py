@@ -162,6 +162,7 @@ class BuildTest(unittest.TestCase):
         page = self.page()
         self.assertIn('<link rel="alternate" type="text/markdown" href="index.md"', page)
         self.assertIn("For language models and other readers", page)
+        self.assertIn('Source: <a href="https://github.com/appendens/exp/blob/master/2026/12/a-paper.md">GitHub</a>', page)
         md = (self.tmp / "out/exp/2026/12/a-paper/index.md").read_text()
         self.assertTrue(md.startswith("# A Paper\n\nAda Lovelace & Alan Turing (2026)\n"))
         self.assertIn("Page: https://arc.spin.systems/exp/2026/12/a-paper/", md)
