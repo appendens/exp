@@ -51,7 +51,7 @@ products, state recovery, state complexity*
 
 ^ what is still missing
 
-Run several deterministic machines on the same input. \(A\) divides \(D\) when \(D\)'s current state always determines A's. Yao called \(A\) prime if \(A \mid B \times C\) forces \(A \mid B\) or \(A \mid C\): whatever two machines recover together, one already recovers.
+Run several deterministic machines on the same input. \(A\) divides \(D\) when \(D\)'s current state always determines \(A\)'s. Yao called \(A\) prime if \(A \mid B \times C\) forces \(A \mid B\) or \(A \mid C\): whatever two machines recover together, one already recovers.
 
 Shen and Xu fix \(A\) and \(B\), neither dividing the other, and ask for a filler \(C\): \(B\) and \(C\) together determine \(A\), yet \(C\) alone does not. If \(A\) counts length mod 12 and \(B\) mod 18, \(B\) already gives length mod 6, and a mod 4 counter fills in the rest.
 
