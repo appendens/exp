@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [parameterized-perfect-decomposition](2026/12/parameterized-perfect-decomposition.md) | Ayumi Shinohara & Ryo Yoshinaka (2026) Perfect Decompositions for Small-Space Parameterized Pattern Matching |
 | 2026-12 | [stateful-traversal-fusion](2026/12/stateful-traversal-fusion.md) | Lihui Dong & Zhuo Li (2026) When do stateful traversals fuse? |
 | 2026-12 | [filler-automata](2026/12/filler-automata.md) | Zhao Shen & Chenghe Xu (2026) On Filler Automata |
 | 2026-12 | [substring-complexity-rlbwt](2026/12/substring-complexity-rlbwt.md) | Johannes Fischer, Florian Kurpicz & Lukas Nalbach (2026) Substring Complexity in BWT-Runs Bounded Space |
