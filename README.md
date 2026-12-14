@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [shortest-border-sturmian](2026/12/shortest-border-sturmian.md) | Daniel Gabrić, Narad Rampersad & Jeffrey Shallit (2026) Shortest-Border Factorizations of Sturmian Words |
 | 2026-12 | [busy-beaver-cryptids](2026/12/busy-beaver-cryptids.md) | Marco Dos Santos, Vivek Veeriah, Alex Havrilla, Andrew Bolt, Goran Zuzic, Satinder Singh & Tom Zahavy (2026) At the Limits of Computability: Steps Towards Autonomous AI Discovery on the Busy Beaver Frontier |
 | 2026-12 | [online-suffixient-rlbwt](2026/12/online-suffixient-rlbwt.md) | Paola Bonizzoni, Younan Gao, Dominik Köppl & Gregory Kucherov (2026) Online Computation of the Longest Repeating Suffix and Smallest Suffixient Sets via Incremental Run-Length BWT-based Indexes |
 | 2026-12 | [substring-equation-systems](2026/12/substring-equation-systems.md) | Hiroki Shibata & Hideo Bannai (2026) String Representation Based on Substring Equation Systems |
