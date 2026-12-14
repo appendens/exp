@@ -7,6 +7,7 @@ served as HTML at [arc.spin.systems/exp](https://arc.spin.systems/exp/).
 
 | date | post | paper |
 | --- | --- | --- |
+| 2026-12 | [filler-automata](2026/12/filler-automata.md) | Zhao Shen & Chenghe Xu (2026) On Filler Automata |
 | 2026-12 | [substring-complexity-rlbwt](2026/12/substring-complexity-rlbwt.md) | Johannes Fischer, Florian Kurpicz & Lukas Nalbach (2026) Substring Complexity in BWT-Runs Bounded Space |
 | 2026-12 | [shortest-border-sturmian](2026/12/shortest-border-sturmian.md) | Daniel Gabrić, Narad Rampersad & Jeffrey Shallit (2026) Shortest-Border Factorizations of Sturmian Words |
 | 2026-12 | [busy-beaver-cryptids](2026/12/busy-beaver-cryptids.md) | Marco Dos Santos, Vivek Veeriah, Alex Havrilla, Andrew Bolt, Goran Zuzic, Satinder Singh & Tom Zahavy (2026) At the Limits of Computability: Steps Towards Autonomous AI Discovery on the Busy Beaver Frontier |
